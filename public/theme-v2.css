@@ -1,0 +1,255 @@
+/* ============================================================
+   地球秘境 · Visual System v2 — "Bright Atlas"
+   明亮 · 现代 · 国际化教育应用视觉语言
+   本文件在各页面内联 <style> 之后加载，全面覆盖旧深色主题。
+   删掉页面里的 <link rel="theme-v2.css"> 即可一键回退。
+   ============================================================ */
+
+:root{
+  --v2-bg:#f4f7fb;      --v2-bg2:#e8f0f8;
+  --v2-surface:#ffffff; --v2-surface2:#f7f9fc;
+  --v2-line:#e5ecf4;    --v2-line2:#cdd9e6;
+  --v2-ink:#0f172a;     --v2-ink2:#43536b;   --v2-ink3:#8798ab;
+  --v2-brand:#4f46e5;   --v2-brand2:#0891b2;
+  --v2-gold:#c2740a;    --v2-gold2:#f5b426;  --v2-goldbg:#fff6e2;
+  --v2-green:#059669;   --v2-greenbg:#e8f8f1;
+  --v2-amber:#ea580c;   --v2-red:#dc2626;    --v2-redbg:#fdecec;
+  --v2-sh1:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.06);
+  --v2-sh2:0 14px 34px rgba(15,23,42,.12);
+  --v2-r:18px;
+}
+
+/* ---------- 1. 全局画布：明亮背景 + 柔和品牌光晕 ---------- */
+html{background:var(--v2-bg)!important}
+body{
+  background:
+    radial-gradient(1200px 620px at 10% -6%, rgba(79,70,229,.11) 0%, transparent 58%),
+    radial-gradient(1000px 560px at 94% 2%, rgba(8,145,178,.12) 0%, transparent 56%),
+    var(--v2-bg) !important;
+  background-attachment:fixed!important;
+  color:var(--v2-ink)!important;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif!important;
+  font-size:15.5px!important;
+  line-height:1.7!important;
+}
+h1,h2,h3{color:var(--v2-ink)!important;letter-spacing:-.2px}
+h1{font-size:24px!important;font-weight:800!important}
+h2{font-size:21px!important;font-weight:750!important}
+a{color:var(--v2-brand)!important}
+::selection{background:rgba(79,70,229,.22)}
+
+/* 统一焦点环（键盘可见） */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid var(--v2-brand)!important;outline-offset:2px!important;border-radius:10px!important;
+}
+
+/* ---------- 2. 顶栏 / 页头 ---------- */
+.top,.top-bar,header{
+  border:1px solid var(--v2-line)!important;
+  background:var(--v2-surface)!important;
+  border-radius:var(--v2-r)!important;
+  box-shadow:var(--v2-sh1)!important;
+}
+.top{background:linear-gradient(135deg,#ffffff 0%,#f8faff 100%)!important}
+.top-in{padding:20px 24px!important}
+.sub{color:var(--v2-ink3)!important;font-size:13px!important}
+.chip{
+  border:1px solid var(--v2-line)!important;border-radius:999px!important;
+  background:var(--v2-surface2)!important;color:var(--v2-ink2)!important;
+  box-shadow:none!important;
+}
+.chip b{color:var(--v2-brand)!important}
+.logo{
+  background:linear-gradient(140deg,#6366f1,#0891b2)!important;
+  color:#fff!important;border-radius:16px!important;
+  box-shadow:0 8px 20px rgba(79,70,229,.30)!important;
+  font-size:0!important;
+}
+.logo::before{
+  content:"";display:block;width:30px;height:30px;margin:0 auto;
+  background:#fff;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.6 2.8 4 6.2 4 9s-1.4 6.2-4 9c-2.6-2.8-4-6.2-4-9s1.4-6.2 4-9z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.6 2.8 4 6.2 4 9s-1.4 6.2-4 9c-2.6-2.8-4-6.2-4-9s1.4-6.2 4-9z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* ---------- 3. 卡片 / 面板 / 容器 ---------- */
+.card,.panel,.work,.kpi,.qbox,.wk,.lesson,.mc-item{
+  background:var(--v2-surface)!important;
+  border:1px solid var(--v2-line)!important;
+  border-radius:var(--v2-r)!important;
+  box-shadow:var(--v2-sh1)!important;
+  color:var(--v2-ink)!important;
+}
+.card,.work,.panel{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important}
+.card:hover,.work:hover{transform:translateY(-3px)!important;box-shadow:var(--v2-sh2)!important;border-color:var(--v2-line2)!important}
+.panel h3{background:var(--v2-surface2)!important;border-bottom:1px solid var(--v2-line)!important;color:var(--v2-ink)!important}
+.muted,.sub,.meta,.tbox,.wk .meta,.kpi span,.lesson{color:var(--v2-ink2)!important}
+.who,.who b,header .sub{color:var(--v2-ink2)!important;font-weight:600}
+.who b{color:var(--v2-brand)!important}
+
+/* 卡片左侧强调条：靛蓝→青绿 */
+.card::before,.exam-card::before{
+  background:linear-gradient(180deg,var(--v2-brand),var(--v2-brand2))!important;
+}
+
+/* ---------- 4. 按钮 ---------- */
+button,.btn,.trk.on,.btn.gold,.btn.on{
+  background:linear-gradient(135deg,#5b52ec,#0891b2)!important;
+  color:#fff!important;border:0!important;font-weight:650!important;
+  border-radius:12px!important;
+  box-shadow:0 6px 16px rgba(79,70,229,.24)!important;
+  transition:transform .16s ease,box-shadow .16s ease!important;
+}
+button:hover,.btn:hover,.trk.on:hover{transform:translateY(-2px)!important;box-shadow:0 10px 22px rgba(79,70,229,.30)!important}
+button:active,.btn:active{transform:translateY(0)!important}
+button.ghost,.btn.ghost,.trk{
+  background:var(--v2-surface)!important;color:var(--v2-ink2)!important;
+  border:1px solid var(--v2-line)!important;box-shadow:none!important;
+}
+button.ghost:hover,.btn.ghost:hover,.trk:hover{color:var(--v2-brand)!important;border-color:var(--v2-brand)!important}
+.btn:disabled,button:disabled{opacity:.45!important;transform:none!important;cursor:not-allowed}
+.btn.on,.trk.on{background:linear-gradient(135deg,#5b52ec,#0891b2)!important;color:#fff!important}
+/* 危险操作按钮：按文案兜底标红，避免误触 */
+.btn.danger,button.danger{background:linear-gradient(135deg,#ef4444,#dc2626)!important;box-shadow:0 6px 16px rgba(220,38,38,.22)!important}
+
+/* ---------- 5. 输入框 ---------- */
+input,select,textarea{
+  background:var(--v2-surface)!important;color:var(--v2-ink)!important;
+  border:1px solid var(--v2-line2)!important;border-radius:11px!important;
+  box-shadow:0 1px 2px rgba(15,23,42,.03)!important;
+  transition:border-color .16s ease,box-shadow .16s ease!important;
+}
+input::placeholder{color:var(--v2-ink3)!important}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--v2-brand)!important;
+  box-shadow:0 0 0 3px rgba(79,70,229,.14)!important;outline:none!important;
+}
+label{color:var(--v2-ink2)!important;font-weight:600!important}
+
+/* ---------- 6. 标签 / 徽章 / 状态点 ---------- */
+.pill,.tag,.chip,.badge,.trk,.lesson-head .no,.tag.l,.tag.m{
+  border-radius:999px!important;font-weight:600!important;
+}
+.badge.gold,.tag.l{background:var(--v2-goldbg)!important;color:var(--v2-gold)!important;border-color:#f3d99a!important}
+.badge.silver{background:#eef2f7!important;color:#64748b!important;border-color:#d7e0ea!important}
+.badge.bronze{background:#fdf0e6!important;color:#b45309!important;border-color:#f3d3b6!important}
+.badge.none,.pill{background:var(--v2-surface2)!important;color:var(--v2-ink3)!important;border-color:var(--v2-line)!important}
+.pill.pass,.tag.m{background:var(--v2-greenbg)!important;color:var(--v2-green)!important;border-color:#bfe9d7!important}
+.pill.fail{background:var(--v2-redbg)!important;color:var(--v2-red)!important;border-color:#f4c4c4!important}
+.pill.new{background:#eef0ff!important;color:var(--v2-brand)!important;border-color:#d7daff!important}
+.dot.new{background:#cbd5e1!important}
+.dot.learning,.dot.on{background:var(--v2-gold2)!important;box-shadow:0 0 0 3px rgba(245,180,38,.20)!important}
+.dot.mastered{background:var(--v2-green)!important;box-shadow:0 0 0 3px rgba(5,150,105,.18)!important}
+.rk.top{background:linear-gradient(135deg,#f5b426,#c2740a)!important;color:#fff!important}
+.g.on{background:var(--v2-greenbg)!important;border-color:#a7e3cb!important;color:var(--v2-green)!important}
+
+/* ---------- 7. 进度条 ---------- */
+.bar,.mc-bar{background:#e8eef5!important;border-radius:999px!important}
+.bar>i,.bar>svg,.ds-progress>i{
+  background:linear-gradient(90deg,var(--v2-brand),var(--v2-brand2))!important;border-radius:999px!important;
+}
+.mc-bar.red>i{background:linear-gradient(90deg,#ef4444,#fb7185)!important}
+.mc-bar.orange>i{background:linear-gradient(90deg,#f97316,#fbbf24)!important}
+.mc-bar.blue>i{background:linear-gradient(90deg,#6366f1,#22d3ee)!important}
+
+/* ---------- 8. 指标卡数值 ---------- */
+.kpi b,.card .v{color:var(--v2-brand)!important;font-weight:800!important}
+.card .k{color:var(--v2-ink3)!important}
+.card .v small{color:var(--v2-ink3)!important}
+
+/* ---------- 9. 标签页导航 ---------- */
+.tabs{background:transparent!important}
+.tab{
+  background:var(--v2-surface)!important;color:var(--v2-ink2)!important;
+  border:1px solid var(--v2-line)!important;border-radius:999px!important;font-weight:600!important;
+}
+.tab.on{
+  background:linear-gradient(135deg,#5b52ec,#0891b2)!important;color:#fff!important;
+  border-color:transparent!important;box-shadow:0 6px 16px rgba(79,70,229,.24)!important;
+}
+
+/* ---------- 10. 选项 / 反馈（学习中心） ---------- */
+.opt{background:var(--v2-surface)!important;border:1px solid var(--v2-line)!important;color:var(--v2-ink)!important;border-radius:12px!important}
+.opt:hover{border-color:var(--v2-brand)!important}
+.opt.sel{border-color:var(--v2-brand)!important;background:#eef0ff!important}
+.opt.ok{border-color:#7fd9b6!important;background:var(--v2-greenbg)!important;color:var(--v2-green)!important}
+.opt.no{border-color:#f4a8a8!important;background:var(--v2-redbg)!important;color:var(--v2-red)!important}
+.opt .k{color:var(--v2-brand)!important}
+.fb.ok{background:var(--v2-greenbg)!important;border:1px solid #bfe9d7!important;color:var(--v2-green)!important}
+.fb.no{background:var(--v2-redbg)!important;border:1px solid #f4c4c4!important;color:var(--v2-red)!important}
+.qbox{background:var(--v2-surface2)!important;border:1px dashed var(--v2-line2)!important}
+.qbox .stem{color:var(--v2-ink)!important}
+.lesson-head .no{background:var(--v2-goldbg)!important;color:var(--v2-gold)!important;border-color:#f3d99a!important}
+.tag.l{background:var(--v2-goldbg)!important;color:var(--v2-gold)!important}
+.streak{background:linear-gradient(135deg,#fff2cf,#f5b426)!important;color:#92400e!important;border-color:#f0c65a!important}
+
+/* ---------- 11. 表格（教师端） ---------- */
+table{font-size:13.5px}
+th,td{border-bottom:1px solid var(--v2-line)!important;color:var(--v2-ink2)!important}
+th{color:var(--v2-ink3)!important;background:var(--v2-surface2)!important;font-weight:600!important}
+tr.hl td{background:var(--v2-goldbg)!important}
+tr.grp td{background:var(--v2-goldbg)!important;border-color:#f3d99a!important;color:var(--v2-gold)!important}
+tr.grp .gs,tr.grp .gs b{color:var(--v2-gold)!important}
+.mc-item{background:var(--v2-surface)!important}
+.mc-head:hover{background:var(--v2-surface2)!important}
+.mc-title{color:var(--v2-ink)!important}
+.mc-num,.mc-book,.mc-snip{color:var(--v2-ink3)!important}
+.mc-body{color:var(--v2-ink2)!important}
+.mc-body b{color:var(--v2-ink)!important}
+.mc-hot.red{background:var(--v2-redbg)!important;color:var(--v2-red)!important;border-color:#f4c4c4!important}
+.mc-hot.orange{background:#fff1e6!important;color:var(--v2-amber)!important;border-color:#f6d3b6!important}
+.mc-hot.blue{background:#eef0ff!important;color:var(--v2-brand)!important;border-color:#d7daff!important}
+.mc-stu{background:var(--v2-surface2)!important;border-color:var(--v2-line)!important;color:var(--v2-ink2)!important}
+.mc-tip{color:var(--v2-gold)!important}
+
+/* ---------- 12. 登录页 / 提示框 ---------- */
+.login{
+  background:var(--v2-surface)!important;border:1px solid var(--v2-line)!important;
+  border-radius:22px!important;box-shadow:var(--v2-sh2)!important;
+}
+.note{
+  background:#eef2ff!important;border:1px solid #dfe4ff!important;color:var(--v2-ink2)!important;
+  border-radius:12px!important;
+}
+.msg{color:var(--v2-red)!important}
+.msg.ok,.ok{color:var(--v2-green)!important}
+.err{color:var(--v2-red)!important}
+.code{background:var(--v2-goldbg)!important;border:1px dashed #f0c65a!important;color:var(--v2-gold)!important;border-radius:12px!important}
+.modal{background:rgba(15,23,42,.55)!important;backdrop-filter:blur(3px)}
+.modal .box{background:var(--v2-surface)!important;border:1px solid var(--v2-line)!important;border-radius:20px!important}
+.modal .hd{border-bottom:1px solid var(--v2-line)!important}
+
+/* ---------- 13. 章节分隔 / 杂项 ---------- */
+.chapter-h{color:var(--v2-ink2)!important}
+.chapter-h::after{background:var(--v2-line)!important}
+.scoreline b{color:var(--v2-gold)!important}
+.no{color:var(--v2-brand)!important}
+.tt{color:var(--v2-ink)!important}
+.empty{border:1px dashed var(--v2-line2)!important;color:var(--v2-ink3)!important;background:var(--v2-surface2)!important;border-radius:14px!important}
+.toast{background:rgba(15,23,42,.94)!important;color:#fff!important;border:1px solid rgba(255,255,255,.12)!important}
+.lesson{border-bottom-color:var(--v2-line)!important}
+.spacer{flex:1}
+
+/* ---------- 13b. 闯关进度横幅（index 动态生成） ---------- */
+.v2-banner{
+  margin:0 0 18px;padding:16px 18px;
+  background:linear-gradient(120deg,#eef2ff 0%,#f0fbfd 100%)!important;
+  border:1px solid #dbe4f5!important;border-radius:16px!important;
+  box-shadow:var(--v2-sh1)!important;color:var(--v2-ink)!important;
+}
+.v2-banner-t{font-size:14.5px;font-weight:700;margin-bottom:11px;color:var(--v2-brand)!important}
+.v2-banner-cta{
+  display:inline-block;background:linear-gradient(135deg,#5b52ec,#0891b2)!important;
+  color:#fff!important;font-weight:650!important;text-decoration:none!important;
+  padding:9px 16px!important;border-radius:11px!important;font-size:13.5px!important;
+  box-shadow:0 6px 16px rgba(79,70,229,.24)!important;
+}
+.v2-banner-cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(79,70,229,.30)!important}
+.v2-banner-hint{margin-left:12px;font-size:12.5px;color:var(--v2-ink3)!important}
+.v2-banner-done{font-size:13px;color:var(--v2-green)!important;font-weight:600}
+
+/* ---------- 14. reduced-motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .card:hover,.work:hover,button:hover,.btn:hover{transform:none!important}
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=Cloudflare Named Tunnel for Geo Classroom
+After=network-online.target geo-classroom.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cloudflared tunnel --config /etc/cloudflared/config.yml run geo-classroom
+Restart=always
+RestartSec=5
+StandardOutput=append:/home/user/geo-classroom/logs/tunnel.log
+StandardError=append:/home/user/geo-classroom/logs/tunnel.log
+
+[Install]
+WantedBy=multi-user.target

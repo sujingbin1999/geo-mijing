@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "title": "地球秘境 · 学习体验问卷",
+  "note": "匿名汇总，仅用于改进教学；1=很不同意，5=非常同意。",
+  "scale": [1, 2, 3, 4, 5],
+  "items": [
+    { "id": "s1", "dim": "usability", "text": "我能很快找到今天要完成的任务。" },
+    { "id": "s2", "dim": "usability", "text": "闯关页面的提示清楚，我知道下一步该做什么。" },
+    { "id": "s3", "dim": "motivation", "text": "连胜和徽章让我更愿意每天回来学习。" },
+    { "id": "s4", "dim": "motivation", "text": "「换条路」和错题本让我觉得难题是可以攻克的。" },
+    { "id": "s5", "dim": "cognition", "text": "AI 导师的追问帮助我自己想明白，而不只是告诉我答案。" },
+    { "id": "s6", "dim": "cognition", "text": "写清楚依据的开放题让我更认真思考。" },
+    { "id": "s7", "dim": "geography", "text": "读图三步法让我更会看地图和统计图。" },
+    { "id": "s8", "dim": "geography", "text": "家庭实践任务让我发现身边就有地理问题。" },
+    { "id": "s9", "dim": "belonging", "text": "互评和作品集让我愿意认真完成自己的作品。" },
+    { "id": "s10", "dim": "belonging", "text": "老师能看到我的进步，这让我更有动力。" }
+  ]
+}

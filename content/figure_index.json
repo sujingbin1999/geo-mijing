@@ -1,0 +1,867 @@
+{
+ "version": "1.0",
+ "labels": {
+  "contour": "等值线图",
+  "chart": "统计图",
+  "region": "区域图",
+  "landscape": "景观/示意图"
+ },
+ "total": 95,
+ "items": [
+  {
+   "src": "/figs/ch4/36_678a2b.jpg",
+   "name": "36_678a2b.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "海水基本性质随深度的变化示意图",
+   "dir": "figs/ch4",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u21/48_22a7f0.jpg",
+   "name": "48_22a7f0.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "湘教版必修一 河流上游峡谷景观照片（谷壁陡峭、谷底窄，河床堆积物少）",
+   "dir": "figs/u21",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u21/52_1aa23f.jpg",
+   "name": "52_1aa23f.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "图1　流水地貌的分类（湘教版必修一）；图2　河谷发育的三个阶段示意（自绘，甲、乙、丙为不同时期的河谷横剖面）",
+   "dir": "figs/u21",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u21/52_285efd.jpg",
+   "name": "52_285efd.jpg",
+   "type": "region",
+   "label": "区域图",
+   "cap": "湘教版必修一 河流地貌在空间上的分布示意（① 山口、② 中游、③④ 河口，据图判读各地貌出现的位置）",
+   "dir": "figs/u21",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u21/52_2fade3.jpg",
+   "name": "52_2fade3.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "湘教版必修一 黄河某河段阶地剖面（W—E 方向，可见第一至第四级阶地及河漫滩）",
+   "dir": "figs/u21",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u21/52_36b3b3.jpg",
+   "name": "52_36b3b3.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "图1　我国某河流中的壶穴地貌景观；图2　壶穴（涡流磨蚀）的演化过程（湘教版必修一）",
+   "dir": "figs/u21",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u21/52_547e8e.jpg",
+   "name": "52_547e8e.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "湘教版必修一 平原河段曲流航拍照片（河道蜿蜒，可见多处弯道与废弃河道）",
+   "dir": "figs/u21",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u21/52_600fa6.jpg",
+   "name": "52_600fa6.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "图1　我国某河流中的壶穴地貌景观；图2　壶穴（涡流磨蚀）的演化过程（湘教版必修一）",
+   "dir": "figs/u21",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u21/52_6523d9.jpg",
+   "name": "52_6523d9.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "湘教版必修一 河流上游峡谷段景观照片（谷壁陡立、谷底狭窄，河床多砾石）",
+   "dir": "figs/u21",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u21/52_678a2b.jpg",
+   "name": "52_678a2b.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "湘教版必修一 河谷横剖面结构示意（-1 枯水位、-2 洪水位、-3 谷坡；两水位之间的平坦面即河漫滩）",
+   "dir": "figs/u21",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u21/52_7bea78.jpg",
+   "name": "52_7bea78.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "湘教版必修一 山前冲积扇航拍照片（扇形堆积体自山口向外展开）",
+   "dir": "figs/u21",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u21/52_7d9ab5.jpg",
+   "name": "52_7d9ab5.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "湘教版必修一 牛轭湖与河流故道平面图（平面图，可见多处弯曲河道被取直后遗留的牛轭湖）",
+   "dir": "figs/u21",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u21/q_delta_plane.png",
+   "name": "q_delta_plane.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "河口三角洲平面示意（自绘）：干流分汊入海，分流河道间发育沙洲，三角洲向海突出",
+   "dir": "figs/u21",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u21/q_fan_delta.png",
+   "name": "q_fan_delta.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "该河流出山口处的冲积扇（甲，剖面视角：扇顶粗、扇缘细，坡度由陡变缓）与河口处的三角洲（乙，平面视角）地貌示意（自绘）",
+   "dir": "figs/u21",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u21/q_fan_plane.png",
+   "name": "q_fan_plane.png",
+   "type": "contour",
+   "label": "等值线图",
+   "cap": "冲积扇平面形态示意（自绘）：等高线由扇顶向扇缘由密变疏，坡面由陡变缓；据图判断沿程沉积物粒径的变化",
+   "dir": "figs/u21",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u21/q_meander_ab.png",
+   "name": "q_meander_ab.png",
+   "type": "region",
+   "label": "区域图",
+   "cap": "蜿蜒河道平面示意（自绘）：图中标出凹岸与凸岸的位置及流向，据图判断两处的水流与河床作用差异",
+   "dir": "figs/u21",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u21/q_valley3_abc.png",
+   "name": "q_valley3_abc.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "图1　流水地貌的分类（湘教版必修一）；图2　河谷发育的三个阶段示意（自绘，甲、乙、丙为不同时期的河谷横剖面）",
+   "dir": "figs/u21",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u22/49_0a8fb0.jpg",
+   "name": "49_0a8fb0.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "流动沙丘群航拍（湘教版必修一 第二章第一节）：沙丘表面裸露、几乎无植被覆盖",
+   "dir": "figs/u22",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u22/49_285efd.jpg",
+   "name": "49_285efd.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "图1　沙丘景观（迎风坡一侧可见沙波纹）；图2　沙丘平面形态示意（标有 ①—④ 及风向）",
+   "dir": "figs/u22",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u22/49_2fade3.jpg",
+   "name": "49_2fade3.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "治沙技术示意（湘教版必修一 第二章第一节）：草方格沙障与沙漠土壤化两类措施",
+   "dir": "figs/u22",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u22/49_36b3b3.jpg",
+   "name": "49_36b3b3.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "风蚀蘑菇实景（湘教版必修一 第二章第一节）：上部宽大、下部细窄，图中标出上下部宽度 136 cm 与 56 cm",
+   "dir": "figs/u22",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u22/49_3b867b.jpg",
+   "name": "49_3b867b.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "风力搬运与堆积的分选示意（湘教版必修一 第二章第一节）：沿风向依次出现戈壁、沙漠、黄土，颗粒由粗变细",
+   "dir": "figs/u22",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u22/49_600fa6.jpg",
+   "name": "49_600fa6.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "草方格沙障实景（湘教版必修一 第二章第一节）：麦草扎成方格铺设于流沙表面",
+   "dir": "figs/u22",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u22/49_6523d9.jpg",
+   "name": "49_6523d9.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "沙漠中的沙丘群（湘教版必修一 第二章第一节）",
+   "dir": "figs/u22",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u22/49_678a2b.jpg",
+   "name": "49_678a2b.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "雅丹地貌航拍（湘教版必修一 第二章第一节）：一系列长条状土墩与沟槽相间排列",
+   "dir": "figs/u22",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u22/49_92d92e.jpg",
+   "name": "49_92d92e.jpg",
+   "type": "contour",
+   "label": "等值线图",
+   "cap": "沙丘剖面与等高线示意（湘教版必修一 第二章第一节）：左侧标出风向，剖面两坡坡度明显不对称",
+   "dir": "figs/u22",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u22/49_978d8f.jpg",
+   "name": "49_978d8f.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "图1　沙丘景观（迎风坡一侧可见沙波纹）；图2　沙丘平面形态示意（标有 ①—④ 及风向）",
+   "dir": "figs/u22",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u22/49_b0c62a.jpg",
+   "name": "49_b0c62a.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "雅丹地貌航拍（湘教版必修一 第二章第一节）：垄岗状土墩与沟槽平行于主导风向排列",
+   "dir": "figs/u22",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u22/49_bf6c95.jpg",
+   "name": "49_bf6c95.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "河西走廊某地岩体表面“蜂巢”状地貌景观",
+   "dir": "figs/u22",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u22/49_e9914c.jpg",
+   "name": "49_e9914c.jpg",
+   "type": "region",
+   "label": "区域图",
+   "cap": "塔里木盆地与塔克拉玛干沙漠分布（湘教版必修一 第二章第一节）",
+   "dir": "figs/u22",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u22/49_edfd55.jpg",
+   "name": "49_edfd55.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "沙丘移动过程示意（湘教版必修一 第二章第一节）：图例含沙丘边界、沙脊线与风向，①—④ 为不同时期的沙丘形态",
+   "dir": "figs/u22",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u23/34_1a6162.jpg",
+   "name": "34_1a6162.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "沙滩景观（湘教版必修一 第二章第三节）",
+   "dir": "figs/u23",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u23/34_36b3b3.jpg",
+   "name": "34_36b3b3.jpg",
+   "type": "region",
+   "label": "区域图",
+   "cap": "图1　某基岩海岸地貌演化序列 a—e（虚线为平均高潮位）；图2　海蚀柱景观（甲、乙）；图3　阿拉斯加基瓦利纳位置与周边环境",
+   "dir": "figs/u23",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u23/34_3b867b.jpg",
+   "name": "34_3b867b.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "冰川侵蚀地貌组合（湘教版必修一 第二章第三节）：图中标出角峰、冰斗、刃脊与“U”形谷的空间关系",
+   "dir": "figs/u23",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u23/34_547e8e.jpg",
+   "name": "34_547e8e.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "冰川地貌整体示意（湘教版必修一 第二章第三节）：图中标出角峰、冰斗、冰裂缝与冰碛堤",
+   "dir": "figs/u23",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u23/34_5aac6c.jpg",
+   "name": "34_5aac6c.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "基岩海岸的海蚀崖与海蚀柱群（湘教版必修一 第二章第三节）",
+   "dir": "figs/u23",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u23/34_600fa6.jpg",
+   "name": "34_600fa6.jpg",
+   "type": "region",
+   "label": "区域图",
+   "cap": "图1　某基岩海岸地貌演化序列 a—e（虚线为平均高潮位）；图2　海蚀柱景观（甲、乙）；图3　阿拉斯加基瓦利纳位置与周边环境",
+   "dir": "figs/u23",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u23/34_678a2b.jpg",
+   "name": "34_678a2b.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "海岸带剖面（湘教版必修一 第二章第三节）：海蚀崖、海蚀平台、海蚀穴、水下岸坡与高、低潮面",
+   "dir": "figs/u23",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u23/34_6d24c7.jpg",
+   "name": "34_6d24c7.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "海南万泉河口与玉带滩（湘教版必修一 第二章第三节）：沙坝将河口与外海隔开，图中标有圣公石",
+   "dir": "figs/u23",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u23/34_7d9ab5.jpg",
+   "name": "34_7d9ab5.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "青岛“石老人”海蚀柱坍塌前后对比（左：坍塌前；右：2022 年 10 月坍塌后）",
+   "dir": "figs/u23",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u23/34_edfd55.jpg",
+   "name": "34_edfd55.jpg",
+   "type": "region",
+   "label": "区域图",
+   "cap": "阿拉斯加基瓦利纳位置示意（164°40′W、67°50′N，楚科奇海沿岸，居民点位于狭长沙坝上）",
+   "dir": "figs/u23",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u23/50_285efd.jpg",
+   "name": "50_285efd.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "图1　峰林景观（湘教版必修一 第二章第三节）；图2　溶洞剖面示意（自绘，示石钟乳、石笋与石柱）",
+   "dir": "figs/u23",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u23/q_cave.png",
+   "name": "q_cave.png",
+   "type": "region",
+   "label": "区域图",
+   "cap": "溶洞剖面示意（自绘）：洞顶滴水处下垂石钟乳、洞底对应位置向上生长石笋，二者相接成石柱",
+   "dir": "figs/u23",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u23/q_coast_stage.png",
+   "name": "q_coast_stage.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "基岩海岸海蚀地貌演化序列（自绘）：甲为海蚀拱桥，乙为拱桥崩塌后残留的海蚀柱，丙为崖前展宽的海蚀平台",
+   "dir": "figs/u23",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u23/q_glacier_v.png",
+   "name": "q_glacier_v.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "谷地横剖面对比（自绘）：甲为窄而深的 V 形谷、乙为谷底宽平、谷坡陡直的 U 形谷",
+   "dir": "figs/u23",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u23/q_moraine.png",
+   "name": "q_moraine.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "冰川末端堆积剖面（自绘）：冰舌前端为垄状、大小混杂无层理的堆积体，其外侧为有层理的冰水沉积",
+   "dir": "figs/u23",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u31/58_atmlayer_clean.jpg",
+   "name": "58_atmlayer_clean.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "某地气温随高度的变化",
+   "dir": "figs/u31",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u31/59_31e646.jpg",
+   "name": "59_31e646.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "某航班飞行实况（高度、速度随时间的变化）",
+   "dir": "figs/u31",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u31/q_lat_thick.png",
+   "name": "q_lat_thick.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "不同纬度对流层顶高度（厚度）的变化",
+   "dir": "figs/u31",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u32/54_285efd.jpg",
+   "name": "54_285efd.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "大气受热过程示意图（自上而下：大气上界、大气层、地面；①—⑤为各辐射环节）",
+   "dir": "figs/u32",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u32/54_6523d9.jpg",
+   "name": "54_6523d9.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "大气受热过程示意图（①—⑤标出太阳辐射、地面辐射、大气逆辐射等环节）",
+   "dir": "figs/u32",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u32/54_951346.jpg",
+   "name": "54_951346.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "温州某区县 11 月 19—22 日天气预报表；大气受热过程示意图（①—⑥）",
+   "dir": "figs/u32",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u32/54_f4de35.jpg",
+   "name": "54_f4de35.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "大气受热过程示意图",
+   "dir": "figs/u32",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u32/54_fba3a1.jpg",
+   "name": "54_fba3a1.jpg",
+   "type": "region",
+   "label": "区域图",
+   "cap": "某地区新型温室大棚照片",
+   "dir": "figs/u32",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u32/54_wz_weather_table.png",
+   "name": "54_wz_weather_table.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "温州某区县 11 月 19—22 日天气预报表；大气受热过程示意图（①—⑥）",
+   "dir": "figs/u32",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u32/q_daily_range.png",
+   "name": "q_daily_range.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "晴天与多云两天的近地面气温日变化",
+   "dir": "figs/u32",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u33/56_0a8fb0.jpg",
+   "name": "56_0a8fb0.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "湘教版必修一 3.3 教材插图：海陆风之「海风」——白天陆地升温快，近地面空气由海洋流向陆地",
+   "dir": "figs/u33",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u33/56_0c5133.jpg",
+   "name": "56_0c5133.jpg",
+   "type": "region",
+   "label": "区域图",
+   "cap": "湘教版必修一 3.3 教材插图：城市热岛环流——近地面由郊区流向市区，市区空气上升",
+   "dir": "figs/u33",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u33/56_1aa23f.jpg",
+   "name": "56_1aa23f.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "湘教版必修一 3.3 教材插图：海陆风之「陆风」——夜间陆地降温快，近地面空气由陆地流向海洋",
+   "dir": "figs/u33",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u33/56_8e57a1.jpg",
+   "name": "56_8e57a1.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "湘教版必修一 3.3 教材插图：山谷风之「谷风」——白天山坡增温快，空气沿坡上升",
+   "dir": "figs/u33",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u33/56_b0c62a.jpg",
+   "name": "56_b0c62a.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "湘教版必修一 3.3 教材插图：等压面的弯曲与高空、近地面四点（B、C 高空，A、D 近地面）",
+   "dir": "figs/u33",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u33/56_bf6c95.jpg",
+   "name": "56_bf6c95.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "湘教版必修一 3.3 教材插图：山谷风之「山风」——夜间山坡降温快，冷空气沿坡下沉",
+   "dir": "figs/u33",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u33/q_hot_island.png",
+   "name": "q_hot_island.png",
+   "type": "region",
+   "label": "区域图",
+   "cap": "示意图（依据湘教版必修一 3.3 教材原理绘制，图上不标名称）：城市热岛环流剖面（近地面、高空与城区上升气流）",
+   "dir": "figs/u33",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u33/q_isobar_ab.png",
+   "name": "q_isobar_ab.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "示意图（依据湘教版必修一 3.3 教材原理绘制，图上不标名称）：等压面剖面，甲处下凹、乙处上凸",
+   "dir": "figs/u33",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u33/q_isobar_map.png",
+   "name": "q_isobar_map.png",
+   "type": "contour",
+   "label": "等值线图",
+   "cap": "示意图（依据湘教版必修一 3.3 教材原理绘制，图上不标名称）：等压线分布，左侧密集、右侧稀疏",
+   "dir": "figs/u33",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u33/q_pressure_abc.png",
+   "name": "q_pressure_abc.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "示意图（依据湘教版必修一 3.3 教材原理绘制，图上不标名称）：甲、乙同处近地面，丙位于甲地上空 3 000 m",
+   "dir": "figs/u33",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u33/q_valley_day.png",
+   "name": "q_valley_day.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "示意图（依据湘教版必修一 3.3 教材原理绘制，图上不标名称）：白天山谷，近地面空气由谷底沿坡上升",
+   "dir": "figs/u33",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u33/q_valley_night.png",
+   "name": "q_valley_night.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "示意图（依据湘教版必修一 3.3 教材原理绘制，图上不标名称）：夜间山谷，山坡冷空气沿坡下沉到谷底",
+   "dir": "figs/u33",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u41/37_22a7f0.jpg",
+   "name": "37_22a7f0.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "水循环示意图",
+   "dir": "figs/u41",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u41/37_678a2b.jpg",
+   "name": "37_678a2b.jpg",
+   "type": "region",
+   "label": "区域图",
+   "cap": "图1 台风后某城市内涝航拍画面；图2 水循环示意图",
+   "dir": "figs/u41",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u41/37_b7dfd7.jpg",
+   "name": "37_b7dfd7.jpg",
+   "type": "region",
+   "label": "区域图",
+   "cap": "图1 台风后某城市内涝航拍画面；图2 水循环示意图",
+   "dir": "figs/u41",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u41/41_0a8fb0.jpg",
+   "name": "41_0a8fb0.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "水循环类型示意图（Ⅰ 陆地内循环、Ⅱ 海陆间循环、Ⅲ 海上内循环）",
+   "dir": "figs/u41",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u41/42_8e57a1.jpg",
+   "name": "42_8e57a1.jpg",
+   "type": "region",
+   "label": "区域图",
+   "cap": "城市道路积水照片与水循环示意图",
+   "dir": "figs/u41",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u41/q_reservoir.png",
+   "name": "q_reservoir.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "某中型水库入库与出库流量过程线",
+   "dir": "figs/u41",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u41/q_river_regime.png",
+   "name": "q_river_regime.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "甲河多年平均流量过程线",
+   "dir": "figs/u41",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u41/q_urban_hydro.png",
+   "name": "q_urban_hydro.png",
+   "type": "chart",
+   "label": "统计图",
+   "cap": "城市化前后小流域径流过程曲线",
+   "dir": "figs/u41",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u42/39_285efd.jpg",
+   "name": "39_285efd.jpg",
+   "type": "region",
+   "label": "区域图",
+   "cap": "图1 罗斯海海水温度、盐度随深度的变化；图2 我国南极科考站分布及科考船航行轨迹",
+   "dir": "figs/u42",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u42/39_3b867b.jpg",
+   "name": "39_3b867b.jpg",
+   "type": "contour",
+   "label": "等值线图",
+   "cap": "孟加拉湾及其邻近海域表层海水盐度分布（等盐度线 31‰—34‰）",
+   "dir": "figs/u42",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u42/39_edfd55.jpg",
+   "name": "39_edfd55.jpg",
+   "type": "region",
+   "label": "区域图",
+   "cap": "图1 罗斯海海水温度、盐度随深度的变化；图2 我国南极科考站分布及科考船航行轨迹",
+   "dir": "figs/u42",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u42/q_sal_depth.png",
+   "name": "q_sal_depth.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "长江口沿 31.5°N 冬、夏两季海水盐度垂直剖面",
+   "dir": "figs/u42",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u42/q_sal_iso.png",
+   "name": "q_sal_iso.png",
+   "type": "contour",
+   "label": "等值线图",
+   "cap": "某海区表层等盐度线（‰）与洋流",
+   "dir": "figs/u42",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u42/q_sal_lat.png",
+   "name": "q_sal_lat.png",
+   "type": "region",
+   "label": "区域图",
+   "cap": "世界大洋表层海水盐度随纬度的分布",
+   "dir": "figs/u42",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u43/38_3b867b.jpg",
+   "name": "38_3b867b.jpg",
+   "type": "contour",
+   "label": "等值线图",
+   "cap": "世界局部海域等温线分布示意（①②为等温线弯曲处）",
+   "dir": "figs/u43",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u43/q_atlantic_currents.png",
+   "name": "q_atlantic_currents.png",
+   "type": "region",
+   "label": "区域图",
+   "cap": "北大西洋洋流分布示意（甲：纽芬兰附近海域；乙：北大西洋中部北上段）",
+   "dir": "figs/u43",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u43/q_eez.png",
+   "name": "q_eez.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "领海与专属经济区范围示意",
+   "dir": "figs/u43",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u43/q_iso_lowlat.png",
+   "name": "q_iso_lowlat.png",
+   "type": "contour",
+   "label": "等值线图",
+   "cap": "某海域表层海水等温线分布示意",
+   "dir": "figs/u43",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u51/46_22a7f0.jpg",
+   "name": "46_22a7f0.jpg",
+   "type": "contour",
+   "label": "等值线图",
+   "cap": "图 1 某山地森林垂直结构示意；图 2 我国东北地区年等降水量线分布",
+   "dir": "figs/u51",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u51/46_285efd.jpg",
+   "name": "46_285efd.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "太白红杉林",
+   "dir": "figs/u51",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u51/46_31e646.jpg",
+   "name": "46_31e646.jpg",
+   "type": "contour",
+   "label": "等值线图",
+   "cap": "图 1 某山地森林垂直结构示意；图 2 我国东北地区年等降水量线分布",
+   "dir": "figs/u51",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u51/46_6d24c7.jpg",
+   "name": "46_6d24c7.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "沙地灌木（红柳）株形",
+   "dir": "figs/u51",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u51/q_rainforest.png",
+   "name": "q_rainforest.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "热带雨林中的板状根",
+   "dir": "figs/u51",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u51/q_vertical_belts.png",
+   "name": "q_vertical_belts.png",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "某山地植被垂直带谱示意",
+   "dir": "figs/u51",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u52/44_b0c62a.jpg",
+   "name": "44_b0c62a.jpg",
+   "type": "region",
+   "label": "区域图",
+   "cap": "吉林省土壤类型分布（图例为黑土）",
+   "dir": "figs/u52",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u52/45_31e646.jpg",
+   "name": "45_31e646.jpg",
+   "type": "region",
+   "label": "区域图",
+   "cap": "图 1 自然土壤剖面（①②为未命名层）；图 2 吉林省土壤类型分布",
+   "dir": "figs/u52",
+   "confidence": "high"
+  },
+  {
+   "src": "/figs/u52/45_6523d9.jpg",
+   "name": "45_6523d9.jpg",
+   "type": "landscape",
+   "label": "景观/示意图",
+   "cap": "土壤与其他自然地理要素的关系示意",
+   "dir": "figs/u52",
+   "confidence": "high"
+  }
+ ]
+}

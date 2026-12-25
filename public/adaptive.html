@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>地球秘境 · 难度自适应练习</title>
+<link rel="stylesheet" href="/design-system.css">
+<link rel="stylesheet" href="/theme-v2.css">
+<style>
+:root{--a-bg:#F5F3EF;--a-surface:#FFFEFC;--a-surface2:#F4F2ED;--a-line:rgba(217,213,206,.95);--a-line2:rgba(190,185,177,.95);
+  --a-ink:#2F3338;--a-ink2:#555B62;--a-ink3:#82888F;--a-brand:#5F7D95;--a-brandink:#3F5668;--a-ok:#5E8B72;--a-warn:#A9855A;--a-err:#A26E68}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;color:var(--a-ink);font-size:15px;line-height:1.65;min-height:100vh;
+  background:radial-gradient(1100px 560px at 8% -12%,#DCE6EB 0%,rgba(220,230,235,0) 60%),radial-gradient(920px 480px at 96% -2%,#EFE6DA 0%,rgba(239,230,218,0) 56%),linear-gradient(180deg,#F5F3EF 0%,#ECE9E3 100%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:20px 18px 70px}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border-radius:16px;color:#F7F5F1;background:linear-gradient(135deg,#46596C 0%,#536B7F 52%,#5E7789 100%);box-shadow:0 2px 14px -6px rgba(47,51,56,.45);margin-bottom:18px}
+header.top .logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:20px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28)}
+header.top h1{font-size:19px;margin:0;letter-spacing:.5px}
+header.top .sub{font-size:12px;opacity:.82;display:block}
+header.top .spacer{flex:1}
+header.top a.back{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:9px;padding:6px 12px;font-size:13px}
+.card{background:var(--a-surface);border:1px solid var(--a-line);border-radius:14px;box-shadow:0 1px 2px rgba(58,66,74,.05),0 5px 16px -8px rgba(58,66,74,.14);padding:18px 20px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:18px}
+.sub2{color:var(--a-ink3);font-size:13px}
+.muted{color:var(--a-ink3);font-size:12.5px}
+.btn{appearance:none;border:none;cursor:pointer;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(180deg,#6E8CA4,#5F7D95 52%,#4C677D);box-shadow:0 4px 12px -6px rgba(63,86,104,.7);transition:.15s}
+.btn:hover{filter:brightness(1.05)} .btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--a-surface);color:var(--a-brandink);border:1px solid var(--a-line2);box-shadow:none}
+.btn.sm{padding:7px 13px;font-size:13px;border-radius:8px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.meter{height:10px;border-radius:99px;background:#EBE8E2;overflow:hidden;margin:12px 0 4px;position:relative}
+.meter>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8FA8BA,#5F7D95);transition:width .4s}
+.meter .mid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(47,51,56,.18)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.kpi{background:var(--a-surface2);border:1px solid var(--a-line);border-radius:12px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:20px;color:var(--a-brandink);line-height:1.3}
+.kpi span{font-size:12px;color:var(--a-ink3)}
+.stage-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stage-tag{font-size:12px;color:var(--a-brandink);background:rgba(95,125,149,.12);border-radius:999px;padding:3px 11px}
+.qstem{font-size:16px;font-weight:600;line-height:1.7;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--a-line);border-radius:11px;padding:12px 14px;margin-bottom:9px;background:var(--a-surface);cursor:pointer;font-size:14.5px;transition:.15s;color:var(--a-ink)}
+.opt:hover{border-color:#8FA8BA;background:var(--a-surface2)}
+.opt .k{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--a-surface2);border:1px solid var(--a-line);font-size:12px;margin-right:10px;font-weight:600;color:var(--a-brandink)}
+.opt.sel{border-color:#8FA8BA;background:rgba(95,125,149,.08)}
+.opt.ok{border-color:#7FA98F;background:#E3EFE9}
+.opt.no{border-color:#B58C86;background:#F6E6E4}
+.opt.dim{opacity:.6}
+.fb{border-radius:12px;padding:14px 16px;margin-top:12px;font-size:14px}
+.fb.good{background:rgba(94,139,114,.13);border:1px solid rgba(94,139,114,.35)}
+.fb.bad{background:rgba(162,110,104,.13);border:1px solid rgba(162,110,104,.35)}
+.fb b{display:block;margin-bottom:4px}
+.why{margin-top:8px;font-size:13px;color:var(--a-ink2);line-height:1.7}
+.empty{color:var(--a-ink3);text-align:center;padding:36px 10px}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#2F3338;color:#fff;padding:10px 20px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.on{opacity:1}
+@media(max-width:640px){.wrap{padding:14px 12px 60px}.kpis{grid-template-columns:repeat(3,1fr)}header.top h1{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">适</div>
+    <div><h1>难度自适应练习</h1><span class="sub">高一地理 · 必修一 · 按你的能力选「答对概率约 70%」的题</span></div>
+    <div class="spacer"></div>
+    <a class="back" href="/hub">← 学习中心</a>
+  </header>
+  <div id="view"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+var ID = null, ABILITY = null, ITEMS = [], IDX = 0, ANSWERED = false;
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},2200)}
+function api(p){return fetch(p+(p.indexOf('?')<0?'?':'&')+'sid='+encodeURIComponent(ID.sid)+'&tk='+encodeURIComponent(ID.tk)).then(function(r){return r.json()})}
+function post(p,b){return fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({sid:ID.sid,tk:ID.tk},b||{}))}).then(function(r){return r.json()})}
+function view(){return $('#view')}
+
+function renderAbility(a, note){
+  var pct=Math.round((Math.max(-3,Math.min(3,a.theta))+3)/6*100);
+  var h='<div class="card"><div class="stage-head"><span class="stage-tag">能力估计 · 2PL IRT</span>'+
+    '<span class="muted">θ 由你的作答历史做 EAP 估计；只用于选题，不做任何学情定性</span></div>'+
+    '<h2>'+esc(a.ability.code)+' · '+esc(a.ability.label)+'</h2>'+
+    '<p class="sub2">'+esc(a.ability.tip)+'</p>'+
+    '<div class="meter"><i style="width:'+pct+'%"></i><span class="mid"></span></div>'+
+    '<div class="muted">能力值 θ = '+a.theta.toFixed(2)+'（范围 −3 到 +3，0 为中等；不确定度 SE '+a.se.toFixed(2)+'）</div>'+
+    '<div class="kpis">'+
+      '<div class="kpi"><b>'+a.n+'</b><span>已作答记录</span></div>'+
+      '<div class="kpi"><b>'+a.items.length+'</b><span>本轮题目</span></div>'+
+      '<div class="kpi"><b>'+(a.pool!=null?a.pool:'—')+'</b><span>候选题池</span></div>'+
+    '</div>'+
+    (note?'<p class="muted" style="margin-top:10px">'+esc(note)+'</p>':'')+
+  '</div>';
+  return h;
+}
+
+function renderQuestion(){
+  if(IDX>=ITEMS.length){loadBatch();return}
+  ANSWERED=false;
+  var q=ITEMS[IDX];
+  var h=renderAbility(ABILITY,'答对 → 能力值上升，下一轮题目变难；答错 → 能力值下降，下一轮题目变易。');
+  h+='<div class="card"><div class="stage-head"><span class="stage-tag">第 '+(IDX+1)+' / '+ITEMS.length+' 题</span>'+
+    '<span class="muted">'+esc(q.lessonTitle||('课时 '+q.lesson))+' · 难度 '+q.difficulty+' 档 · 预估答对概率 '+Math.round(q.p*100)+'%</span></div>'+
+    '<div class="qstem">'+esc(q.stem)+'</div><div id="opts">';
+  q.opts.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'"><span class="k">'+'ABCDEF'[i]+'</span>'+esc(o)+'</button>'});
+  h+='</div><div id="fb"></div>'+(q.kind==='multi'?'<div class="btnrow"><button class="btn" id="submitMulti" disabled>提交答案</button><span class="muted">多选题：选出全部正确项再提交</span></div>':'')+'</div>';
+  view().innerHTML=h;
+  var selected=[];
+  Array.prototype.forEach.call(document.querySelectorAll('#opts .opt'),function(btn){
+    btn.onclick=function(){
+      if(ANSWERED)return;
+      var i=Number(btn.dataset.i);
+      if(q.kind==='multi'){
+        if(btn.classList.contains('sel')){btn.classList.remove('sel');selected=selected.filter(function(x){return x!==i})}
+        else{btn.classList.add('sel');selected.push(i)}
+        $('#submitMulti').disabled=!selected.length;
+      }else{
+        submit(q,[i]);
+      }
+    };
+  });
+  var sm=$('#submitMulti');
+  if(sm)sm.onclick=function(){if(selected.length)submit(q,selected.slice())};
+}
+
+function submit(q,picked){
+  if(ANSWERED)return; ANSWERED=true;
+  var sm=$('#submitMulti'); if(sm)sm.disabled=true;
+  Array.prototype.forEach.call(document.querySelectorAll('#opts .opt'),function(b){b.disabled=true});
+  post('/api/adaptive/answer',{lesson:q.lesson,qid:q.id,picked:picked}).then(function(r){
+    if(!r||!r.ok){toast((r&&r.err)||'提交失败');ANSWERED=false;return}
+    var ans=r.ans||[];
+    Array.prototype.forEach.call(document.querySelectorAll('#opts .opt'),function(b){
+      var i=Number(b.dataset.i);b.classList.remove('sel');
+      if(ans.indexOf(i)>=0)b.classList.add('ok');
+      else if(picked.indexOf(i)>=0)b.classList.add('no');
+      else b.classList.add('dim');
+    });
+    var dir=r.delta>0?'+':'';
+    ABILITY={theta:r.theta,se:r.se,n:r.n,ability:r.ability,items:ITEMS,pool:ABILITY.pool};
+    var h='<div class="fb '+(r.correct?'good':'bad')+'"><b>'+(r.correct?'答对了':'答错了')+'</b>'+
+      '<div class="why">正确答案：'+ans.map(function(i){return 'ABCDEF'[i]}).join('、')+'　·　能力值 θ '+ABILITY.theta.toFixed(2)+'（'+(r.delta===0?'不变':dir+r.delta.toFixed(2))+'）</div></div>';
+    h+='<div class="btnrow"><button class="btn" id="nextQ">'+(IDX+1<ITEMS.length?'下一题 →':'再来一轮 →')+'</button></div>';
+    $('#fb').innerHTML=h;
+    $('#nextQ').onclick=function(){IDX++;if(IDX>=ITEMS.length)loadBatch();else renderQuestion()};
+  }).catch(function(e){toast('提交失败：'+e.message);ANSWERED=false});
+}
+
+function loadBatch(){
+  view().innerHTML='<div class="card"><div class="empty">正在按你的能力选题…</div></div>';
+  api('/api/adaptive?limit=5').then(function(r){
+    if(!r||!r.ok){view().innerHTML='<div class="card"><div class="empty">'+esc((r&&r.err)||'加载失败')+'</div></div>';return}
+    ABILITY={theta:r.theta,se:r.se,n:r.n,ability:r.ability,items:r.items,pool:r.pool};
+    ITEMS=r.items||[];IDX=0;
+    if(!ITEMS.length){
+      view().innerHTML=renderAbility(ABILITY,'候选题池为空（可能本课时题目已练完或缺少难度参数）。')+
+        '<div class="card"><div class="btnrow"><button class="btn ghost" id="reload">重新选题</button><a class="btn" href="/hub">回学习中心</a></div></div>';
+      $('#reload').onclick=loadBatch;return;
+    }
+    renderQuestion();
+  }).catch(function(e){view().innerHTML='<div class="card"><div class="empty">加载失败：'+esc(e.message)+'</div></div>'});
+}
+
+function boot(){
+  try{ID=JSON.parse(localStorage.getItem('ZZ_IDENTITY')||'null')}catch(e){ID=null}
+  if(!ID||!ID.sid||!ID.tk){
+    view().innerHTML='<div class="card"><h2>请先登录</h2><p class="sub2">用学号和姓名在学习中心登录后，即可使用难度自适应练习。</p>'+
+      '<div class="btnrow"><a class="btn" href="/hub">去登录 →</a></div></div>';
+    return;
+  }
+  loadBatch();
+}
+boot();
+</script>
+</body>
+</html>

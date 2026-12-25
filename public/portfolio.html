@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" href="/design-system.css">
+<title>地球秘境 · 我的作品集</title>
+<style>
+:root{--bg:#081527;--card:#12284a;--line:#1e3a63;--tx:#e8eefc;--mut:#8fa6c9;--blue:#5b8cff;--cyan:#38d6c9;--gold:#e5b95c;--green:#3ecf8e}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#14325c 0%,var(--bg) 55%) fixed;color:var(--tx);
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:20px;margin:0}
+.spacer{flex:1}
+.card{background:linear-gradient(180deg,#12284a,#0f2342);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.muted{color:var(--mut);font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:10px;padding:9px 18px;font-size:14px;font-weight:600;cursor:pointer;background:linear-gradient(135deg,#2b5bd7,#3f7bff);color:#fff;text-decoration:none}
+.btn.ghost{background:#0d2140;border:1px solid var(--line);color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.work{background:#0d2140;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.15s}
+.work:hover{border-color:var(--blue);transform:translateY(-2px)}
+.work .t{font-weight:700;font-size:15px}
+.work .m{color:var(--mut);font-size:12px;margin-top:4px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;margin-left:6px;background:#0f3328;color:#7de3b6}
+.code{font:700 20px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;color:var(--gold);background:#0b1c33;border:1px dashed #6b5216;border-radius:10px;padding:8px 12px;display:inline-block}
+.modal{position:fixed;inset:0;background:rgba(3,10,22,.82);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+.modal.on{display:flex}
+.modal .box{width:min(920px,100%);height:min(80vh,720px);background:#0d1f38;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.modal .hd{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.modal iframe{flex:1;border:0;background:#fff}
+.empty{color:var(--mut);text-align:center;padding:26px 0}
+</style>
+<link rel="stylesheet" href="/theme-v2.css">
+</head>
+<body>
+<a class="skip-link" href="#content">跳到主要内容</a>
+<div class="wrap" id="content">
+  <header>
+    <div><h1>我的作品集</h1><div class="muted">作品 · 改稿 · 徽章 · 家长码</div></div>
+    <div class="spacer"></div>
+    <a href="/hub" class="btn ghost">学习中心</a>
+    <a href="/" class="btn ghost">门户</a>
+  </header>
+  <div id="app"><div class="card"><div class="empty">加载中…</div></div></div>
+</div>
+<div class="modal" id="modal"><div class="box"><div class="hd"><b id="mTitle"></b><span class="spacer"></span><button class="btn ghost" id="mClose">关闭</button></div><iframe id="mFrame" sandbox="allow-scripts"></iframe></div></div>
+<script>
+'use strict';
+var ID = null; try { ID = JSON.parse(localStorage.getItem('ZZ_IDENTITY') || 'null'); } catch (e) {}
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function $(s){ return document.querySelector(s); }
+if (!ID || !ID.sid) {
+  $('#app').innerHTML = '<div class="card"><div class="empty">请先在门户用「学号 + 姓名」登录，再回到这里。</div></div>';
+} else {
+  fetch('/api/portfolio?sid=' + encodeURIComponent(ID.sid) + '&tk=' + encodeURIComponent(ID.tk)).then(function(r){ return r.json(); }).then(function(j){
+    if (!j || !j.ok) { $('#app').innerHTML = '<div class="card"><div class="empty">' + esc((j && j.err) || '加载失败') + '</div></div>'; return; }
+    var works = j.works.length ? j.works.map(function(w){
+      return '<div class="work" data-id="' + esc(w.id) + '"><div class="t">' + esc(w.title || ('课时 ' + w.lesson + ' 作品')) + '</div>' +
+        '<div class="m">课时 ' + esc(w.lesson) + ' · ' + new Date(w.updatedAt || w.ts).toLocaleString('zh-CN') + '</div>' +
+        '<div class="m">' + (w.revised ? '已改稿' + (w.revRound ? '（第 ' + w.revRound + ' 轮）' : '') : '初稿') + (w.note ? ' · ' + esc(w.note) : '') + '</div></div>';
+    }).join('') : '<div class="empty">还没有提交过作品——去课时站第三关「造浪工坊」做一件吧。</div>';
+    var badges = j.badges.length ? j.badges.map(function(b){
+      return '<span class="tag" style="margin:0 6px 6px 0">' + esc(b.lesson) + ' · 第 ' + esc(b.rank) + ' 名</span>';
+    }).join('') : '<span class="muted">暂无徽章</span>';
+    $('#app').innerHTML =
+      '<div class="card"><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">' +
+      '<div><b style="font-size:17px">' + esc(j.name) + '</b><div class="muted">' + esc(j.cls || '') + ' · 学号 ' + esc(j.sid) + '</div></div>' +
+      '<div class="spacer" style="flex:1"></div>' +
+      '<div><div class="muted">家长码（给家长看进度用）</div><span class="code" id="pcode">' + esc(j.parentCode) + '</span>' +
+      '<div class="muted" style="margin-top:4px">家长打开 <b>/parent</b>，输入学号 + 这个码</div></div></div></div>' +
+      '<div class="card"><h3 style="margin:0 0 8px">我的徽章</h3>' + badges + '</div>' +
+      '<div class="card"><h3 style="margin:0 0 10px">我的作品（' + j.works.length + '）</h3><div class="grid">' + works + '</div></div>';
+    document.querySelectorAll('.work').forEach(function(el){
+      el.addEventListener('click', function(){
+        fetch('/api/portfolio/work?id=' + encodeURIComponent(el.dataset.id) + '&sid=' + encodeURIComponent(ID.sid) + '&tk=' + encodeURIComponent(ID.tk))
+          .then(function(r){ return r.json(); }).then(function(w){
+            if (!w || !w.ok) { alert((w && w.err) || '无法打开'); return; }
+            $('#mTitle').textContent = w.title || ('课时 ' + w.lesson + ' 作品');
+            $('#mFrame').srcdoc = w.html || '';
+            $('#modal').classList.add('on');
+          });
+      });
+    });
+  });
+}
+$('#mClose').addEventListener('click', function(){ $('#modal').classList.remove('on'); });
+</script>
+</body>
+</html>

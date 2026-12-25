@@ -1,0 +1,13 @@
+# 地球秘境 · 具名隧道配置模板
+# 用法：
+#   1) cloudflared tunnel create geo-classroom   → 得到 credentials 文件
+#   2) 把 credentials 拷到 /etc/cloudflared/geo-classroom.json
+#   3) 本文件拷到 /etc/cloudflared/config.yml，改 hostname
+#   4) cloudflared tunnel route dns geo-classroom geo.你的域名
+tunnel: geo-classroom
+credentials-file: /etc/cloudflared/geo-classroom.json
+
+ingress:
+  - hostname: geo.你的域名
+    service: http://127.0.0.1:3000
+  - service: http_status:404

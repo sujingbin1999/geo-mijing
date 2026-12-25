@@ -1,0 +1,27 @@
+{
+  "name": "geo-mijing",
+  "version": "2.0.0",
+  "private": false,
+  "description": "地球秘境 · 高中地理 AI 辅助教学系列主项目：湘教版必修一 21 课时五关闯关 · 学习中心 · 教师实时看板 · 家长端 · 作品集 · LTI 1.3",
+  "main": "server.js",
+  "license": "MIT",
+  "keywords": ["geography", "education", "ai-tutor", "irt", "spaced-repetition", "lti", "nodejs"],
+  "scripts": {
+    "start": "node server.js",
+    "test": "node scripts/verify_phase1.js && node scripts/verify_phase2.js && node scripts/verify_phase3.js && node scripts/verify_progress_restore_20261218.js && node scripts/verify_adaptive.js && node scripts/verify_evidence.js && node scripts/verify_store_cloud.js && node scripts/verify_theme_morandi.js",
+    "test:phase1": "node scripts/verify_phase1.js",
+    "test:phase2": "node scripts/verify_phase2.js",
+    "test:phase3": "node scripts/verify_phase3.js",
+    "test:restore": "node scripts/verify_progress_restore_20261218.js",
+    "test:adaptive": "node scripts/verify_adaptive.js",
+    "test:evidence": "node scripts/verify_evidence.js",
+    "test:cloud": "node scripts/verify_store_cloud.js",
+    "test:theme": "node scripts/verify_theme_morandi.js",
+    "audit": "node scripts/geo_audit.js",
+    "evidence:export": "node scripts/evidence_export.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {}
+}

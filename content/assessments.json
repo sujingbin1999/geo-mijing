@@ -1,0 +1,176 @@
+{
+  "version": "1.0",
+  "forms": [
+    {
+      "id": "baseline",
+      "name": "基线测验",
+      "salt": "base-2026",
+      "n": 8,
+      "note": "第一次上课前完成，不扣分，用于测量起点",
+      "items": [
+        {
+          "id": "za9e632a4",
+          "lesson": "5.2",
+          "kp": "u52k1",
+          "stage": "l5"
+        },
+        {
+          "id": "za377da97",
+          "lesson": "3.1",
+          "kp": "u31k2",
+          "stage": "l5"
+        },
+        {
+          "id": "zdfd62e51",
+          "lesson": "3.2",
+          "kp": "u32k1",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_14",
+          "lesson": "3.3",
+          "kp": "u33k1",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_14",
+          "lesson": "6.1",
+          "kp": "t61k15",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_r5k4",
+          "lesson": "R5",
+          "kp": "r5k4",
+          "stage": "l5"
+        },
+        {
+          "id": "z_u11_c",
+          "lesson": "1.1",
+          "kp": "u11k7",
+          "stage": "l5"
+        },
+        {
+          "id": "z_u12_c",
+          "lesson": "1.2",
+          "kp": "u12k4",
+          "stage": "l5"
+        }
+      ]
+    },
+    {
+      "id": "post",
+      "name": "单元后测",
+      "salt": "post-2026",
+      "n": 8,
+      "note": "单元学完后完成，用于测量即时增益",
+      "items": [
+        {
+          "id": "l5_4",
+          "lesson": "1.1",
+          "kp": "u11k8",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_4",
+          "lesson": "1.2",
+          "kp": "u12k5",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_4",
+          "lesson": "1.3",
+          "kp": "u13k6",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_4",
+          "lesson": "1.4",
+          "kp": "u14k6",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_4",
+          "lesson": "2.1",
+          "kp": "u21k6",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_4",
+          "lesson": "2.2",
+          "kp": "u22k6",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_4",
+          "lesson": "2.3",
+          "kp": "u23k6",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_4",
+          "lesson": "3.1",
+          "kp": "u31k2",
+          "stage": "l5"
+        }
+      ]
+    },
+    {
+      "id": "delayed",
+      "name": "延迟后测",
+      "salt": "delay-2026",
+      "n": 8,
+      "note": "单元结束 2—4 周后完成，用于测量保持率",
+      "items": [
+        {
+          "id": "l5_5",
+          "lesson": "1.1",
+          "kp": "u11k6",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_5",
+          "lesson": "1.2",
+          "kp": "u12k8",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_5",
+          "lesson": "1.3",
+          "kp": "u13k7",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_5",
+          "lesson": "1.4",
+          "kp": "u14k7",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_5",
+          "lesson": "2.1",
+          "kp": "u21k7",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_5",
+          "lesson": "2.2",
+          "kp": "u22k2",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_5",
+          "lesson": "2.3",
+          "kp": "u23k3",
+          "stage": "l5"
+        },
+        {
+          "id": "l5_5",
+          "lesson": "3.1",
+          "kp": "u31k2",
+          "stage": "l5"
+        }
+      ]
+    }
+  ]
+}

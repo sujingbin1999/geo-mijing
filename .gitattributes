@@ -1,0 +1,14 @@
+# 统一使用 LF 换行，避免 Windows 检出后脚本在 Linux 上出现 CRLF 问题
+* text=auto eol=lf
+
+# 二进制资源不做换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.bmp binary
+*.db binary
+*.zip binary
+*.gz binary

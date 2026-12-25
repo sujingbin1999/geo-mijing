@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/design-system.css">
+<title>正在进入地球秘境…</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#0b1220; color:#e2e8f0;
+    font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .card { background:#111c31; border:1px solid #24324d; border-radius:18px; padding:30px 34px; max-width:520px; width:calc(100% - 32px);
+    box-shadow:0 18px 50px rgba(0,0,0,.45); text-align:center; }
+  h1 { font-size:20px; margin:0 0 10px; }
+  p { color:#a9b6cc; line-height:1.7; margin:8px 0; font-size:14px; }
+  .btn { display:inline-block; margin-top:14px; padding:10px 20px; border-radius:10px; background:#2563eb; color:#fff; text-decoration:none; font-size:15px; }
+  .err { color:#fca5a5; }
+  .spin { width:34px; height:34px; border-radius:50%; border:3px solid #24324d; border-top-color:#38bdf8; margin:4px auto 14px; animation:r 0.9s linear infinite; }
+  @keyframes r { to { transform: rotate(360deg); } }
+</style>
+<link rel="stylesheet" href="/theme-v2.css">
+</head>
+<body id="content">
+<a class="skip-link" href="#content">跳到主要内容</a>
+<div class="card" id="box">
+  <div class="spin"></div>
+  <h1>正在进入地球秘境…</h1>
+  <p>正在从学习平台同步你的身份，请稍候。</p>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var role = q.get('role') || '';
+  var box = document.getElementById('box');
+  function fail(msg) {
+    box.innerHTML = '<h1>无法进入</h1><p class="err">' + msg + '</p><p>请回到学习平台重新点击本课程；如果仍然失败，请联系老师。</p>';
+  }
+  if (role === 'teacher') {
+    var nm = q.get('name') || '';
+    box.innerHTML = '<h1>教师身份已通过 LTI 验证</h1>' +
+      '<p>' + (nm ? '欢迎，' + nm.replace(/[<>&]/g, '') + '。' : '') + '教师账号请使用教师口令进入班级看板。</p>' +
+      '<a class="btn" href="/admin.html">进入教师看板</a>';
+    return;
+  }
+  var sid = q.get('sid') || '', name = q.get('name') || '', tk = q.get('tk') || '', next = q.get('next') || '/hub';
+  if (!sid || !name || !tk) return fail('启动参数不完整（缺少 sid / name / tk）。');
+  if (!/^\/(lessons|hub|portfolio|parent|content|index\.html)/.test(next)) next = '/hub';
+  try {
+    localStorage.setItem('ZZ_IDENTITY', JSON.stringify({ sid: sid, name: name, tk: tk }));
+  } catch (e) { return fail('浏览器禁止了本地存储，无法保持登录状态。'); }
+  setTimeout(function () { location.replace(next); }, 120);
+})();
+</script>
+</body>
+</html>

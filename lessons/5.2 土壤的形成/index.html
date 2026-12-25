@@ -1,0 +1,3130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<link rel="stylesheet" href="/design-system.css">
+<title>土壤的形成 · 五关闯关 | 高一地理 3.1</title>
+<style>
+  :root{
+    --c-bg:#F8F8F7;
+    --c-bg-2:#F0EFEE;
+    --c-surface:#FFFFFF;
+    --c-surface-2:#F5F5F4;
+    --c-line:rgba(228,223,221,0.950);
+    --c-line-2:rgba(205,196,192,0.950);
+    --c-ink:#221B19;
+    --c-ink-2:#68554D;
+    --c-ink-3:#8E7A71;
+    --c-brand:#8A4416;
+    --c-brand-2:#D4AA7A;
+    --c-brand-ink:#6C2911;
+    --c-accent:#8A6A1A;
+    --c-ok:#12805C;    --c-ok-bg:rgba(18,128,92,0.110);
+    --c-warn:#A85D10;  --c-warn-bg:rgba(168,93,16,0.120);
+    --c-err:#B93A34;   --c-err-bg:rgba(185,58,52,0.110);
+    --c-g1:#D4AA7A;
+    --c-g2:#AA5322;
+    --c-g3:#C22948;
+    --c-g4:#8A6A1A;
+    --c-g5:#B93A34;
+    --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:22px; --sp-6:30px; --sp-7:44px;
+    --fs-xs:12px; --fs-sm:13.5px; --fs-base:15px; --fs-md:16.5px; --fs-lg:20px; --fs-xl:26px; --fs-2xl:34px;
+    --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:999px;
+    --sh-1:0 1px 2px rgba(9,17,32,.05), 0 2px 8px rgba(9,17,32,.05);
+    --sh-2:0 4px 14px rgba(9,17,32,.09), 0 12px 34px rgba(9,17,32,.08);
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--font);
+    font-size:var(--fs-base);
+    color:var(--c-ink);
+    background:
+      radial-gradient(1100px 520px at 12% -8%, #dcecfb 0%, rgba(220,236,251,0) 62%),
+      radial-gradient(900px 460px at 92% 4%, #e6f2ff 0%, rgba(230,242,255,0) 58%),
+      linear-gradient(180deg, var(--c-bg) 0%, var(--c-bg-2) 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:var(--sp-5) var(--sp-4) 90px;}
+
+  /* ── 顶部 ── */
+  header.top{
+    background:linear-gradient(135deg,#0f4c81 0%, #1d6fb8 42%, #3aa6d8 100%);
+    color:#fff;border-radius:var(--r-lg);padding:var(--sp-6) var(--sp-6) var(--sp-5);
+    box-shadow:var(--sh-2);position:relative;overflow:hidden;
+  }
+  header.top::after{
+    content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 68%);
+  }
+  .crumb{font-size:var(--fs-sm);opacity:.9;letter-spacing:.4px;}
+  h1.title{margin:var(--sp-2) 0 var(--sp-2);font-size:var(--fs-2xl);line-height:1.25;font-weight:800;letter-spacing:.5px;}
+  .subtitle{font-size:var(--fs-md);opacity:.95;}
+  .badges{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-4);}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:var(--r-pill);
+    padding:3px 12px;font-size:var(--fs-xs);backdrop-filter:blur(4px);}
+  .progressline{margin-top:var(--sp-5);display:flex;align-items:center;gap:var(--sp-3);}
+  .bar{flex:1;height:9px;border-radius:var(--r-pill);background:rgba(255,255,255,.24);overflow:hidden;}
+  .bar > i{display:block;height:100%;width:0%;border-radius:var(--r-pill);
+    background:linear-gradient(90deg,#ffd28a,#ffe9c2);transition:width .5s cubic-bezier(.4,0,.2,1);}
+  .progressline b{font-size:var(--fs-sm);font-weight:700;white-space:nowrap;}
+
+  /* ── 关卡导航 ── */
+  nav.gates{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--sp-3);margin:var(--sp-5) 0;}
+  .gnav{
+    background:var(--c-surface);border:1.5px solid var(--c-line);border-radius:var(--r-md);
+    padding:var(--sp-3) var(--sp-2);text-align:center;cursor:pointer;transition:.22s;position:relative;
+  }
+  .gnav:hover{transform:translateY(-2px);box-shadow:var(--sh-1);border-color:var(--c-line-2);}
+  .gnav .ic{font-size:22px;display:block;line-height:1.2;}
+  .gnav .nm{font-size:var(--fs-sm);font-weight:700;margin-top:3px;color:var(--c-ink-2);}
+  .gnav .sb{font-size:var(--fs-xs);color:var(--c-ink-3);}
+  .gnav.on{border-color:transparent;box-shadow:var(--sh-2);color:#fff;}
+  .gnav.on .nm,.gnav.on .sb{color:#fff;}
+  .gnav.on[data-k="g1"]{background:linear-gradient(135deg,#2f9ed8,#1d6fb8);}
+  .gnav.on[data-k="g2"]{background:linear-gradient(135deg,#3f7fd0,#2456a8);}
+  .gnav.on[data-k="g3"]{background:linear-gradient(135deg,#7a6bd0,#5a49b0);}
+  .gnav.on[data-k="g4"]{background:linear-gradient(135deg,#c07a2e,#9c5c14);}
+  .gnav.on[data-k="g5"]{background:linear-gradient(135deg,#c2453f,#9a2f2a);}
+  .gnav.on[data-k="g6"]{background:linear-gradient(135deg,#b8860b,#8a6408);}
+  .gnav .done{position:absolute;top:6px;right:8px;font-size:var(--fs-xs);color:var(--c-ok);font-weight:800;}
+  .gnav.on .done{color:#c9ffe6;}
+
+  /* ── 面板 ── */
+  section.panel{display:none;animation:fade .32s ease;}
+  section.panel.on{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .card{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-lg);
+    padding:var(--sp-5) var(--sp-5);box-shadow:var(--sh-1);margin-bottom:var(--sp-4);}
+  .card h2{margin:0 0 var(--sp-2);font-size:var(--fs-lg);font-weight:800;color:var(--c-ink);}
+  .card h3{margin:var(--sp-4) 0 var(--sp-2);font-size:var(--fs-md);font-weight:700;color:var(--c-brand-ink);}
+  .lead{color:var(--c-ink-2);font-size:var(--fs-base);margin:0 0 var(--sp-3);}
+  .muted{color:var(--c-ink-3);font-size:var(--fs-sm);}
+  .tagline{display:inline-block;background:var(--c-surface-2);border:1px solid var(--c-line);
+    border-radius:var(--r-pill);padding:2px 12px;font-size:var(--fs-xs);color:var(--c-brand-ink);font-weight:700;margin-bottom:var(--sp-2);}
+
+  .btn{appearance:none;border:none;border-radius:var(--r-pill);padding:10px 22px;font-size:var(--fs-base);
+    font-weight:700;font-family:inherit;cursor:pointer;transition:.2s;background:var(--c-brand);color:#fff;box-shadow:var(--sh-1);}
+  .btn:hover{background:var(--c-brand-ink);transform:translateY(-1px);}
+  .btn.ghost{background:var(--c-surface);color:var(--c-brand-ink);border:1.5px solid var(--c-line-2);}
+  .btn.ghost:hover{background:var(--c-surface-2);color:var(--c-brand-ink);}
+  .btn.acc{background:var(--c-accent);}
+  .btn.acc:hover{background:#c96a12;}
+  .btn.sm{padding:6px 15px;font-size:var(--fs-sm);}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+  .btnrow{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-4);}
+
+  /* ── 学伴对话 ── */
+  .chat{display:flex;flex-direction:column;gap:var(--sp-4);}
+  .turn{display:flex;gap:var(--sp-3);align-items:flex-start;}
+  .turn.me{flex-direction:row-reverse;}
+  .av{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;font-size:21px;
+    background:linear-gradient(135deg,#d9ecfb,#b9dcf6);border:1.5px solid #a8d3f0;}
+  .turn.me .av{background:linear-gradient(135deg,#ffe6cd,#ffd3a6);border-color:#f3c193;}
+  .bubble{background:var(--c-surface-2);border:1px solid var(--c-line);border-radius:var(--r-md);
+    padding:var(--sp-3) var(--sp-4);max-width:min(760px,86%);font-size:var(--fs-base);}
+  .turn.me .bubble{background:#e8f3fd;border-color:#c3ddf5;}
+  .bubble .who{font-size:var(--fs-xs);font-weight:800;color:var(--c-brand-ink);margin-bottom:2px;}
+  .turn.me .bubble .who{color:#9c5c14;}
+  .bubble.scene{background:linear-gradient(135deg,#f4f9ff,#eaf3fc);border-left:4px solid var(--c-brand-2);}
+  .bubble.reply{border-left:4px solid var(--c-accent);}
+  .bubble.follow{background:var(--c-warn-bg);border-color:#f2ddc0;font-size:var(--fs-sm);color:#7a4a12;}
+  .bubble.reveal{background:var(--c-ok-bg);border-color:#bfe6d4;border-left:4px solid var(--c-ok);}
+
+  .opts{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-3);}
+  .opt{text-align:left;background:var(--c-surface);border:1.5px solid var(--c-line);border-radius:var(--r-md);
+    padding:var(--sp-3) var(--sp-4);font-size:var(--fs-base);font-family:inherit;color:var(--c-ink);
+    cursor:pointer;transition:.18s;line-height:1.55;}
+  .opt:hover{border-color:var(--c-brand-2);background:#f4faff;transform:translateX(3px);}
+  .opt.picked{border-color:var(--c-brand);background:#eaf4fd;font-weight:600;}
+  .opt:disabled{cursor:default;opacity:.62;transform:none;}
+  .opt .flag{display:inline-block;font-size:var(--fs-xs);background:var(--c-warn-bg);color:var(--c-warn);
+    border-radius:var(--r-pill);padding:0 8px;margin-left:6px;font-weight:700;}
+
+  .hintcard{background:linear-gradient(135deg,#fff8ec,#fdf1e2);border:1px dashed #e8c79a;border-radius:var(--r-md);
+    padding:var(--sp-3) var(--sp-4);margin-top:var(--sp-3);font-size:var(--fs-sm);color:#7a4a12;}
+  .hintcard b{color:#a35a0a;}
+
+  .matchrow{display:grid;grid-template-columns:150px 1fr;gap:var(--sp-3);align-items:center;margin-bottom:var(--sp-3);}
+  .matchrow .left{font-weight:700;color:var(--c-brand-ink);background:var(--c-surface-2);
+    border:1px solid var(--c-line);border-radius:var(--r-sm);padding:var(--sp-2) var(--sp-3);text-align:center;}
+  .matchrow select{font-family:inherit;font-size:var(--fs-sm);padding:8px 10px;border-radius:var(--r-sm);
+    border:1.5px solid var(--c-line-2);background:var(--c-surface);color:var(--c-ink);width:100%;}
+  .matchrow.right-ok select{border-color:var(--c-ok);background:var(--c-ok-bg);}
+  .matchrow.right-no select{border-color:var(--c-err);background:var(--c-err-bg);}
+  .matchwhy{grid-column:1/-1;font-size:var(--fs-sm);color:var(--c-ink-2);background:var(--c-surface-2);
+    border-radius:var(--r-sm);padding:var(--sp-2) var(--sp-3);}
+
+  .steps{display:flex;flex-direction:column;gap:var(--sp-3);}
+  .step{border:1px solid var(--c-line);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);background:var(--c-surface-2);}
+  .step.locked{opacity:.5;}
+  .step .q{font-weight:700;margin-bottom:var(--sp-2);}
+  .step .why{font-size:var(--fs-sm);color:var(--c-ink-2);background:var(--c-ok-bg);border-radius:var(--r-sm);
+    padding:var(--sp-2) var(--sp-3);margin-top:var(--sp-2);}
+  .step .why.no{background:var(--c-err-bg);}
+  .miniopt{display:inline-block;margin:4px 6px 0 0;padding:6px 14px;border-radius:var(--r-pill);
+    border:1.5px solid var(--c-line-2);background:var(--c-surface);cursor:pointer;font-size:var(--fs-sm);font-family:inherit;}
+  .miniopt:hover{border-color:var(--c-brand-2);}
+  .miniopt.pick{border-color:var(--c-brand);background:#eaf4fd;font-weight:700;}
+  .miniopt.ok{border-color:var(--c-ok);background:var(--c-ok-bg);font-weight:700;}
+  .miniopt.no{border-color:var(--c-err);background:var(--c-err-bg);}
+
+  textarea.ta{width:100%;font-family:inherit;font-size:var(--fs-base);border:1.5px solid var(--c-line-2);
+    border-radius:var(--r-md);padding:var(--sp-3);min-height:96px;resize:vertical;color:var(--c-ink);background:var(--c-surface);}
+  textarea.ta:focus{outline:none;border-color:var(--c-brand-2);box-shadow:0 0 0 3px rgba(47,158,216,.15);}
+  input.tx{font-family:inherit;font-size:var(--fs-base);border:1.5px solid var(--c-line-2);border-radius:var(--r-sm);
+    padding:9px 12px;color:var(--c-ink);background:var(--c-surface);width:100%;}
+  input.tx:focus{outline:none;border-color:var(--c-brand-2);box-shadow:0 0 0 3px rgba(47,158,216,.15);}
+
+  /* ── 题目 ── */
+  .qbox{border:1px solid var(--c-line);border-radius:var(--r-md);padding:var(--sp-4);margin-bottom:var(--sp-3);background:var(--c-surface);}
+  .qhead{display:flex;gap:var(--sp-2);align-items:baseline;margin-bottom:var(--sp-2);}
+  .qno{font-weight:800;color:var(--c-brand);font-size:var(--fs-sm);}
+  .qkind{font-size:var(--fs-xs);background:var(--c-surface-2);border:1px solid var(--c-line);border-radius:var(--r-pill);
+    padding:0 9px;color:var(--c-ink-3);font-weight:700;}
+  .qstem{font-size:var(--fs-md);font-weight:600;margin-bottom:var(--sp-2);}
+  .qmat{font-size:var(--fs-sm);color:var(--c-ink-2);background:var(--c-surface-2);border-left:3px solid var(--c-brand-2);
+    border-radius:var(--r-sm);padding:var(--sp-2) var(--sp-3);margin-bottom:var(--sp-3);line-height:1.7;}
+  .qimg{max-width:100%;border-radius:var(--r-sm);border:1px solid var(--c-line);margin:var(--sp-2) 0;display:block;}
+  .qopts{display:flex;flex-direction:column;gap:var(--sp-2);}
+  .qopt{text-align:left;display:flex;gap:var(--sp-2);align-items:flex-start;background:var(--c-surface-2);
+    border:1.5px solid var(--c-line);border-radius:var(--r-sm);padding:9px 14px;cursor:pointer;font-family:inherit;
+    font-size:var(--fs-base);color:var(--c-ink);transition:.16s;line-height:1.55;}
+  .qopt:hover{border-color:var(--c-brand-2);}
+  .qopt .k{font-weight:800;color:var(--c-brand);flex:0 0 18px;}
+  .qopt.sel{border-color:var(--c-brand);background:#eaf4fd;}
+  .qopt.ok{border-color:var(--c-ok);background:var(--c-ok-bg);}
+  .qopt.no{border-color:var(--c-err);background:var(--c-err-bg);}
+  .qfb{margin-top:var(--sp-3);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);font-size:var(--fs-sm);line-height:1.72;}
+  .qfb.ok{background:var(--c-ok-bg);border:1px solid #bfe6d4;}
+  .qfb.no{background:var(--c-err-bg);border:1px solid #f0cfcd;}
+  .qfb b{color:var(--c-brand-ink);}
+  .cause{display:inline-block;background:var(--c-warn-bg);color:var(--c-warn);border-radius:var(--r-pill);
+    padding:1px 10px;font-size:var(--fs-xs);font-weight:800;margin-right:6px;}
+
+  .blankrow{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;margin:var(--sp-2) 0;}
+  .blankrow select{font-family:inherit;font-size:var(--fs-sm);padding:5px 10px;border-radius:var(--r-pill);
+    border:1.5px solid var(--c-line-2);background:var(--c-surface);color:var(--c-ink);}
+  .blankrow select.ok{border-color:var(--c-ok);background:var(--c-ok-bg);}
+  .blankrow select.no{border-color:var(--c-err);background:var(--c-err-bg);}
+
+  /* ── 结果 / 统计 ── */
+  .scorecard{background:linear-gradient(135deg,#0f4c81,#2f9ed8);color:#fff;border-radius:var(--r-lg);
+    padding:var(--sp-5);text-align:center;box-shadow:var(--sh-2);}
+  .scorecard .big{font-size:46px;font-weight:800;line-height:1.1;}
+  .scorecard .sub{opacity:.94;font-size:var(--fs-md);}
+  .scorecard.pass{background:linear-gradient(135deg,#12805a,#1f9d6b);}
+  .scorecard.fail{background:linear-gradient(135deg,#9a2f2a,#c2453f);}
+
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:var(--sp-3);margin-top:var(--sp-3);}
+  .kv .item{background:var(--c-surface-2);border:1px solid var(--c-line);border-radius:var(--r-md);padding:var(--sp-3);text-align:center;}
+  .kv .item b{display:block;font-size:var(--fs-xl);color:var(--c-brand-ink);font-weight:800;}
+  .kv .item span{font-size:var(--fs-xs);color:var(--c-ink-3);}
+
+  .checklist{display:flex;flex-direction:column;gap:var(--sp-2);}
+  .chk{display:flex;gap:var(--sp-2);align-items:flex-start;background:var(--c-surface-2);border:1px solid var(--c-line);
+    border-radius:var(--r-sm);padding:var(--sp-2) var(--sp-3);font-size:var(--fs-sm);cursor:pointer;}
+  .chk input{margin-top:4px;flex:0 0 auto;width:16px;height:16px;accent-color:var(--c-brand);}
+  .chk.on{background:var(--c-ok-bg);border-color:#bfe6d4;}
+
+  pre.prompt{background:#0f2233;color:#dbeaf7;border-radius:var(--r-md);padding:var(--sp-4);overflow:auto;
+    font-size:var(--fs-sm);line-height:1.7;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;}
+  .pill{display:inline-block;background:var(--c-surface-2);border:1px solid var(--c-line);border-radius:var(--r-pill);
+    padding:3px 12px;font-size:var(--fs-xs);margin:0 6px 6px 0;color:var(--c-ink-2);}
+  .demotag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#fff3cd;color:#7a5b00;font-size:var(--fs-xs);font-weight:700;border:1px solid #f0d68a;}
+.work[data-demo="1"]{border-color:#f0d68a;background:#fffdf5;}
+.work{border:1px solid var(--c-line);border-radius:var(--r-md);padding:var(--sp-3);margin-bottom:var(--sp-3);background:var(--c-surface);}
+  .work .wt{font-weight:700;color:var(--c-brand-ink);}
+  .frame{width:100%;height:340px;border:1px solid var(--c-line);border-radius:var(--r-sm);background:#fff;margin-top:var(--sp-2);}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#12293f;color:#fff;
+    padding:11px 22px;border-radius:var(--r-pill);font-size:var(--fs-sm);box-shadow:var(--sh-2);opacity:0;
+    transition:.3s;pointer-events:none;z-index:99;}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+  .divider{height:1px;background:var(--c-line);margin:var(--sp-5) 0;}
+  .flowline{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;font-size:var(--fs-sm);color:var(--c-ink-2);}
+  .flowline .n{background:var(--c-surface-2);border:1px solid var(--c-line);border-radius:var(--r-pill);padding:3px 12px;}
+
+  /* ── 徽章体系 ── */
+  .medal{display:block;filter:drop-shadow(0 3px 7px rgba(18,41,63,.18));}
+  .medalwrap{display:inline-block;position:relative;}
+  .medalwrap .shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;}
+  .bdgwall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-3);}
+  .bdgcell{text-align:center;background:var(--c-surface-2);border:1px solid var(--c-line);border-radius:var(--r-md);
+    padding:var(--sp-3) var(--sp-2);transition:.22s;position:relative;}
+  .bdgcell:hover{transform:translateY(-3px);box-shadow:var(--sh-2);border-color:var(--c-line-2);}
+  .bdgcell.locked{opacity:.4;filter:grayscale(.9);}
+  .bdgcell .bn{font-size:var(--fs-sm);font-weight:800;color:var(--c-ink);margin-top:var(--sp-2);line-height:1.3;}
+  .bdgcell .bu{font-size:var(--fs-xs);color:var(--c-ink-3);margin-top:2px;}
+  .bdgcell .bt{font-size:var(--fs-xs);font-weight:800;margin-top:3px;letter-spacing:.5px;}
+  .tier-gold{color:#B8860B;} .tier-silver{color:#7C8B99;} .tier-bronze{color:#A96A31;}
+  .chaptag{display:inline-flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-sm);font-weight:800;
+    color:var(--c-brand-ink);margin:var(--sp-5) 0 var(--sp-2);}
+  .chaptag i{width:9px;height:9px;border-radius:50%;display:inline-block;}
+
+  /* ── 排行榜 ── */
+  .rank{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-3);}
+  .rankrow{display:grid;grid-template-columns:46px 46px 1fr auto auto;gap:var(--sp-3);align-items:center;
+    background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3);}
+  .rankrow.me{border-color:var(--c-brand-2);background:linear-gradient(90deg,#f2f9ff,#fff);box-shadow:var(--sh-1);}
+  .rankrow .rk{font-weight:800;font-size:var(--fs-md);color:var(--c-ink-3);text-align:center;}
+  .rankrow.r1 .rk{color:#C9931B;} .rankrow.r2 .rk{color:#8B9AA8;} .rankrow.r3 .rk{color:#A96A31;}
+  .rankrow .rn{font-weight:700;color:var(--c-ink);}
+  .rankrow .rt{font-size:var(--fs-xs);color:var(--c-ink-3);}
+  .rankrow .rs{font-size:var(--fs-sm);font-weight:800;color:var(--c-brand-ink);white-space:nowrap;}
+  .rankempty{padding:var(--sp-6);text-align:center;color:var(--c-ink-3);
+    background:var(--c-surface-2);border:1px dashed var(--c-line-2);border-radius:var(--r-md);}
+  /* 互评评分（1—5 分） */
+  .starrow{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:12px 0 0}
+  .starrow .stlabel{font-weight:800;font-size:var(--fs-xs);color:var(--c-ink-2);margin-right:4px}
+  .star{border:0;background:transparent;font-size:24px;line-height:1;color:#c9d3e0;cursor:pointer;padding:0 2px;transition:transform .08s}
+  .star:hover{transform:scale(1.15)}
+  .star.on{color:#F5A623}
+  .stval{font-weight:800;color:#B8860B;font-size:var(--fs-xs);min-width:46px;margin-left:6px}
+  .codebox{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-xs);word-break:break-all;
+    background:var(--c-surface-2);border:1px solid var(--c-line);border-radius:var(--r-sm);
+    padding:var(--sp-3);color:var(--c-ink-2);margin-top:var(--sp-2);max-height:130px;overflow:auto;}
+  .hero{display:flex;gap:var(--sp-5);align-items:center;flex-wrap:wrap;}
+  .hero .txt{flex:1;min-width:230px;}
+  .hero .txt h3{margin:0 0 var(--sp-2);font-size:var(--fs-lg);}
+  .legend{display:flex;gap:var(--sp-4);flex-wrap:wrap;margin-top:var(--sp-3);}
+  .legend .lg{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-sm);color:var(--c-ink-2);}
+
+  @media (max-width:720px){
+    nav.gates{grid-template-columns:repeat(3,1fr);}
+    h1.title{font-size:26px;}
+    .matchrow{grid-template-columns:1fr;}
+    .bubble{max-width:100%;}
+    .rankrow{grid-template-columns:34px 40px 1fr auto;gap:var(--sp-2);}
+    .rankrow .rt{display:none;}
+    .bdgwall{grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+  @media (max-width:430px){
+    .bdgwall{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .bdgcell{padding:var(--sp-2) var(--sp-1);}
+  }
+
+
+  /* ── 画布：三处低饱和光晕织出纵深，而非平铺单色 ── */
+  body{
+    background:
+      radial-gradient(1180px 600px at 6% -14%, rgba(212,170,122,0.340) 0%, rgba(0,0,0,0) 60%),
+      radial-gradient(980px 520px at 97% -2%, rgba(138,106,26,0.260) 0%, rgba(0,0,0,0) 58%),
+      radial-gradient(880px 720px at 50% 116%, rgba(170,83,34,0.200) 0%, rgba(0,0,0,0) 62%),
+      linear-gradient(180deg, var(--c-bg) 0%, var(--c-bg-2) 100%);
+  }
+  body, .card, .panel, .gnav, header.top{ -webkit-font-smoothing:antialiased; }
+  ::selection{ background:rgba(170,83,34,0.300); color:#fff; }
+
+  /* ── 顶部英雄区：深→主→亮三段渐变 + 顶部内高光 + 彩色投影 ── */
+  header.top{
+    background:linear-gradient(135deg, #301E1A 0%, #AA5322 46%, #84501D 100%);
+    border:1px solid rgba(255,255,255,.10);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.18),
+      inset 0 -1px 0 rgba(0,0,0,.10),
+      0 1px 2px rgba(9,17,32,.10),
+      0 18px 44px -20px rgba(170,83,34,0.550);
+    letter-spacing:.01em;
+  }
+  header.top h1{ text-shadow:0 1px 2px rgba(9,17,32,.28); }
+
+  /* ── 关卡导航：玻璃层 + 身份色选中态 ── */
+  nav.gates .gnav{
+    background:rgba(255,255,255,.78);
+    backdrop-filter:saturate(180%) blur(12px);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+    border:1px solid var(--c-line);
+    box-shadow:var(--sh-1);
+  }
+  nav.gates .gnav.on{
+    border-color:rgba(138,68,22,0.550);
+    background:linear-gradient(180deg, rgba(138,68,22,0.100), rgba(255,255,255,.92));
+    box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 6px 18px -8px rgba(170,83,34,0.550);
+  }
+
+  /* ── 卡片：白色面 + 发丝线 + 分层阴影 ── */
+  .card{
+    background:var(--c-surface);
+    border:1px solid var(--c-line);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.9),
+      0 1px 2px rgba(9,17,32,.05),
+      0 6px 18px -10px rgba(9,17,32,.16);
+  }
+  .card h3{ color:var(--c-brand-ink); }
+
+  /* ── 按钮：渐变填充 + 内高光，hover 微升 ── */
+  .btn{
+    background:linear-gradient(180deg, #C06C23 0%, var(--c-brand) 52%, #6C2911 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 1px 2px rgba(9,17,32,.14), 0 6px 16px -8px rgba(170,83,34,0.550);
+    transition:transform .16s cubic-bezier(.2,.7,.3,1), box-shadow .16s, filter .16s;
+  }
+  .btn:hover{ background:linear-gradient(180deg, #C06C23 0%, #6C2911 100%); transform:translateY(-1px); }
+  .btn:active{ transform:translateY(0); filter:saturate(.94); }
+  .btn.ghost{
+    background:rgba(255,255,255,.72);
+    border:1px solid var(--c-line-2);
+    box-shadow:0 1px 2px rgba(9,17,32,.04);
+  }
+  .btn.ghost:hover{ background:#fff; border-color:rgba(138,68,22,0.550); color:var(--c-brand-ink); }
+  .btn.acc{ background:linear-gradient(180deg, #BF9E29 0%, var(--c-accent) 60%, #6D5715 100%); }
+  .btn.acc:hover{ background:linear-gradient(180deg, #BF9E29 0%, #6D5715 100%); }
+
+  /* ── 进度条：身份色推进 + 高光点 ── */
+  .bar{ background:rgba(255,255,255,.22); box-shadow:inset 0 1px 2px rgba(0,0,0,.14); }
+  .bar > i{
+    background:linear-gradient(90deg, rgba(255,255,255,.58) 0%, #D4AA7A 46%, rgba(255,255,255,.80) 100%);
+    box-shadow:0 0 14px -2px rgba(170,83,34,0.550);
+  }
+
+  /* ── 焦点环：键盘可达性也是高级感的一部分 ── */
+  :where(a,button,input,select,textarea,[tabindex]):focus-visible{
+    outline:2px solid rgba(138,68,22,0.700); outline-offset:2px; border-radius:6px;
+  }
+
+  /* ── 滚动条 ── */
+  ::-webkit-scrollbar{ width:10px; height:10px; }
+  ::-webkit-scrollbar-track{ background:transparent; }
+  ::-webkit-scrollbar-thumb{
+    background:rgba(170,83,34,0.260); border-radius:999px; border:2px solid transparent; background-clip:content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover{ background:rgba(170,83,34,0.420); background-clip:content-box; }
+
+  /* ═══════════════════════════════════════════════════════════
+     PREMIUM FRAMEWORK —— 国际顶尖教育技术应用的视觉语言
+     分层中性色 · 彩色发丝线 · 克制多层阴影 · 精准焦点环 · 内高光
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── 画布：三处低饱和光晕织出纵深，而非平铺单色 ── */
+  body{
+    background:
+      radial-gradient(1180px 600px at 6% -14%, rgba(212,170,122,0.340) 0%, rgba(0,0,0,0) 60%),
+      radial-gradient(980px 520px at 97% -2%, rgba(138,106,26,0.260) 0%, rgba(0,0,0,0) 58%),
+      radial-gradient(880px 720px at 50% 116%, rgba(170,83,34,0.200) 0%, rgba(0,0,0,0) 62%),
+      linear-gradient(180deg, var(--c-bg) 0%, var(--c-bg-2) 100%);
+  }
+  body, .card, .panel, .gnav, header.top{ -webkit-font-smoothing:antialiased; }
+  ::selection{ background:rgba(170,83,34,0.300); color:#fff; }
+
+  /* ── 顶部英雄区：深→主→亮三段渐变 + 顶部内高光 + 彩色投影 ── */
+  header.top{
+    background:linear-gradient(135deg, #301E1A 0%, #AA5322 46%, #84501D 100%);
+    border:1px solid rgba(255,255,255,.10);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.18),
+      inset 0 -1px 0 rgba(0,0,0,.10),
+      0 1px 2px rgba(9,17,32,.10),
+      0 18px 44px -20px rgba(170,83,34,0.550);
+    letter-spacing:.01em;
+  }
+  header.top h1{ text-shadow:0 1px 2px rgba(9,17,32,.28); }
+
+  /* ── 关卡导航：玻璃层 + 身份色选中态 ── */
+  nav.gates .gnav{
+    background:rgba(255,255,255,.78);
+    backdrop-filter:saturate(180%) blur(12px);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+    border:1px solid var(--c-line);
+    box-shadow:var(--sh-1);
+  }
+  nav.gates .gnav.on{
+    border-color:rgba(138,68,22,0.550);
+    background:linear-gradient(180deg, rgba(138,68,22,0.100), rgba(255,255,255,.92));
+    box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 6px 18px -8px rgba(170,83,34,0.550);
+  }
+
+  /* ── 卡片：白色面 + 发丝线 + 分层阴影 ── */
+  .card{
+    background:var(--c-surface);
+    border:1px solid var(--c-line);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.9),
+      0 1px 2px rgba(9,17,32,.05),
+      0 6px 18px -10px rgba(9,17,32,.16);
+  }
+  .card h3{ color:var(--c-brand-ink); }
+
+  /* ── 按钮：渐变填充 + 内高光，hover 微升 ── */
+  .btn{
+    background:linear-gradient(180deg, #C06C23 0%, var(--c-brand) 52%, #6C2911 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 1px 2px rgba(9,17,32,.14), 0 6px 16px -8px rgba(170,83,34,0.550);
+    transition:transform .16s cubic-bezier(.2,.7,.3,1), box-shadow .16s, filter .16s;
+  }
+  .btn:hover{ background:linear-gradient(180deg, #C06C23 0%, #6C2911 100%); transform:translateY(-1px); }
+  .btn:active{ transform:translateY(0); filter:saturate(.94); }
+  .btn.ghost{
+    background:rgba(255,255,255,.72);
+    border:1px solid var(--c-line-2);
+    box-shadow:0 1px 2px rgba(9,17,32,.04);
+  }
+  .btn.ghost:hover{ background:#fff; border-color:rgba(138,68,22,0.550); color:var(--c-brand-ink); }
+  .btn.acc{ background:linear-gradient(180deg, #BF9E29 0%, var(--c-accent) 60%, #6D5715 100%); }
+  .btn.acc:hover{ background:linear-gradient(180deg, #BF9E29 0%, #6D5715 100%); }
+
+  /* ── 进度条：身份色推进 + 高光点 ── */
+  .bar{ background:rgba(255,255,255,.22); box-shadow:inset 0 1px 2px rgba(0,0,0,.14); }
+  .bar > i{
+    background:linear-gradient(90deg, rgba(255,255,255,.58) 0%, #D4AA7A 46%, rgba(255,255,255,.80) 100%);
+    box-shadow:0 0 14px -2px rgba(170,83,34,0.550);
+  }
+
+  /* ── 焦点环：键盘可达性也是高级感的一部分 ── */
+  :where(a,button,input,select,textarea,[tabindex]):focus-visible{
+    outline:2px solid rgba(138,68,22,0.700); outline-offset:2px; border-radius:6px;
+  }
+
+  /* ── 滚动条 ── */
+  ::-webkit-scrollbar{ width:10px; height:10px; }
+  ::-webkit-scrollbar-track{ background:transparent; }
+  ::-webkit-scrollbar-thumb{
+    background:rgba(170,83,34,0.260); border-radius:999px; border:2px solid transparent; background-clip:content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover{ background:rgba(170,83,34,0.420); background-clip:content-box; }
+
+
+
+  position:absolute;top:6px;right:8px;font-size:11px;line-height:1;
+  background:rgba(0,0,0,.5);border-radius:9px;padding:3px 5px;
+}
+
+/* ═══ 关卡锁定样式 · GATE-LOCK-2026 ═══ */
+.gnav{position:relative;}
+.gnav.lock{opacity:.42;filter:grayscale(.6);cursor:not-allowed;}
+.gnav.lock:hover{transform:none!important;box-shadow:none!important;}
+.gnav.lock .nm{text-decoration:line-through;}
+.gnav .lockmark{position:absolute;top:6px;right:8px;font-size:11px;line-height:1;background:rgba(0,0,0,.5);border-radius:9px;padding:3px 5px;}
+
+  /* ── 自动授章状态 · AUTO-AWARD-2026 ── */
+  .awardbox{margin:10px 0 4px;padding:14px 16px;border-radius:14px;border:1px dashed var(--hair,#d8dee9);background:var(--surface-2,rgba(255,255,255,.55));}
+  .awardbox .awline{font-size:1.02rem;font-weight:700;letter-spacing:.2px;}
+  .awardbox .awsub{font-size:.84rem;opacity:.75;margin-top:5px;}
+  .awardbox.ok{border-style:solid;border-width:1.5px;}
+  .awardbox.tier-gold{border-color:#d4a017;background:linear-gradient(135deg,rgba(255,215,0,.16),rgba(255,255,255,.5));}
+  .awardbox.tier-silver{border-color:#9aa5b1;background:linear-gradient(135deg,rgba(192,192,192,.20),rgba(255,255,255,.5));}
+  .awardbox.tier-bronze{border-color:#b07a4a;background:linear-gradient(135deg,rgba(176,122,74,.16),rgba(255,255,255,.5));}
+  /* G1-COMPACT-2026 新手村精简样式 */
+  .g1Plan{margin:8px 0 0;}
+  .g1Plan>summary{cursor:pointer;font-weight:700;color:var(--c-brand-ink);font-size:var(--fs-base);padding:4px 0;}
+  .g1Plan[open]>summary{margin-bottom:6px;}
+  .bubble .scene{font-size:var(--fs-sm);color:var(--c-ink-2);padding-left:9px;border-left:3px solid var(--c-brand-2);margin-bottom:6px;line-height:1.55;}
+  .bubble .followin{margin-top:8px;padding-top:7px;border-top:1px dashed var(--c-line-2);font-size:var(--fs-sm);color:#7a4a12;}
+  .g1Trap>summary{cursor:pointer;font-weight:700;color:#a35a0a;}
+  .g1Trap[open]>summary{margin-bottom:4px;}
+</style>
+<link rel="stylesheet" href="/theme-morandi.css">
+</head>
+<body>
+<a class="skip-link" href="#content">跳到主要内容</a>
+<div class="wrap" id="content">
+
+  <header class="top">
+    <div class="crumb" id="hdCrumb">高一地理 · 湘教版必修第一册</div>
+    <h1 class="title" id="hdTitle">课时站</h1>
+    <div class="subtitle" id="hdSub">五关闯关</div>
+    <div class="badges" id="hdPills"></div>
+    <div class="progressline">
+      <span style="font-size:13px;opacity:.9">学习进度</span>
+      <div class="bar"><i id="progressFill"></i></div>
+      <b id="progressTxt">0 / 5 关</b>
+    </div>
+  </header>
+
+  <nav class="gates" id="gateNav"></nav>
+
+  <!-- ══════════ 第一关 · 新手村 ══════════ -->
+  <section class="panel on" data-p="g1">
+    <div class="card" id="g1Intro">
+      <span class="tagline">第一关 · 新手村</span>
+      <h2 id="g1IntroTitle">和学伴聊着学</h2>
+      <p class="lead" id="g1IntroLead"></p>
+      <div class="muted" id="g1Turns" style="margin-top:8px;font-size:13px"></div>
+      <div class="btnrow">
+        <button class="btn" id="btnStartChat">开始对话 →</button>
+      </div>
+    </div>
+
+    <div class="card" id="g1ChatCard" style="display:none">
+      <span class="tagline" id="g1Tag">回合</span>
+      <div class="chat" id="g1Chat"></div>
+      <div id="g1Ctrl"></div>
+    </div>
+
+    <div class="card" id="g1QuizCard" style="display:none">
+      <span class="tagline">新手村 · 预习核查</span>
+      <h2 id="g1QuizHead">4 道小题快速自查（不计分）</h2>
+      <p class="lead">不计分，做错不扣分；只为帮你定位第二关要重点看的地方。</p>
+      <div id="g1Quiz"></div>
+      <div class="btnrow">
+        <button class="btn ghost" id="btnG1QuizCheck">查看核查结果</button>
+        <button class="btn" id="btnToG2" disabled>进入第二关 · 探海迷雾 →</button>
+      </div>
+      <div id="g1QuizResult"></div>
+    </div>
+
+    <div class="card" id="g1EndCard" style="display:none">
+      <span class="tagline">新手村 · 通关</span>
+      <h2>你已经完成的思考动作</h2>
+      <div id="g1Badges"></div>
+      <p class="lead" id="g1EndNote"></p>
+    </div>
+  </section>
+
+  <!-- ══════════ 第二关 · 探海迷雾 ══════════ -->
+  <section class="panel" data-p="g2">
+    <div class="card">
+      <span class="tagline">第二关 · 探海迷雾</span>
+      <h2 id="g2Title">逐点暴露：一个一个过</h2>
+      <p class="lead">每答一题立刻给你反馈：对在哪、错在哪、属于哪一类错因。做完可以看「知识点回看」，再点「错题重做」把不稳的点夯实。</p>
+      <div class="kv" id="g2Kv"></div>
+    </div>
+    <div class="card">
+      <div id="g2Quiz"></div>
+      <div class="btnrow">
+        <button class="btn ghost" id="btnG2Redo">错题重做</button>
+        <button class="btn" id="btnG2Finish" disabled>完成本关，进入第三关 →</button>
+      </div>
+    </div>
+    <div class="card" id="g2KpCard" style="display:none">
+      <h2>知识点回看</h2>
+      <div id="g2Kp"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 第三关 · 造浪工坊 ══════════ -->
+  <section class="panel" data-p="g3">
+    <div class="card">
+      <span class="tagline">第三关 · 造浪工坊</span>
+      <h2 id="g3Title">做一张属于你的交互网页</h2>
+      <p class="lead" id="g3Brief"></p>
+      <div class="flowline" style="margin-top:12px">
+        <span class="n">① 生成提示词</span><span>→</span>
+        <span class="n">② 发给 AI 生成 HTML</span><span>→</span>
+        <span class="n">③ 按清单自查</span><span>→</span>
+        <span class="n">④ 提交作品</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>① 勾选你的作品要素，自动生成「救命提示词」</h3>
+      <div class="checklist" id="g3Checks"></div>
+      <div class="btnrow">
+        <button class="btn" id="btnGenPrompt">生成提示词</button>
+        <button class="btn ghost" id="btnCopyPrompt" disabled>复制</button>
+      </div>
+      <div id="g3PromptBox" style="margin-top:16px;display:none">
+        <pre class="prompt" id="g3Prompt"></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>② 完成后的自查清单（课本依据）</h3>
+      <div class="checklist" id="g3SelfCheck"></div>
+      <p class="muted" style="margin-top:10px">自查全打勾，再提交。老师看的是「你自己发现的错」，不是「一次就对」。</p>
+    </div>
+
+    <div class="card">
+      <h3>③ 提交作品</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div><label class="muted">你的姓名</label><input class="tx" id="g3Name" placeholder="如：张三" /></div>
+        <div><label class="muted">作品标题</label><input class="tx" id="g3Title" placeholder="如：我的地理小站" /></div>
+      </div>
+      <div class="btnrow">
+        <label class="btn ghost sm" style="cursor:pointer">选择 index.html 文件<input type="file" id="g3File" accept=".html,.htm" hidden /></label>
+        <span class="muted" id="g3FileInfo" style="align-self:center">或直接把 HTML 粘贴到下方</span>
+      </div>
+      <textarea class="ta" id="g3Html" placeholder="把 AI 生成的单文件 HTML 完整粘贴到这里…" style="margin-top:12px;min-height:150px"></textarea>
+      <div class="btnrow">
+        <button class="btn" id="btnSubmitWork">提交作品</button>
+        <button class="btn ghost" id="btnToG4">去互评别人的作品 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 第四关 · 千帆互鉴 ══════════ -->
+  <section class="panel" data-p="g4">
+    <div class="card">
+      <span class="tagline">第四关 · 千帆互鉴</span>
+      <h2>评同学的真实作品：一处好 + 一处错 + 课本依据 + 评分</h2>
+      <p class="lead">互评不是打分，是「用课本当尺子」。你每指出别人一处错，都要求你给出课本依据——这个过程本身就是在复习。每份互评还要给出 1—5 分评分。</p>
+      <div class="hintcard">🔒 <b>通关规则：</b>至少真实评价 <b>1 份</b>同学作品才能通过本关（系统以服务端记录为准）。评分进入「作品特别徽章榜」——评分最高的前 10 位同学将获得<b>作品特别徽章</b>。</div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <input class="tx" id="g4Name" placeholder="输入你的姓名（与提交作品时一致）" style="max-width:320px" />
+        <button class="btn" id="btnG4Load">获取待评作品</button>
+      </div>
+      <div class="kv" id="g4Kv" style="margin-top:16px"></div>
+    </div>
+    <div class="card" id="g4TaskCard" style="display:none">
+      <h3>待评作品（同学在第三关上传的真实作品）</h3>
+      <div id="g4Tasks"></div>
+    </div>
+    <div class="card" id="g4MineCard" style="display:none">
+      <h3>我的作品收到的评价</h3>
+      <div id="g4Mine"></div>
+    </div>
+    <div class="card" id="g4TopCard" style="display:none">
+      <span class="tagline">作品特别徽章榜</span>
+      <h3>🏅 获评分最高的前 10 位同学</h3>
+      <div id="g4Top"></div>
+    </div>
+    <div class="card" id="g4ReviseCard" style="display:none">
+      <span class="tagline">二次修改 · 必做</span>
+      <h3>🔧 看 AI 点评 → 写修改要求 → 重新上传 HTML</h3>
+      <p class="lead">互评不是终点。系统会把<b>同学对你的评价</b>汇总成一份 <b>AI 点评</b>，列出必改清单。你要<b>逐条对照清单写下本次修改要求</b>，再把<b>改过的 HTML 文件</b>重新上传——这才是完成第四关。</p>
+      <div class="hintcard">🔒 <b>通关规则（本关两道硬门槛）：</b>① 真实评价 <b>≥1 份</b>同学作品；② 根据 AI 点评<b>提交二次修改稿</b>（写清修改要求 + 上传改过的 HTML）。<b>两项都完成才能进第五关。</b></div>
+
+      <div id="g4AiBox">
+        <h3>🤖 AI 点评（依据同学的真实评价生成）</h3>
+        <div id="g4Ai"><p class="lead">点上面的「获取待评作品」加载 AI 点评。</p></div>
+      </div>
+
+      <div class="divider"></div>
+      <h3>① 本次修改要求（必填，逐条对照上面的必改清单）</h3>
+      <div class="checklist" id="g4AiList"></div>
+      <textarea class="ta" id="g4ReviseNote" style="margin-top:12px;min-height:130px"
+        placeholder="按必改清单逐条写：我改了什么、依据课本哪一页、为什么这样改……&#10;例如：&#10;1. 第 1 条「关键过程」：我按课本把缺的那一步补上了，并标出名称；&#10;2. 第 2 条「标注与图例」：我给图补了图例、单位和数据来源。"></textarea>
+      <p class="muted" style="margin-top:6px">已写 <b id="g4NoteLen">0</b> 字，至少 15 字。写得太短会被服务端拦下。</p>
+
+      <div class="divider"></div>
+      <h3>② 上传修改后的 HTML 动画文件（必填）</h3>
+      <div class="btnrow">
+        <label class="btn ghost sm" style="cursor:pointer">选择修改后的 HTML 文件<input type="file" id="g4ReviseFile" accept=".html,.htm" hidden /></label>
+        <span class="muted" id="g4ReviseFileInfo" style="align-self:center">或把修改后的 HTML 完整粘贴到下方</span>
+      </div>
+      <textarea class="ta" id="g4ReviseHtml" style="margin-top:12px;min-height:150px" placeholder="把改过的单文件 HTML 完整粘贴到这里…"></textarea>
+      <div class="btnrow">
+        <button class="btn" id="btnSubmitRevise">提交二次修改稿</button>
+        <button class="btn ghost" id="btnReloadAi">重新加载 AI 点评</button>
+      </div>
+      <div id="g4ReviseDone" style="display:none;margin-top:14px">
+        <div class="hintcard" id="g4ReviseDoneTxt"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="btnrow">
+        <button class="btn" id="btnG4Finish" disabled>完成本关（还需：真实评价 ≥1 份 + 提交二次修改稿）</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 第五关 · 风暴终考 ══════════ -->
+  <section class="panel" data-p="g5">
+    <div class="card" id="g5Intro">
+      <span class="tagline">第五关 · 风暴终考</span>
+      <h2 id="g5Title">通关测 · 全对才通关</h2>
+      <p class="lead" id="g5Lead">题型对标学考。做错不要紧——系统会给出同类变式题，重做全部做对才能通关。</p>
+      <div class="btnrow">
+        <button class="btn" id="btnStartExam">开始通关测 →</button>
+        <button class="btn ghost" id="btnExtra">额外加练</button>
+      </div>
+    </div>
+    <div class="card" id="g5ExamCard" style="display:none">
+      <div id="g5Exam"></div>
+      <div class="btnrow">
+        <button class="btn" id="btnSubmitExam">交卷</button>
+      </div>
+      <div id="g5Result"></div>
+    </div>
+    <div class="card" id="g5ExtraCard" style="display:none">
+      <h3>额外加练（不计入通关测）</h3>
+      <div id="g5Extra"></div>
+    </div>
+    <div class="card" id="g5RedoCard" style="display:none">
+      <span class="tagline">错题重做</span>
+      <h3>🔁 类题重做：全部做对才能通关</h3>
+      <p class="lead">下面每一题都是你答错考题的「同类变式」：换一个情境，考同一个知识点。答对一题锁定一题；答错会给出知识点讲解，可以重新作答，直到做对为止。全部完成后点「确认通关」。</p>
+      <div id="g5Redo"></div>
+      <div class="btnrow">
+        <button class="btn acc" id="btnRedoFinish" disabled>确认通关 ✓</button>
+        <button class="btn ghost" id="btnRetryExam2">重新考一次</button>
+      </div>
+    </div>
+    <div class="card" id="g5ReviewCard" style="display:none">
+      <h3>错题回看与知识点回看</h3>
+      <div id="g5Review"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 第六栏 · 勋章榜 ══════════ -->
+  <section class="panel" data-p="g6">
+    <div class="card">
+      <span class="tagline">勋章榜 · 本课时徽章</span>
+      <div class="hero">
+        <div id="g6Medal"></div>
+        <div class="txt">
+          <h3 id="g6BadgeName">课时徽章</h3>
+          <p class="lead" id="g6BadgeMotto"></p>
+          <div class="legend" id="g6Legend"></div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <p class="muted" id="g6RuleNote"></p>
+    </div>
+
+    <div class="card">
+      <span class="tagline">通关榜</span>
+      <h2>本课时通关学生名单</h2>
+      <p class="lead">按「通关用时」从快到慢排列。前 10 名授金徽章，第 11—30 名授银徽章，其余通关同学授铜徽章。名单只统计已通关（终考全对，或错题经类题重做全部完成）的同学。</p>
+      <p class="muted">名单由系统自动维护：有网时同步到教师端「实时监控中心」，老师在后台即可看到每位同学的实时进度与已获徽章。</p>
+      <div class="btnrow">
+        <input class="tx" id="g6Name" placeholder="输入你的姓名" style="max-width:220px" />
+        <span class="muted" id="g6Sid" style="font-size:var(--fs-xs);align-self:center"></span>
+        <button class="btn" id="btnG6Join">登记 / 更新</button>
+        <button class="btn ghost" id="btnG6Refresh">刷新榜单</button>
+      </div>
+      <div class="rank" id="g6Rank"></div>
+    </div>
+
+    <div class="card">
+      <span class="tagline">作品榜</span>
+      <h2>获评分最高的前 10 份学生作品</h2>
+      <p class="lead">第三关提交的 HTML 作品，按「互评平均分」从高到低取前 10。进入前 10 的同学获得「作品特别徽章」。</p>
+      <div id="g6Works"></div>
+    </div>
+
+    <div class="card">
+      <span class="tagline">我的徽章收藏</span>
+      <h2>必修一 · 徽章墙</h2>
+      <p class="lead">全册 5 章 15 节，每节一枚专属徽章。走完一节就点亮一枚，集齐 15 枚解锁「必修一 · 满贯探索家」。</p>
+      <div id="g6Wall"></div>
+    </div>
+
+    <div class="card" id="g6AutoCard">
+      <span class="tagline">自动记录 · 无需通关码</span>
+      <h3>我的授章状态</h3>
+      <p class="muted">第五关通关测通关的那一刻（全对，或错题经类题重做全部做对），你的成绩与用时会自动写入教师端名单，并按时长为你颁发本课时徽章。整个过程不需要生成或发送任何通关码。</p>
+      <div class="awardbox" id="g6AwardBox"></div>
+      <div class="btnrow">
+        <button class="btn ghost" id="btnG6Sync">重新查询我的徽章</button>
+        <button class="btn ghost" id="btnG6Export">导出榜单备份</button>
+        <button class="btn ghost" id="btnG6Clear">清空本机榜单</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="card" style="text-align:center">
+    <span class="muted" id="footNote">五关闯关独立课时站</span><br>
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ═══════════════════════════════════════════════════════
+   课时独立站 · 前端逻辑
+   ═══════════════════════════════════════════════════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+/* ── 课时标识：生成新课时只需改这三行 ── */
+const UID = 'u52';
+const KEY = UID + '_lesson_state_v1';
+const RANK_KEY = UID + '_rank_board_v1';
+/* ── 由 UID 派生的本地存储键（新课时无需修改） ── */
+const LKEY_WORK = UID + '_local_work_';
+const LKEY_REVIEWS = UID + '_local_reviews';
+const RESET_TOKEN = UID + '-clear';
+/* 离线单文件版：不发任何网络请求，避免控制台出现无谓的加载失败 */
+const OFFLINE = typeof window !== 'undefined' && !!window.__U31_CONTENT__;
+
+let C = null;      // content/<UID>.json
+let D = null;      // content/g1_dialogue.json
+let S = loadState();
+
+function loadState() {
+  let st = null;
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) st = JSON.parse(raw);
+  } catch {}
+  if (!st || typeof st !== 'object') {
+    st = {
+      sid: '',
+      student: '',
+      activeSec: 0,
+      finalSec: null,
+      t0: null,
+      g1: { node: 0, answers: {}, chatDone: false, quiz: {}, quizChecked: false },
+      g2: { ans: {}, done: {} },
+      g3: { checks: [], selfChecks: [], submitted: false },
+      g4: { reviews: {}, reviewed: 0, revised: false, revRound: 0, reviseNote: '' },
+      g5: { ans: {}, submitted: false, score: null, redo: null },
+      gateDone: { g1: false, g2: false, g3: false, g4: false, g5: false }
+    };
+  }
+  /* ── 从入口页带进来的学生身份：?sid=学号&name=姓名 ── */
+  try {
+    const q = new URLSearchParams(location.search || '');
+    const qs = (q.get('sid') || '').trim();
+    const qn = (q.get('name') || '').trim();
+    if (qs) st.sid = qs;
+    if (qn) {
+      st.student = qn;
+      if (!st.g3) st.g3 = {};
+      if (!st.g3.name) st.g3.name = qn;
+    }
+  } catch (e) {}
+  return st;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} try { if (window.__postSoon) window.__postSoon(); } catch (e) {} }
+
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 1900);
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+/* 转义后把 **粗体** 渲染为 <b> */
+function em(s) {
+  return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+}
+function shuffle(a, seed) {
+  const arr = a.slice();
+  let s = seed || 7;
+  for (let i = arr.length - 1; i > 0; i--) {
+    s = (s * 9301 + 49297) % 233280;
+    const j = Math.floor((s / 233280) * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+const LETTER = ['A', 'B', 'C', 'D', 'E'];
+
+/* ── 错因诊断（按知识点 + 选项特征给出） ── */
+function diagnose(optText, kp) {
+  const rules = (C && C.causeRules) || [];
+  for (const r of rules) { try { if (new RegExp(r.re).test(optText)) return r; } catch (e) {} }
+  const fb = ((C && C.causeFallback) || {})[kp] || {};
+  return { tag: fb.tag || '概念混淆', tip: fb.tip || '回到课本对应段落再核对一遍。' };
+}
+
+/* ═══════════ 初始化 ═══════════ */
+/* 离线单文件版：把 assets/xxx.jpg 解析成内联的图片映射表，避免同图重复内联 */
+function resolveImgs(o) {
+  const M = window.__U31_IMGS__;
+  if (!M) return o;
+  const walk = (x) => {
+    if (typeof x === 'string') {
+      const m = /^assets\/(.+)$/.exec(x);
+      return (m && M[m[1]]) ? M[m[1]] : x;
+    }
+    if (Array.isArray(x)) return x.map(walk);
+    if (x && typeof x === 'object') { const r = {}; for (const k in x) r[k] = walk(x[k]); return r; }
+    return x;
+  };
+  return walk(o);
+}
+
+/* SAVE-FIX-2026 ═══ 服务器存档恢复 · RESTORE-2026 ═══
+   本机 localStorage 会因换网址 / 换电脑 / 清缓存而丢失。
+   每 5 秒的 /api/report 已把整份学习状态随进度一起存到服务器；
+   页面启动时用 /api/myprogress 取回 —— 已经通过的关卡和答题记录不会再丢。 */
+function _srvIdent() {
+  var sid = '', name = '', tk = '';
+  try { var z = JSON.parse(localStorage.getItem('ZZ_IDENTITY') || 'null') || {}; sid = z.sid || ''; name = z.name || ''; tk = z.tk || ''; } catch (e) {}
+  try { var q2 = new URLSearchParams(location.search || ''); if (!sid) sid = q2.get('sid') || ''; if (!name) name = q2.get('name') || ''; if (!tk) tk = q2.get('tk') || ''; } catch (e) {}
+  try { if (!tk && window.HUB_TOKEN) tk = window.HUB_TOKEN; } catch (e) {}
+  try { if (!tk && window.__AUTO_TK && window.__AUTO_TK_SID === String(sid || '').trim()) tk = window.__AUTO_TK; } catch (e) {}
+  try { if (!sid && S && S.sid) sid = S.sid; if (!name && S && S.student) name = S.student; } catch (e) {}
+  try { var zq = JSON.parse(localStorage.getItem('ZZ_IDENTITY') || 'null') || {}; if (sid && zq.sid && String(zq.sid) !== String(sid)) tk = ''; } catch (e) {}
+  return { sid: String(sid || '').trim(), name: String(name || '').trim(), tk: String(tk || '') };
+}
+function _gateCount(st) {
+  var n = 0;
+  try { ['g1', 'g2', 'g3', 'g4', 'g5'].forEach(function (k) { if (st && st.gateDone && st.gateDone[k]) n++; }); } catch (e) {}
+  return n;
+}
+
+/* 存档「含金量」（与服务端 stateScore 同口径）：通关关数为主，作答量为辅 */
+function _stScore(st) {
+  if (!st || typeof st !== 'object') return -1;
+  var g = st.gateDone || {};
+  var n = ['g1', 'g2', 'g3', 'g4', 'g5'].filter(function (k) { return !!g[k]; }).length * 10000;
+  try { var q = st.g1 || {}; n += (typeof q.node === 'number' ? q.node : 0) * 5 + Object.keys(q.answers || {}).length * 2; if (q.chatDone) n += 15; if (q.quizChecked) n += 5; } catch (e) {}
+  try { n += Object.keys((st.g2 && st.g2.ans) || {}).length * 2; } catch (e) {}
+  try { n += Object.keys((st.g2 && st.g2.done) || {}).length * 5; } catch (e) {}
+  try { if (st.g3 && (st.g3.submitted || st.g3.title)) n += 30; } catch (e) {}
+  try { n += Object.keys((st.g4 && st.g4.reviews) || {}).length * 5; } catch (e) {}
+  try { n += Object.keys((st.g5 && st.g5.ans) || {}).length * 2; } catch (e) {}
+  try { if (st.g5 && st.g5.submitted) n += 50; } catch (e) {}
+  return n;
+}
+
+var _tkP = null;
+/* 缺令牌时自动用 sid+name 换一个（与门户登录同一接口），换到后写回本地身份 */
+function ensureTk(id) {
+  if (!id || !id.sid || !id.name) return Promise.resolve('');
+  if (id.tk) return Promise.resolve(id.tk);
+  if (window.__AUTO_TK && window.__AUTO_TK_SID === id.sid) return Promise.resolve(window.__AUTO_TK);
+  if (_tkP) return _tkP;
+  _tkP = fetch('/api/login', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ sid: id.sid, name: id.name }),
+  }).then(function (x) { return x.json(); }).then(function (r) {
+    _tkP = null;
+    if (r && r.ok && r.tk) {
+      window.__AUTO_TK = r.tk; window.__AUTO_TK_SID = id.sid;
+      try {
+        var z = JSON.parse(localStorage.getItem('ZZ_IDENTITY') || 'null') || {};
+        z.sid = r.sid || id.sid; z.name = r.name || id.name; z.tk = r.tk;
+        localStorage.setItem('ZZ_IDENTITY', JSON.stringify(z));
+      } catch (e) {}
+      return r.tk;
+    }
+    return '';
+  }).catch(function () { _tkP = null; return ''; });
+  return _tkP;
+}
+window.ensureTk = ensureTk;
+async function restoreFromServer() {
+  try {
+    var id = _srvIdent();
+    if (id.sid && !id.tk) { try { id.tk = await ensureTk(id); } catch (e) {} }
+    if (!id.sid || !id.tk) return;
+    var lesson = window.LESSON_NO || (typeof D !== 'undefined' && D && D.meta && D.meta.no) || UID;
+    var url = '/api/myprogress?sid=' + encodeURIComponent(id.sid) + '&name=' + encodeURIComponent(id.name) + '&lesson=' + encodeURIComponent(lesson) + '&uid=' + encodeURIComponent(UID) + '&tk=' + encodeURIComponent(id.tk);
+    var r = await fetch(url).then(function (x) { return x.json(); }).catch(function () { return null; });
+    if (!r || !r.ok || !r.state || typeof r.state !== 'object') return;
+    var srv = r.state;
+    if (_stScore(srv) > _stScore(S)) {
+      var keepSid = S.sid, keepNm = S.student;
+      S = srv;
+      if (!S.gateDone) S.gateDone = {};
+      if (!S.sid && keepSid) S.sid = keepSid;
+      if (!S.student && keepNm) S.student = keepNm;
+      save();
+      window.__restoredFromServer = true;
+    } else if (r.gates) {
+      var ch = false;
+      ['g1', 'g2', 'g3', 'g4', 'g5'].forEach(function (k) { if (r.gates[k] && !(S.gateDone && S.gateDone[k])) { S.gateDone = S.gateDone || {}; S.gateDone[k] = true; ch = true; } });
+      if (ch) { save(); window.__restoredFromServer = true; }
+    }
+  } catch (e) {}
+}
+function resumeAfterRestore() {
+  if (!window.__restoredFromServer && _gateCount(S) === 0) return;
+  try { refreshProgress(); } catch (e) {}
+  try {
+    var order = ['g1', 'g2', 'g3', 'g4', 'g5'];
+    var nxt = 'g1';
+    for (var i = 0; i < order.length; i++) { if (!(S.gateDone && S.gateDone[order[i]])) { nxt = order[i]; break; } nxt = order[i]; }
+    if (nxt !== 'g1') { go(nxt); toast(window.__restoredFromServer ? '已恢复你上次的学习进度，接着往下学就行' : '已按你保存的进度，接着往下学'); }
+    else if (window.__restoredFromServer) { toast('已恢复你上次的学习进度'); }
+  } catch (e) {}
+}
+async function boot() {
+  // 内容来源优先级：内联数据（离线单文件版）→ 服务端 API → 静态文件
+  try {
+    if (window.__U31_CONTENT__ && window.__U31_DIALOGUE__) {
+      C = resolveImgs(window.__U31_CONTENT__);
+      D = resolveImgs(window.__U31_DIALOGUE__);
+      B = window.__U31_BADGES__ || null;
+    } else {
+      try {
+        const [c, d] = await Promise.all([
+          fetch('/api/content').then((r) => r.json()),
+          fetch('/api/g1').then((r) => r.json())
+        ]);
+        if (!c.ok || !d.ok) throw new Error('内容加载失败');
+        C = c.data; D = d.data;
+      } catch (e) {
+        C = await fetch('content/' + UID + '.json').then((r) => r.json()).catch(() => null);
+        D = await fetch('content/g1_dialogue.json').then((r) => r.json()).catch(() => null);
+      }
+    }
+    if (!B) B = await fetch('content/badges.json').then((r) => r.json()).catch(() => null);
+  } catch (e) {}
+  if (!C || !D) {
+    document.body.innerHTML = '<div class="wrap"><div class="card"><h2>内容加载失败</h2><p class="lead">请确认 content/ 目录完整，或使用离线单文件版。</p></div></div>';
+    return;
+  }
+  if (B && !C.gates.some((g) => g.key === 'g6')) {
+    C.gates.push({ id: 6, key: 'g6', name: '勋章榜', sub: '徽章与排名', icon: '🏅', desc: '通关名单 · 金银铜徽章 · 作品榜 · 必修一徽章墙' });
+  }
+  await restoreFromServer();
+  // ── 课时文案全部来自内容库 ──
+  const M = C.meta || {};
+  document.title = (M.title || '课时站') + ' · 五关闯关 | 高一地理';
+  $('#hdCrumb').textContent = M.crumb || '';
+  $('#hdTitle').textContent = M.title || '';
+  $('#hdSub').textContent = M.subtitle || '';
+  $('#hdPills').innerHTML = (M.pills || []).map((p) => `<span class="badge">${esc(p)}</span>`).join('');
+  if (M.g3Title && $('#g3Title')) $('#g3Title').textContent = M.g3Title;
+  if (M.g5Lead && $('#g5Lead')) $('#g5Lead').textContent = M.g5Lead;
+  if (M.g5Title && $('#g5Title')) $('#g5Title').textContent = M.g5Title;
+  if (M.footer && $('#footNote')) $('#footNote').textContent = M.footer;
+  // ── 第一关文案：学伴名字与课时标题均来自内容库 ──
+  const BN = (D.buddy && D.buddy.name) || '学伴';
+  if ($('#g1IntroTitle')) $('#g1IntroTitle').textContent = '和' + BN + '聊着学：' + (M.title || '');
+  if ($('#g1IntroLead')) $('#g1IntroLead').textContent = '不计分 · 约 1 分钟：选一选 → 连因果 → 写一句话，共 3 步。';
+  if ($('#btnStartChat')) $('#btnStartChat').textContent = (typeof S !== 'undefined' && S && S.g1 && (S.g1.chatDone || S.g1.node > 0)) ? '继续新手村对话 →' : '开始和' + BN + '对话 →';
+  buildGateNav();
+  buildG1();
+  buildG2();
+  buildG3();
+  buildG4();
+  initExamIds();
+  buildG5();
+  if (B) buildG6();
+  startClock();
+  refreshProgress();
+  go('g1');
+  window.__bootDone = true;
+  try { resumeAfterRestore(); } catch (e) {}
+}
+
+/* ═══════════ 关卡导航 ═══════════ */
+
+/* ═══ 关卡顺序解锁 · GATE-LOCK-2026 ═══ */
+const GATE_ORDER = ['g1', 'g2', 'g3', 'g4', 'g5'];
+function gateUnlocked(k) {
+  const i = GATE_ORDER.indexOf(k);
+  if (i <= 0) return true;
+  for (let j = 0; j < i; j++) if (!S.gateDone[GATE_ORDER[j]]) return false;
+  return true;
+}
+function gateLockInfo(k) {
+  const i = GATE_ORDER.indexOf(k);
+  for (let j = i - 1; j >= 0; j--) {
+    const g = (C.gates || []).find((x) => x.key === GATE_ORDER[j]);
+    return '请先通关第 ' + (j + 1) + ' 关「' + (g ? g.name : GATE_ORDER[j]) + '」';
+  }
+  return '';
+}
+function refreshLocks() {
+  document.querySelectorAll('.gnav').forEach((el) => {
+    const k = el.dataset.k;
+    const ok = gateUnlocked(k);
+    el.classList.toggle('lock', !ok);
+    el.classList.toggle('lockdone', !!(S.gateDone[k] && ok));
+    let m = el.querySelector('.lockmark');
+    if (!ok) {
+      if (!m) {
+        m = document.createElement('span');
+        m.className = 'lockmark';
+        m.textContent = '\uD83D\uDD12';
+        el.appendChild(m);
+      }
+      /* 提示写进 title，鼠标悬停即可知道为什么点不动 */
+      el.title = gateLockInfo(k) || '请先通关前面的关卡';
+    } else {
+      el.title = '';
+      if (m) { m.remove(); }
+    }
+  });
+}
+function buildGateNav() {
+  const nav = $('#gateNav');
+  nav.innerHTML = C.gates.map((g) => `
+    <div class="gnav" data-k="${g.key}" data-id="${g.id}">
+      <span class="done" data-done="${g.key}"></span>
+      <span class="ic">${g.icon}</span>
+      <span class="nm">${esc(g.name)}</span>
+      <span class="sb">${esc(g.sub)}</span>
+    </div>`).join('');
+  document.querySelectorAll('.gnav').forEach((el) => el.addEventListener('click', () => {
+    const k = el.dataset.k;
+    if (typeof gateUnlocked === 'function' && !gateUnlocked(k)) {
+      toast('🔒 ' + gateLockInfo(k) + '，才能解锁这一关。');
+      return;
+    }
+    go(k);
+  }));
+}
+function go(k) {
+  /* 顺序锁硬拦截：前置关卡没点亮，就不许跳进去（原来只是加个 🔒 样式，点得进去） */
+  if (!gateUnlocked(k)) {
+    const tip = gateLockInfo(k);
+    toast(tip || '请先通关前面的关卡');
+    /* 把导航切回当前已解锁的最后一关，避免停在未解锁面板上 */
+    let back = GATE_ORDER[0];
+    for (let j = GATE_ORDER.length - 1; j >= 0; j--) { if (gateUnlocked(GATE_ORDER[j])) { back = GATE_ORDER[j]; break; } }
+    document.querySelectorAll('.gnav').forEach((el) => el.classList.toggle('on', el.dataset.k === back));
+    document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.dataset.p === back));
+    return;
+  }
+  document.querySelectorAll('.gnav').forEach((el) => el.classList.toggle('on', el.dataset.k === k));
+  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.dataset.p === k));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function refreshProgress() {
+  const n = Object.values(S.gateDone).filter(Boolean).length;
+  $('#progressFill').style.width = (n / 5 * 100) + '%';
+  $('#progressTxt').textContent = n + ' / 5 关';
+  $$('[data-done]').forEach((el) => { el.textContent = S.gateDone[el.dataset.done] ? '✓' : ''; });
+  refreshLocks();
+}
+
+/* ═══════════ 第一关 · 学伴对话 ═══════════ */
+/* G1-MINI-2026 · 新手村精简：3 步走完（热身 1 问 → 因果链 3 步 → 一句话预习地图），不设强制线索卡 */
+function g1MiniNodes() {
+  const ns = (D && Array.isArray(D.nodes)) ? D.nodes : [];
+  if (window.G1_MINI_OFF) return ns;
+  const out = [];
+  const warm = ns.find((n) => n.input === 'choice' && !n.id.endsWith('v'));
+  if (warm) out.push(Object.assign({}, warm, { tag: '热身一问' }));
+  const chain = ns.find((n) => n.input === 'steps');
+  if (chain) {
+    const st = Array.isArray(chain.steps) ? chain.steps : [];
+    let pick = st;
+    if (st.length > 3) {
+      const mid = Math.floor((st.length - 1) / 2);
+      const idx = Array.from(new Set([0, mid, st.length - 1]));
+      pick = idx.map((i) => Object.assign({}, st[i]));
+    }
+    const steps = pick.map((s, i) => Object.assign({}, s, {
+      q: '第 ' + (i + 1) + ' 步：' + String(s.q || '').replace(/^第\s*\d+\s*步\s*[:：]?\s*/, '')
+    }));
+    out.push(Object.assign({}, chain, {
+      tag: '因果链 · 3 步',
+      scene: '顺着因果链走 3 步，每步选一个最合理的选项。',
+      ask: '',
+      steps: steps
+    }));
+  }
+  const wrap = [...ns].reverse().find((n) => n.input === 'text');
+  if (wrap) out.push(wrap);
+  return out.length ? out : ns;
+}
+let G1N = null;
+
+function buildG1() {
+  G1N = g1MiniNodes();
+  const N = G1N.length;
+  if ($('#g1Turns')) $('#g1Turns').textContent = '约 1 分钟 · 共 ' + N + ' 步';
+  if ($('#g1QuizHead')) $('#g1QuizHead').textContent = '4 道小题快速自查（不计分）';
+  const btn = $('#btnStartChat');
+  if (btn && !btn.dataset.bound) {
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', () => {
+      $('#g1Intro').style.display = 'none';
+      $('#g1ChatCard').style.display = '';
+      if (!S.g1.chatDone && S.g1.node > N - 1) S.g1.node = 0;
+      renderNode();
+    });
+  }
+  const ck = $('#btnG1QuizCheck');
+  if (ck && !ck.dataset.bound) { ck.dataset.bound = '1'; ck.addEventListener('click', checkG1Quiz); }
+  const tg = $('#btnToG2');
+  if (tg && !tg.dataset.bound) { tg.dataset.bound = '1'; tg.addEventListener('click', () => { S.gateDone.g1 = true; save(); refreshProgress(); go('g2'); }); }
+}
+
+
+function buddyTurn(html, cls, who) {
+  const B = (D && D.buddy) ? D.buddy : {};
+  return `<div class="turn"><div class="av">${esc(B.avatar || '🤖')}</div>
+    <div class="bubble ${cls || ''}">${who !== false ? `<div class="who">${esc(B.name || '学伴')}</div>` : ''}${html}</div></div>`;
+}
+function meTurn(text) {
+  return `<div class="turn me"><div class="av">🙋</div>
+    <div class="bubble"><div class="who">我</div>${esc(text)}</div></div>`;
+}
+/* ── 滚动策略 · SCROLL-STAY-2026：只把新增内容送进视口，只往下补、绝不往上拉 ── */
+function scrollToNew(el) {
+  if (!el || !el.getBoundingClientRect) return;
+  var top = el.getBoundingClientRect().top + window.scrollY;
+  var target = Math.max(0, Math.round(top - (window.innerHeight || 700) * 0.2));
+  if (target > window.scrollY + 6) window.scrollTo({ top: target, behavior: 'smooth' });
+}
+function scrollChat(mark) {
+  var c = $('#g1Chat');
+  if (!c) return;
+  var el = (typeof mark === 'number' && c.children[mark]) || c.lastElementChild || c;
+  scrollToNew(el);
+}
+
+function renderNode() {
+  const NS = (G1N && G1N.length) ? G1N : D.nodes;
+  if (S.g1.node < 0) S.g1.node = 0;
+  if (S.g1.node >= NS.length) return finishChat();
+  const idx = S.g1.node;
+  const n = NS[idx];
+  $('#g1Tag').textContent = `第 ${idx + 1} / ${NS.length} 步 · ${n.tag}`;
+  const chat = $('#g1Chat');
+  const mark = chat.children.length;
+  $('#g1Ctrl').innerHTML = '';
+  chat.insertAdjacentHTML('beforeend', buddyTurn((n.scene ? `<div class="scene">${esc(n.scene)}</div>` : '') + em(n.ask || ''), ''));
+  if (typeof nodeFigs === 'function') chat.insertAdjacentHTML('beforeend', nodeFigs(n));
+  const saved = S.g1.answers[n.id];
+  try {
+    if (n.input === 'choice') renderChoice(n, saved);
+    else if (n.input === 'match') renderMatch(n, saved);
+    else if (n.input === 'steps') renderSteps(n, saved);
+    else renderText(n, saved);
+  } catch (e) {
+    console.warn('G1 node render failed', e);
+    const ctrl = $('#g1Ctrl');
+    if (ctrl) {
+      ctrl.innerHTML = '<div class="hintcard">⚠️ 这一步出了点小状况，已自动跳过。</div>';
+      const row = document.createElement('div');
+      row.className = 'btnrow';
+      const b = document.createElement('button');
+      b.className = 'btn'; b.textContent = '跳过这一步 →';
+      b.addEventListener('click', () => { S.g1.node++; save(); renderNode(); });
+      row.appendChild(b);
+      ctrl.appendChild(row);
+    }
+  }
+  scrollChat(mark);
+}
+
+
+/* — 选择型回合 — */
+/* — 选择型回合（G1-MINI：选完即出反馈，直接可进入下一步） — */
+function renderChoice(n, saved) {
+  const chat = $('#g1Chat'), ctrl = $('#g1Ctrl');
+  const box = document.createElement('div');
+  box.className = 'opts';
+  box.innerHTML = (n.options || []).map((o, i) => `<button class="opt" data-i="${i}">${esc(o.label)}</button>`).join('');
+  ctrl.appendChild(box);
+  if (saved != null) { replayChoice(n, saved, box); return; }
+  $$('.opt', box).forEach((b) => b.addEventListener('click', () => {
+    const i = Number(b.dataset.i);
+    S.g1.answers[n.id] = i; save();
+    replayChoice(n, i, box);
+  }));
+}
+function replayChoice(n, i, box) {
+  const o = (n.options || [])[i] || {};
+  const NS = (G1N && G1N.length) ? G1N : D.nodes;
+  $$('.opt', box).forEach((b, j) => { b.disabled = true; if (j === i) b.classList.add('picked'); });
+  const chat = $('#g1Chat');
+  const mark = chat.children.length;
+  chat.insertAdjacentHTML('beforeend', meTurn(o.label || ''));
+  chat.insertAdjacentHTML('beforeend', buddyTurn(em(o.reply || '') + (o.follow ? `<div class="followin">💡 ${em(o.follow)}</div>` : ''), 'reply'));
+  scrollChat(mark);
+  const ctrl = $('#g1Ctrl');
+  ctrl.innerHTML = '';
+  const row = document.createElement('div');
+  row.className = 'btnrow';
+  const bNext = document.createElement('button');
+  bNext.className = 'btn';
+  bNext.textContent = (S.g1.node >= NS.length - 1) ? '完成 →' : '下一步 →';
+  row.append(bNext);
+  if (n.hint || n.reveal) {
+    const bHint = document.createElement('button');
+    bHint.className = 'btn ghost';
+    bHint.textContent = '看提示';
+    bHint.addEventListener('click', () => {
+      bHint.disabled = true;
+      const m2 = chat.children.length;
+      chat.insertAdjacentHTML('beforeend', `<div class="hintcard">💡 ${em(n.hint || '')}${n.reveal ? '<br>' + em(n.reveal) : ''}</div>`);
+      scrollChat(m2);
+    });
+    row.append(bHint);
+  }
+  ctrl.appendChild(row);
+  bNext.addEventListener('click', () => { S.g1.node++; save(); renderNode(); });
+}
+
+
+/* — 配对型回合 — */
+function renderMatch(n, saved) {
+  const chat = $('#g1Chat'), ctrl = $('#g1Ctrl');
+  const PAIRS = Array.isArray(n.pairs) ? n.pairs : [];
+  const rights = shuffle(PAIRS.map((p, i) => ({ i, t: p.right })), 11);
+  const box = document.createElement('div');
+  box.style.marginTop = '12px';
+  box.innerHTML = PAIRS.map((p, i) => `
+    <div class="matchrow" data-row="${i}">
+      <div class="left">${esc(p.left)}</div>
+      <select data-i="${i}">
+        <option value="">— 选择作用 —</option>
+        ${rights.map((r) => `<option value="${r.i}">${esc(r.t)}</option>`).join('')}
+      </select>
+    </div>`).join('');
+  ctrl.appendChild(box);
+  const row = document.createElement('div');
+  row.className = 'btnrow';
+  const bCheck = document.createElement('button');
+  bCheck.className = 'btn';
+  bCheck.textContent = '检查配对';
+  const bNext = document.createElement('button');
+  bNext.className = 'btn ghost';
+  bNext.textContent = '下一回合 →';
+  bNext.disabled = true;
+  row.append(bCheck, bNext);
+  ctrl.appendChild(row);
+
+  if (saved && saved.picks) $$('select', box).forEach((s, i) => { s.value = saved.picks[i]; });
+
+  bCheck.addEventListener('click', () => {
+    const picks = $$('select', box).map((s) => s.value);
+    if (picks.some((p) => p === '')) return toast('请把 ' + n.pairs.length + ' 组都选上');
+    S.g1.answers[n.id] = { picks }; save();
+    let right = 0;
+    $$('.matchrow', box).forEach((r, i) => {
+      const ok = Number(picks[i]) === i;
+      if (ok) right++;
+      r.classList.add(ok ? 'right-ok' : 'right-no');
+      $$('select', r).forEach((s) => (s.disabled = true));
+      const why = document.createElement('div');
+      why.className = 'matchwhy';
+      why.innerHTML = (ok ? '✅ ' : '❌ 正确配对：') + esc(n.pairs[i].right) + ' —— ' + esc(n.pairs[i].why);
+      r.appendChild(why);
+    });
+    chat.insertAdjacentHTML('beforeend', buddyTurn(
+      right === n.pairs.length ? '全部配对正确！而且我猜你不是靠背，是靠「作用对象」在判断。'
+        : `你配对对了 ${right} / ${n.pairs.length} 组。别急，看看下面每一条的「为什么」——重点在<b>作用对象</b>，而不在含量多少。`, 'reply'));
+    const TRAPS = Array.isArray(n.traps) ? n.traps : [];
+    if (TRAPS.length) chat.insertAdjacentHTML('beforeend', `<details class="hintcard g1Trap"><summary>🎴 易错追问（${TRAPS.length} 条，点开看）</summary><div style="margin-top:6px">${TRAPS.map((t) => '• ' + em(t.q || '') + '<br>&nbsp;&nbsp;→ ' + em(t.a || '')).join('<br>')}</div></details>`);
+    chat.insertAdjacentHTML('beforeend', buddyTurn(em(n.reveal), 'reveal'));
+    bCheck.disabled = true; bNext.disabled = false;
+    scrollChat();
+  });
+  bNext.addEventListener('click', () => { S.g1.node++; save(); renderNode(); });
+}
+
+/* — 因果链分步回合 — */
+/* — 因果链分步回合（G1-MINI：3 步走完，答完即出「下一步」） — */
+function renderSteps(n, saved) {
+  const NS = (G1N && G1N.length) ? G1N : D.nodes;
+  const STEPS = Array.isArray(n.steps) ? n.steps : [];
+  const chat = $('#g1Chat'), ctrl = $('#g1Ctrl');
+  const box = document.createElement('div');
+  box.className = 'steps';
+  box.innerHTML = STEPS.map((st, i) => `
+    <div class="step ${i === 0 ? '' : 'locked'}" data-s="${i}">
+      <div class="q">${esc(st.q || '')}</div>
+      <div class="opts">${(Array.isArray(st.options) ? st.options : []).map((o, j) => `<button class="miniopt" data-j="${j}">${esc(o)}</button>`).join('')}</div>
+      <div class="fb"></div>
+    </div>`).join('');
+  ctrl.appendChild(box);
+  const row = document.createElement('div');
+  row.className = 'btnrow';
+  const bHint = document.createElement('button');
+  bHint.className = 'btn ghost'; bHint.textContent = '看提示'; bHint.disabled = true;
+  const bNext = document.createElement('button');
+  bNext.className = 'btn'; bNext.textContent = (S.g1.node >= NS.length - 1) ? '完成 →' : '下一步 →'; bNext.disabled = true;
+  row.append(bHint, bNext);
+  ctrl.appendChild(row);
+
+  const picks = (saved && saved.picks) ? saved.picks.slice() : [];
+  function bindStep(i) {
+    const el = $(`.step[data-s="${i}"]`, box);
+    if (!el) return;
+    el.classList.remove('locked');
+    $$('.miniopt', el).forEach((b) => b.addEventListener('click', () => {
+      const j = Number(b.dataset.j);
+      const st = STEPS[i] || {};
+      const ok = j === st.ans;
+      $$('.miniopt', el).forEach((x, k) => { x.disabled = true; if (k === st.ans) x.classList.add('ok'); else if (k === j) x.classList.add('no'); });
+      picks[i] = j;
+      S.g1.answers[n.id] = { picks }; save();
+      const fb = $('.fb', el);
+      if (fb) { fb.className = 'why' + (ok ? '' : ' no'); fb.innerHTML = (ok ? '✅ ' : '❌ ') + em(st.why || ''); }
+      const mark = chat.children.length;
+      chat.insertAdjacentHTML('beforeend', buddyTurn(ok ? '对，这一步接上了。' : '方向反了——看看下面的解释，注意顺序。', 'reply'));
+      scrollChat(mark);
+      if (i + 1 < STEPS.length) bindStep(i + 1);
+      else { bHint.disabled = false; bNext.disabled = false; }
+    }));
+  }
+  if (picks.length) {
+    picks.forEach((p, i) => {
+      const el = $(`.step[data-s="${i}"]`, box);
+      if (!el) return;
+      el.classList.remove('locked');
+      const st = STEPS[i] || {};
+      $$('.miniopt', el).forEach((x, k) => { x.disabled = true; if (k === st.ans) x.classList.add('ok'); });
+      const fb = $('.fb', el);
+      if (fb) { fb.className = 'why'; fb.innerHTML = '✅ ' + em(st.why || ''); }
+    });
+    bHint.disabled = false; bNext.disabled = false;
+  } else bindStep(0);
+
+  bHint.addEventListener('click', () => {
+    bHint.disabled = true;
+    const hMark = chat.children.length;
+    chat.insertAdjacentHTML('beforeend', `<div class="hintcard">💡 ${em(n.hint || '')}${n.reveal ? '<br>' + em(n.reveal) : ''}</div>`);
+    scrollChat(hMark);
+  });
+  bNext.addEventListener('click', () => { S.g1.node++; save(); renderNode(); });
+}
+
+
+/* — 自由文本回合 — */
+function renderText(n, saved) {
+  const chat = $('#g1Chat'), ctrl = $('#g1Ctrl');
+  const box = document.createElement('div');
+  box.style.marginTop = '12px';
+  box.innerHTML = `<textarea class="ta" id="g1TextInput" placeholder="${esc(n.placeholder || '')}"></textarea>`;
+  ctrl.appendChild(box);
+  const row = document.createElement('div');
+  row.className = 'btnrow';
+  const bSave = document.createElement('button');
+  bSave.className = 'btn'; bSave.textContent = '写下我的预习地图';
+  const bNext = document.createElement('button');
+  bNext.className = 'btn ghost'; bNext.textContent = '完成对话 →'; bNext.disabled = true;
+  row.append(bSave, bNext);
+  ctrl.appendChild(row);
+  if (saved && saved.text) { $('#g1TextInput', box).value = saved.text; }
+
+  bSave.addEventListener('click', () => {
+    const t = $('#g1TextInput', box).value.trim();
+    if (t.length < 8) return toast('再多写一点吧（至少 8 个字）');
+    S.g1.answers[n.id] = { text: t }; save();
+    chat.insertAdjacentHTML('beforeend', meTurn(t));
+    chat.insertAdjacentHTML('beforeend', buddyTurn('收到。这张「预习地图」我替你收好了——它是你进入第二关的底稿。<br><br>' + em(n.reveal), 'reveal'));
+    $('#g1TextInput', box).disabled = true;
+    bSave.disabled = true; bNext.disabled = false;
+    scrollChat();
+  });
+  bNext.addEventListener('click', () => { S.g1.node++; save(); renderNode(); });
+}
+
+function finishChat() {
+  /* 收束卡片：任何字段缺失都不能锁死学生 —— 核查卡片必须照常出现 */
+  S.g1.chatDone = true; save();
+  $('#g1ChatCard').style.display = 'none';
+  $('#g1EndCard').style.display = '';
+  try {
+    const EN = (D && D.ending) ? D.ending : {};
+    const EB = Array.isArray(EN.badges) ? EN.badges : [];
+    $('#g1Badges').innerHTML = EB.length ? `<div class="kv">${EB.map((b) => `
+      <div class="item" style="text-align:left">
+        <div style="font-size:22px">${esc(b.icon || '🏅')}</div>
+        <b style="font-size:var(--fs-md)">${esc(b.t || '')}</b>
+        <span style="font-size:var(--fs-sm);color:var(--c-ink-2)">${esc(b.d || '')}</span>
+      </div>`).join('')}</div>` : '';
+    $('#g1EndNote').textContent = EN.next || EN.summary || EN.body || '';
+  } catch (e) {
+    try { $('#g1Badges').innerHTML = ''; } catch (e2) {}
+  }
+  /* 核查卡片是「进第二关」的唯一入口，必须无条件渲染出来 */
+  try { buildG1Quiz(); } catch (e) { console.warn('G1 quiz build failed', e); }
+  try { if (S.g1 && S.g1.quizChecked) checkG1Quiz(); } catch (e) {}
+  const qc = $('#g1QuizCard');
+  if (qc) qc.style.display = '';
+  const ec = $('#g1EndCard');
+  /* FINISH-SCROLL-2026 */ if (ec) { try { ec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+}
+
+/* — 新手村预习核查（l1 8 题） — */
+function g1QuizList() {
+  const all = Array.isArray(C.l1) ? C.l1 : [];
+  return window.G1_MINI_OFF ? all : all.slice(0, 4);
+}
+/* — 新手村预习核查（G1-MINI：4 题快速自查） — */
+function buildG1Quiz() {
+  const box = $('#g1Quiz');
+  if (!box || box.dataset.built) return;
+  box.dataset.built = '1';
+  box.innerHTML = g1QuizList().map((q, i) => qHtml(q, 'q1_' + i, 'single', i + 1)).join('');
+  $$('#g1Quiz .qopt').forEach((b) => b.addEventListener('click', () => {
+    const qi = b.dataset.q, oi = Number(b.dataset.o);
+    const wrap = $(`[data-qw="${qi}"]`);
+    $$('.qopt', wrap).forEach((x) => x.classList.remove('sel'));
+    b.classList.add('sel');
+    S.g1.quiz[qi] = oi; save();
+  }));
+  // 恢复
+  Object.keys(S.g1.quiz).forEach((qi) => {
+    const wrap = $(`[data-qw="${qi}"]`);
+    if (wrap) { const b = $(`.qopt[data-o="${S.g1.quiz[qi]}"]`, wrap); if (b) b.classList.add('sel'); }
+  });
+}
+
+
+function qHtml(q, qi, kind, no) {
+  const opts = (q.opts || []).map((o, i) => `<button class="qopt" data-q="${qi}" data-o="${i}"><span class="k">${LETTER[i]}</span><span>${esc(o)}</span></button>`).join('');
+  const imgs = (q.img || []).filter(Boolean).map((s, i) => `<img class="qimg" src="${esc(s)}" alt="配图 ${i + 1}" loading="lazy" />`).join('');
+  const label = no != null ? '第 ' + no + ' 题' : '';
+  return `<div class="qbox" data-qw="${qi}">
+    <div class="qhead"><span class="qno">${label}</span>
+      <span class="qkind">${kind === 'multi' ? '双选' : kind === 'comp' ? '综合填空' : '单选'}</span></div>
+    ${q.material ? `<div class="qmat">${esc(q.material)}</div>` : ''}
+    <div class="qstem">${esc(q.stem)}</div>${imgs}
+    <div class="qopts">${opts}</div></div>`;
+}
+function checkG1Quiz() {
+  const QL = g1QuizList();
+  let right = 0;
+  QL.forEach((q, i) => {
+    const qi = 'q1_' + i, wrap = $(`[data-qw="${qi}"]`);
+    if (!wrap) return;
+    const my = S.g1.quiz[qi];
+    const ok = my != null && q.ans.includes(my);
+    if (ok) right++;
+    $$('.qopt', wrap).forEach((b) => {
+      const oi = Number(b.dataset.o);
+      b.disabled = true;
+      if (q.ans.includes(oi)) b.classList.add('ok');
+      else if (oi === my) b.classList.add('no');
+    });
+  });
+  S.g1.quizChecked = true; save();
+  const n1 = QL.length, rate1 = right / n1;
+  $('#g1QuizResult').innerHTML = `<div class="qfb ${rate1 >= 0.75 ? 'ok' : 'no'}" style="margin-top:16px">
+    <b>自查结果：${right} / ${n1} 题正确。</b>${rate1 >= 0.75 ? ' 可以进第二关了。' : ' 没关系，第二关会把这些点逐个讲透。'}</div>`;
+  $('#btnToG2').disabled = false;
+  refreshProgress();
+}
+
+
+
+/* ═══════════ 第二关 · 探海迷雾（题数随内容动态变化） ═══════════ */
+function buildG2() {
+  const n2 = C.l2.length;
+  const t2 = $('#g2Title');
+  if (t2) t2.textContent = `逐点暴露：${n2} 个判断点，一个一个过`;
+  const box = $('#g2Quiz');
+  box.innerHTML = C.l2.map((q, i) => qHtml(q, 'q2_' + i, 'single', i + 1)).join('');
+  $$('#g2Quiz .qopt').forEach((b) => b.addEventListener('click', () => answerG2(b.dataset.q, Number(b.dataset.o))));
+  $('#btnG2Redo').addEventListener('click', redoG2);
+  $('#btnG2Finish').addEventListener('click', () => { S.gateDone.g2 = true; save(); refreshProgress(); go('g3'); });
+  updateG2Kv();
+  try { restoreG2View(); } catch (e) {}
+}
+function updateG2Kv() {
+  const total = C.l2.length;
+  const done = Object.keys(S.g2.done).length;
+  const right = Object.values(S.g2.done).filter((v) => v.ok).length;
+  $('#g2Kv').innerHTML = `
+    <div class="item"><b>${done}/${total}</b><span>已作答</span></div>
+    <div class="item"><b>${right}</b><span>判断正确</span></div>
+    <div class="item"><b>${done ? Math.round(right / done * 100) : 0}%</b><span>当前正确率</span></div>
+    <div class="item"><b>${Math.max(0, total - done)}</b><span>待完成</span></div>`;
+  $('#btnG2Finish').disabled = done < total;
+}
+/* ── 作答界面回填 · RESTORE-2026 ── 刷新/换设备后把第二关已答的题重新着色并补上反馈框 */
+function restoreG2View() {
+  if (!S.g2 || !S.g2.done) return;
+  var keys = Object.keys(S.g2.done);
+  if (!keys.length) return;
+  keys.forEach(function (qi) {
+    var rec = S.g2.done[qi]; if (!rec) return;
+    var wrap = $('[data-qw="' + qi + '"]'); if (!wrap) return;
+    var i = Number(qi.split('_')[1]); var q = C.l2[i]; if (!q) return;
+    var oi = rec.my;
+    $$('.qopt', wrap).forEach(function (b) { var j = Number(b.dataset.o); b.disabled = true; if (q.ans.includes(j)) b.classList.add('ok'); else if (j === oi) b.classList.add('no'); });
+    var kp = (C.kp || []).find(function (k) { return k.k === q.kp; }) || {};
+    var fb;
+    if (rec.ok) { fb = '<div class="qfb ok">✅ <b>正确。</b>' + em(kp.d || '') + '</div>'; }
+    else {
+      var d = diagnose(q.opts[oi], q.kp);
+      fb = '<div class="qfb no"><span class="cause">错因 · ' + d.tag + '</span><br>' +
+        '<b>正确答案：' + q.ans.map(function (a) { return LETTER[a]; }).join('、') + '</b><br>' +
+        '你选的是 <b>' + LETTER[oi] + '</b>（' + esc(q.opts[oi]) + '）。<br>' +
+        '<b>诊断：</b>' + esc(d.tip) + '<br>' +
+        '<b>回看知识点：</b>' + em(kp.d || '') + '</div>';
+    }
+    wrap.insertAdjacentHTML('beforeend', fb);
+  });
+  if (keys.length === C.l2.length) { try { showG2Kp(); } catch (e) {} }
+}
+function answerG2(qi, oi) {
+  if (S.g2.done[qi]) return;
+  const i = Number(qi.split('_')[1]);
+  const q = C.l2[i];
+  const wrap = $(`[data-qw="${qi}"]`);
+  const ok = q.ans.includes(oi);
+  S.g2.done[qi] = { my: oi, ok, ts: Date.now() }; S.g2.ans[qi] = oi; S.g2.ts = S.g2.ts || {}; S.g2.ts[qi] = Date.now(); save();
+  $$('.qopt', wrap).forEach((b) => {
+    const j = Number(b.dataset.o);
+    b.disabled = true;
+    if (q.ans.includes(j)) b.classList.add('ok');
+    else if (j === oi) b.classList.add('no');
+  });
+  const kp = C.kp.find((k) => k.k === q.kp) || {};
+  let fb;
+  if (ok) {
+    fb = `<div class="qfb ok">✅ <b>正确。</b>${em(kp.d || '')}</div>`;
+  } else {
+    const d = diagnose(q.opts[oi], q.kp);
+    fb = `<div class="qfb no"><span class="cause">错因 · ${d.tag}</span><br>
+      <b>正确答案：${q.ans.map((a) => LETTER[a]).join('、')}</b><br>
+      你选的是 <b>${LETTER[oi]}</b>（${esc(q.opts[oi])}）。<br>
+      <b>诊断：</b>${esc(d.tip)}<br>
+      <b>回看知识点：</b>${em(kp.d || '')}</div>`;
+  }
+  wrap.insertAdjacentHTML('beforeend', fb);
+  updateG2Kv();
+  if (Object.keys(S.g2.done).length === C.l2.length) showG2Kp();
+}
+function showG2Kp() {
+  $('#g2KpCard').style.display = '';
+  const KPS = Array.isArray(C.kp) ? C.kp : [];
+  let html = KPS.map((k) => `
+    <h3>${esc(k.t)} <span class="muted">（课本 ${esc(k.book || '')}）</span></h3>
+    <p class="lead">${em(k.d || '')}</p>
+    <div class="hintcard">⚠️ <b>易错提示：</b>${em(k.pit || '')}</div>`).join('');
+  /* ima 知识库补充：数据缺失时整块跳过，绝不影响第二关完成 */
+  try {
+    const IM = (C.ima && typeof C.ima === 'object') ? C.ima : {};
+    const HI = Array.isArray(IM.highlights) ? IM.highlights : [];
+    const TP = Array.isArray(IM.examTips) ? IM.examTips : [];
+    if (HI.length || TP.length) {
+      html += `<h3>📚 来自 ima 知识库的补充 <span class="muted">（${esc(IM.kbName || '知识库')}）</span></h3>`;
+      if (HI.length) html += `<div class="checklist">${HI.map((h) => `<div class="chk" style="cursor:default"><span>· ${esc(h)}</span></div>`).join('')}</div>`;
+      if (TP.length) {
+        html += '<h3>🎯 高频失分点</h3>';
+        html += TP.map((t, i) => `<div class="hintcard">${i + 1}. ${esc(t)}</div>`).join('');
+      }
+    }
+  } catch (e) { /* 缺数据也要能显示知识点卡 */ }
+  $('#g2Kp').innerHTML = html;
+}
+function redoG2() {
+  const wrong = Object.keys(S.g2.done).filter((k) => !S.g2.done[k].ok);
+  if (!wrong.length) return toast('本关没有错题，很棒！');
+  const pool = C.redo.filter((q) => wrong.some((w) => C.l2[Number(w.split('_')[1])].kp === q.kp));
+  const use = (pool.length ? pool : C.redo).slice(0, 4);
+  $('#g2Kp').insertAdjacentHTML('afterbegin', `<div class="qbox"><b>🔁 错题重做（同类变式）</b></div>`);
+  const host = document.createElement('div');
+  host.innerHTML = use.map((q, i) => qHtml(q, 'rd_' + i, 'single', i + 1)).join('');
+  $('#g2Kp').appendChild(host);
+  $$('.qopt', host).forEach((b) => b.addEventListener('click', () => {
+    const qi = b.dataset.q, oi = Number(b.dataset.o), i = Number(qi.split('_')[1]);
+    const q = use[i];
+    const w = $(`[data-qw="${qi}"]`, host);
+    if (w.dataset.done) return;
+    w.dataset.done = '1';
+    const ok = q.ans.includes(oi);
+    $$('.qopt', w).forEach((x) => { const j = Number(x.dataset.o); x.disabled = true; if (q.ans.includes(j)) x.classList.add('ok'); else if (j === oi) x.classList.add('no'); });
+    w.insertAdjacentHTML('beforeend', `<div class="qfb ${ok ? 'ok' : 'no'}">${ok ? '✅ 这次对了。' : '❌ 再看一遍上面的知识点回看。'}</div>`);
+  }));
+  toast('已生成 ' + use.length + ' 道同类变式');
+}
+
+/* ═══════════ 第三关 · 造浪工坊 ═══════════ */
+/* 作品要素与自查清单：优先取 content/<uid>.json 的 g3checks / g3self，缺失时用下面的兜底 */
+const G3_FACTORS_FALLBACK = [
+  { id: 'core', t: '紧扣本课主题：把课本要求的核心过程或结构做出来（示意图 / 时间轴 / 对比表）', on: true },
+  { id: 'label', t: '关键名称、图例、单位标注清楚，数据与课本一致、不编造', on: true },
+  { id: 'inter', t: '至少 1 个可操作的交互控件（滑块 / 切换 / 按钮），能实时改变图形', on: true },
+  { id: 'quiz', t: '加一道自测小题（含答案与解析）', on: false },
+  { id: 'style', t: '配色清爽、字大易读，适合手机查看', on: true }
+];
+const G3_SELF_FALLBACK = [
+  '我的页面紧扣本课主题，能看出课本要求的关键过程或结构。',
+  '关键名称、单位和图例都标对了，没有张冠李戴，也没有编造数据。',
+  '我的交互控件确实能实时改变图形。',
+  '我的网页是单个 HTML 文件，双击就能打开，不依赖网络。'
+];
+function g3Factors() { return (C && C.g3checks && C.g3checks.length) ? C.g3checks : G3_FACTORS_FALLBACK; }
+function g3Self() { return (C && C.g3self && C.g3self.length) ? C.g3self : G3_SELF_FALLBACK; }
+function buildG3() {
+  $('#g3Brief').textContent = C.act.brief;
+  $('#g3Checks').innerHTML = g3Factors().map((f) => `
+    <label class="chk ${f.on ? 'on' : ''}" data-f="${f.id}">
+      <input type="checkbox" ${f.on ? 'checked' : ''} /><span>${esc(f.t)}</span></label>`).join('');
+  $$('#g3Checks .chk').forEach((el) => el.addEventListener('change', () => el.classList.toggle('on', $('input', el).checked)));
+  $('#g3SelfCheck').innerHTML = g3Self().map((t, i) => `
+    <label class="chk" data-s="${i}"><input type="checkbox" /><span>${esc(t)}</span></label>`).join('');
+  $$('#g3SelfCheck .chk').forEach((el) => el.addEventListener('change', () => el.classList.toggle('on', $('input', el).checked)));
+
+  $('#btnGenPrompt').addEventListener('click', genPrompt);
+  $('#btnCopyPrompt').addEventListener('click', () => {
+    navigator.clipboard.writeText($('#g3Prompt').textContent).then(() => toast('提示词已复制'));
+  });
+  $('#g3File').addEventListener('change', (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { $('#g3Html').value = rd.result; $('#g3FileInfo').textContent = '已读取：' + f.name + '（' + (f.size / 1024).toFixed(0) + ' KB）'; toast('文件已读入'); };
+    rd.readAsText(f);
+  });
+  $('#btnSubmitWork').addEventListener('click', submitWork);
+  $('#btnToG4').addEventListener('click', async () => {
+    /* 第三关还没通关就说清楚差什么——别让学生觉得「按钮点了没反应」
+       但先问一次服务端：你提交的作品其实已经在服务器上了吗？
+       （换设备 / 清缓存 / 换人用机都会让本机存档丢失，之前只能看到「已提交却进不去」） */
+    if (!gateUnlocked('g4')) {
+      var ok = await syncMyWork();
+      if (!ok) {
+        toast('先完成第三关：填好姓名和作品标题，把 HTML 提交成功——同学要互评，得先有你的作品');
+        var card = $('#btnSubmitWork') ? $('#btnSubmitWork').closest('.card') : null;
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.style.outline = '2px solid #0b3f7a';
+          setTimeout(function () { card.style.outline = ''; }, 2600);
+        }
+        return;
+      }
+    }
+    go('g4');
+  });
+  if (S.g3.name) $('#g3Name').value = S.g3.name;
+  if (S.g3.title) $('#g3Title').value = S.g3.title;
+}
+function genPrompt() {
+  const on = $$('#g3Checks .chk').filter((el) => $('input', el).checked).map((el) => $('span', el).textContent);
+  const tpl = (C && C.g3prompt) || '';
+  const p = tpl.replace('{{ELEMENTS}}', on.map((t, i) => (i + 1) + '. ' + t).join('\n'));
+  $('#g3Prompt').textContent = p;
+  $('#g3PromptBox').style.display = '';
+  $('#btnCopyPrompt').disabled = false;
+  toast('提示词已生成');
+}
+async function submitWork() {
+  let student = $('#g3Name').value.trim();   /* let：下面要按登录名纠正手填姓名，const 会抛异常 */
+  const title = $('#g3Title').value.trim();
+  const html = $('#g3Html').value.trim();
+  if (!student) return toast('请先填写姓名（与登录时一致）');
+  if (!title) return toast('请填写作品标题');
+  if (html.length < 60) return toast('请把 HTML 内容粘贴进来（或选择文件）');
+  /* 身份以登录名为准：手填名只要有一个字不同，服务端就会拒收，作品传不上去
+     → 第四关永远等不到同学作品，学生被卡死。这里优先用登录名，手填名只在登录名缺失时兜底 */
+  var loginName = '';
+  try { var _id = JSON.parse(localStorage.getItem('ZZ_IDENTITY') || 'null'); if (_id && _id.name) loginName = String(_id.name).trim(); } catch (e) {}
+  if (loginName && loginName !== student) {
+    toast('已按你的登录姓名「' + loginName + '」提交（作品要写对姓名，同学才能认出你）');
+    student = loginName;
+  }
+  S.g3.name = student; S.g3.title = title; S.student = student; save();
+  const firstSubmit = !S.g3.submitted;
+  /* 单文件离线版：只存本机（同学看不到，无法互评） */
+  if (!hasServer()) {
+    localStorage.setItem(LKEY_WORK + student, html);
+    S.g3.submitted = true; S.gateDone.g3 = true; save(); refreshProgress();
+    toast('已保存到本机（未联网，同学还看不到；联网后重新提交一次即可）');
+    return;
+  }
+  let r = null;
+  try {
+    const res = await fetch('/api/peer/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ student, title, html, lesson: peerLesson() }, myPeer()))
+    });
+    r = await res.json().catch(() => null);
+  } catch (e) { r = null; }
+  if (r && r.ok) {
+    S.g3.submitted = true; S.gateDone.g3 = true; save(); refreshProgress();
+    toast('作品已提交 ✓ 同学现在就能互评它' + (r.reviews ? '（已收到 ' + r.reviews + ' 份评价）' : ''));
+    $('#g3Html').value = '';
+    /* 首次提交成功，直接带进第四关——省得学生再去找按钮 */
+    if (firstSubmit) go('g4');
+    return;
+  }
+  if (r && (r.err || r.msg)) {
+    /* 服务端明确拒绝（姓名与登录不一致、内容太短等）：讲清真实原因，不假装提交成功 */
+    toast('提交没成功：' + (r.err || r.msg) + '。请检查姓名是否与登录一致，改好后重点一次「提交作品」');
+    return;
+  }
+  /* 网络层失败：先存本机，联网后重提 */
+  localStorage.setItem(LKEY_WORK + student, html);
+  S.g3.submitted = true; S.gateDone.g3 = true; save(); refreshProgress();
+  toast('网络不稳定，已暂存本机（同学还看不到；联网后重新提交一次即可）');
+}
+
+/* ═══════════ 第四关 · 千帆互鉴（真实作品 + 评分制） ═══════════ */
+/* 作品来自同学在第三关上传（服务端 /api/peer）；每份互评 = 一处好 + 一处错 +
+   课本依据 + 评分（1—5）。规则：至少真实评价 1 份同学作品才能通关（服务端复核）；
+   评分进入「作品特别徽章榜」，前 10 名自动获得作品特别徽章。 */
+function hasServer() {
+  try { return location.protocol === 'http:' || location.protocol === 'https:'; } catch (e) { return false; }
+}
+function peerLesson() {
+  return String(window.LESSON_NO || (D && D.meta && D.meta.no) || UID);
+}
+function myPeer() {
+  let tk = '';
+  try { tk = window.HUB_TOKEN || (JSON.parse(localStorage.getItem('ZZ_IDENTITY') || 'null') || {}).tk || ''; } catch (e) {}
+  return { sid: (S.sid || '').trim(), tk, name: (S.student || (S.g4 && S.g4.name) || '').trim() };
+}
+
+/* ═══ 第三关状态以服务端为准 · SERVER-STATE-2026 ═══
+   「我提交过作品吗」这件事，只有服务端知道答案。本机 localStorage 会在这些情况下丢失：
+   ① 换设备（教室机 → 家里）；② 清浏览器缓存；③ 同一台电脑换人登录时身份档案切换。
+   以前第四关只看本机 S.gateDone.g3 / S.g3.submitted → 学生明明提交过却一直被提示
+   「先完成第三关」，卡在第四关外面无法进入。
+   现在：问服务端 /api/peer/tasks 的 myWork，有作品就回填本机状态并解除拦截。 */
+async function syncMyWork() {
+  if (!hasServer()) return false;
+  try {
+    const name = (S.student || (S.g3 && S.g3.name) || '').trim();
+    if (!name) return false;
+    const r = await fetch(peerUrl('/api/peer/tasks', { student: name, lesson: peerLesson() })).then((x) => x.json());
+    if (!r || !r.ok) return false;
+    let changed = false;
+    /* 回填服务端记录的关卡进度（只补亮，不熄灭）：换设备/清缓存后 g1/g2 会丢 */
+    const gs = r.gates || {};
+    ['g1', 'g2', 'g3', 'g4', 'g5'].forEach(function (k) {
+      if (gs[k] && !S.gateDone[k]) { S.gateDone[k] = true; changed = true; }
+    });
+    /* 服务端确认作品已提交 → 第三关视为已完成 */
+    if (r.myWork) {
+      if (!(S.g3 && S.g3.submitted)) { S.g3 = S.g3 || {}; S.g3.submitted = true; changed = true; }
+      if (!S.gateDone.g3) { S.gateDone.g3 = true; changed = true; }
+      if (!S.g3.title) S.g3.title = r.myWork.title || '';
+    }
+    S.student = name;
+    if (changed) { save(); refreshProgress(); }
+    /* 顺序锁是否放行：服务端有作品 + 前置关卡齐了 */
+    return !!(r.myWork && gateUnlocked('g4'));
+  } catch (e) { return false; }
+}
+function peerUrl(api, params) {
+  const id = myPeer();
+  /* student 必须带上：服务端要靠它校验身份、并按本人班级返回班内榜 */
+  const q = new URLSearchParams(Object.assign({ sid: id.sid, tk: id.tk, student: id.name }, params || {}));
+  if (!q.get('student') && id.name) q.set('student', id.name);
+  return api + '?' + q.toString();
+}
+function localSaveReview(rec) {
+  try {
+    const all = JSON.parse(localStorage.getItem(LKEY_REVIEWS) || '{}');
+    all[rec.reviewer + '::' + rec.targetId] = rec;
+    localStorage.setItem(LKEY_REVIEWS, JSON.stringify(all));
+  } catch (e) {}
+}
+
+/* 每份作品选了第几分（星星） */
+const G4_STARS = {};
+function starRow(workId) {
+  return `<div class="starrow" data-stars="${esc(workId)}">
+    <span class="stlabel">评分</span>
+    ${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="star" data-star="${n}" data-w="${esc(workId)}" title="${n} 分" aria-label="${n} 分">★</button>`).join('')}
+    <span class="stval" data-stval="${esc(workId)}">未评分</span>
+    <span class="muted" style="font-size:var(--fs-xs)">1＝需要大改 · 5＝可以直接当范例</span>
+  </div>`;
+}
+function bindStars(root) {
+  $$('.star', root).forEach((b) => b.addEventListener('click', () => {
+    const w = b.dataset.w, n = Number(b.dataset.star);
+    G4_STARS[w] = n;
+    $$(`.star[data-w="${w}"]`, root).forEach((x) => x.classList.toggle('on', Number(x.dataset.star) <= n));
+    const v = $(`[data-stval="${w}"]`, root);
+    if (v) v.textContent = n + ' 分';
+  }));
+}
+/* 第四关通关的两道硬门槛：① 互评 ≥1 份；② 二次修改稿已提交（服务端为准） */
+function g4ReviewedOk() { return (S.g4 && (S.g4.reviewed || 0) >= 1) ? 1 : 0; }
+function g4RevisedOk() { return (S.g4 && S.g4.revised) ? 1 : 0; }
+function g4NeedText() {
+  const miss = [];
+  if (!g4ReviewedOk()) miss.push('真实评价 ≥1 份同学作品');
+  if (!g4RevisedOk()) miss.push('提交二次修改稿（写修改要求 + 上传改过的 HTML）');
+  return miss;
+}
+function refreshG4Gate() {
+  const b = $('#btnG4Finish');
+  if (!b) return;
+  const ok = g4ReviewedOk() && g4RevisedOk();
+  b.disabled = !ok;
+  b.textContent = ok ? '完成本关，进入第五关 →'
+    : '完成本关（还差：' + g4NeedText().join(' + ') + '）';
+  /* 二次修改卡片：已收到评价就要显示（因为修改必须依据评价） */
+  const rc = $('#g4ReviseCard');
+  if (rc) rc.style.display = (S.g4 && (S.g4.reviewed || 0) >= 1) ? '' : 'none';
+}
+
+function buildG4() {
+  $('#g4Name').value = S.student || '';
+  $('#btnG4Load').addEventListener('click', loadG4);
+  $('#btnG4Finish').addEventListener('click', finishG4);
+  /* ── 二次修改：修改要求字数实时统计 + 文件读入 + 提交 ── */
+  const note = $('#g4ReviseNote'), len = $('#g4NoteLen');
+  if (note && len) {
+    note.addEventListener('input', () => { len.textContent = String(note.value || '').trim().length; });
+    if (S.g4 && S.g4.reviseNote) { note.value = S.g4.reviseNote; len.textContent = note.value.trim().length; }
+  }
+  const fi = $('#g4ReviseFile');
+  if (fi) fi.addEventListener('change', (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      $('#g4ReviseHtml').value = rd.result;
+      $('#g4ReviseFileInfo').textContent = '已读取：' + f.name + '（' + (f.size / 1024).toFixed(0) + ' KB）';
+      toast('修改稿已读入');
+    };
+    rd.readAsText(f);
+  });
+  const bs = $('#btnSubmitRevise');
+  if (bs) bs.addEventListener('click', submitRevise);
+  const br = $('#btnReloadAi');
+  if (br) br.addEventListener('click', () => loadAiCoach(true));
+  refreshG4Gate();
+}
+async function loadG4() {
+  /* 前置条件：第三关（提交作品）必须已点亮，否则没有互评基础
+     —— 但先问一次服务端：作品可能早就提交成功了，只是本机存档丢了 */
+  if (!gateUnlocked('g4')) {
+    await syncMyWork();
+    if (!gateUnlocked('g4')) {
+      const tip = gateLockInfo('g4');
+      toast(tip || '请先完成第三关并提交作品');
+      return;
+    }
+  }
+  /* 身份兜底：优先用登录身份，避免学生手滑把姓名清空导致取不到待评 */
+  let name = $('#g4Name').value.trim();
+  try {
+    const id = JSON.parse(localStorage.getItem('ZZ_IDENTITY') || 'null');
+    if (!name && id && id.name) name = id.name;
+  } catch (e) {}
+  if (!name) name = (S.student || '').trim();
+  if (!name) return toast('请先在首页用「学号 + 姓名」登录，再来第四关');
+  $('#g4Name').value = name;
+  S.student = name; S.g4.name = name; save();
+  let data = null;
+  try {
+    if (!hasServer()) throw new Error('offline');
+    const r = await fetch(peerUrl('/api/peer/tasks', { student: name, lesson: peerLesson() })).then((x) => x.json());
+    if (r && r.ok) data = r;
+    else if (r && r.err) toast(r.err);
+  } catch (e) { data = null; }
+  if (!data) data = { ok: false, total: 0, doneCount: 0, todo: [] };
+  /* 「本人作品已提交吗」以服务端 myWork 为准：本机存档丢失时不该把学生挡在门外 */
+  if (data.ok && data.myWork) {
+    if (!(S.g3 && S.g3.submitted)) { S.g3 = S.g3 || {}; S.g3.submitted = true; }
+    if (!S.gateDone.g3) { S.gateDone.g3 = true; }
+    if (!S.g3.title) S.g3.title = data.myWork.title || '';
+    save();
+    refreshProgress();
+  }
+  /* 服务端也确认没有作品 → 才是真的没提交，明确告诉学生回第三关 */
+  if (!(S.g3 && S.g3.submitted)) {
+    $('#g4TaskCard').style.display = '';
+    $('#g4Tasks').innerHTML = '<p class="lead">你还没有在第三关提交作品。<br>请先回到第三关把 HTML 作品提交成功，再回来互评——你自己也要有一份作品，同学才能评你。<br><span class="muted">（点上面的「第三关 · 知识建图」标签回去提交）</span></p>';
+    refreshG4Gate();
+    return;
+  }
+  if (data.ok && data.doneCount > (S.g4.reviewed || 0)) { S.g4.reviewed = data.doneCount; save(); }
+  refreshG4Gate();
+  $('#g4Kv').innerHTML = `
+    <div class="item"><b>${data.total}</b><span>同学作品</span></div>
+    <div class="item"><b>${data.doneCount}</b><span>我已真实评价</span></div>
+    <div class="item"><b>${data.todo.length}</b><span>本次待评</span></div>
+    <div class="item"><b>${(S.g4.reviewed || 0) >= 1 ? '✓ 已满足' : '还差 ' + (1 - (S.g4.reviewed || 0)) + ' 份'}</b><span>通关条件（≥1 份真实互评）</span></div>`;
+  if (!data.todo.length) {
+    $('#g4TaskCard').style.display = '';
+    $('#g4Tasks').innerHTML = data.ok
+      ? (data.total > 0
+        ? '<p class="lead">需要你评的作品都评完了 ✓ <br><span class="muted">同学提交新作品后，点上面的「获取待评作品」刷新。</span></p>'
+        : (data.demoUsed
+          ? '<p class="lead">暂时还没有同学提交作品，我先放了一份<b>教师示范作品</b>给你练手 ✓<br>照着「一处好 / 一处错 / 课本依据」三栏认真评一遍，就能通过第四关的第一道门槛。<br><span class="muted">等同学交了新作品，点上面的「获取待评作品」刷新，就能评到真同学的作品。</span></p>'
+          : '<p class="lead">同学作品暂时还没到（当前 0 份）。<br><span class="muted">你的作品<b>已经</b>提交成功了，不用再回第三关。等同学提交后，点上面的「获取待评作品」刷新即可。</span></p>'))
+      : '<p class="lead">还没收到同学的作品。<br>等同学在第三关提交 HTML 作品后，回来点「获取待评作品」就能互评。<br><span class="muted">（离线单文件模式下作品保存在各自设备上，互相看不到，也就无法互评通关——请联网使用公网课堂。）</span></p>';
+  } else {
+    $('#g4TaskCard').style.display = '';
+    $('#g4Tasks').innerHTML = data.todo.map((w) => `
+      <div class="work" data-id="${esc(w.id)}" ${w.demo ? 'data-demo="1"' : ''}>
+        <div class="wt">${esc(w.title)} · ${esc(w.student)}${w.demo ? '<span class="demotag">教师示范作品 · 用来练手，不是同学交的</span>' : ''}</div>
+        <iframe class="frame" sandbox="allow-scripts" srcdoc="${esc(w.html).replace(/"/g, '&quot;')}"></iframe>
+        <div class="divider"></div>
+        <div class="checklist">
+          <label class="chk"><span style="flex:0 0 78px;font-weight:700">一处好</span><textarea class="ta" data-k="good" style="min-height:52px" placeholder="具体指出哪里做得好，好在哪"></textarea></label>
+          <label class="chk"><span style="flex:0 0 78px;font-weight:700">一处错</span><textarea class="ta" data-k="bad" style="min-height:52px" placeholder="指出一处不准确或不清楚的地方"></textarea></label>
+          <label class="chk"><span style="flex:0 0 78px;font-weight:700">课本依据</span><textarea class="ta" data-k="evidence" style="min-height:52px" placeholder="如：课本 P36 指出……（写出页码与结论）"></textarea></label>
+        </div>
+        ${starRow(w.id)}
+        <div class="btnrow"><button class="btn sm" data-send="${esc(w.id)}">提交这份互评</button></div>
+      </div>`).join('');
+    bindStars($('#g4Tasks'));
+    $$('#g4Tasks [data-send]').forEach((b) => b.addEventListener('click', () => sendReview(b.dataset.send, b)));
+  }
+  /* 本人的二次修改稿状态（来自服务端，防止只改本机存档） */
+  S.g4.revised = !!data.revised;
+  S.g4.revRound = data.revRound || 0;
+  if (data.revNote && !(S.g4.reviseNote || '')) S.g4.reviseNote = data.revNote;
+  save();
+  loadMine(name);
+  loadAiCoach();
+  loadPeerTop();
+  refreshG4Gate();
+}
+async function sendReview(targetId, btn) {
+  const box = $(`.work[data-id="${targetId}"]`);
+  const good = $('[data-k="good"]', box).value.trim();
+  const bad = $('[data-k="bad"]', box).value.trim();
+  const evidence = $('[data-k="evidence"]', box).value.trim();
+  const reviewer = $('#g4Name').value.trim();
+  const score = G4_STARS[targetId] || 0;
+  if (!good || !bad || !evidence) return toast('三项都要填：一处好 + 一处错 + 课本依据');
+  if (!score) return toast('还要打分：点上面的星星给作品评分（1—5）');
+  const rec = { reviewer, targetId, score, good, bad, evidence, ts: Date.now() };
+  let ok = false, avg = null, count = 0;
+  try {
+    if (!hasServer()) throw new Error('offline');
+    const r = await fetch('/api/peer/review', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ lesson: peerLesson() }, myPeer(), { student: reviewer }, rec))
+    }).then((x) => x.json());
+    if (!r.ok) throw new Error(r.err || '提交失败');
+    ok = true; avg = r.avg; count = r.reviews;
+  } catch (e) { ok = false; }
+  btn.disabled = true; btn.textContent = '已提交 ✓';
+  if (ok) {
+    S.g4.reviewed = Math.max(S.g4.reviewed || 0, 1); save(); refreshG4Gate();
+    toast('互评已提交 ✓ 这件作品现有均分 ' + avg + '（' + count + ' 人评过）');
+    loadMine(reviewer); loadPeerTop();
+  } else {
+    localSaveReview(rec);   // 离线兜底：只存本机，不计入通关
+    toast('未联网：互评暂存本机，联网后重评一次才计入通关');
+  }
+}
+async function finishG4() {
+  /* 本地先查两道门槛，给出明确提示 */
+  const miss = g4NeedText();
+  if (miss.length) return toast('本关还差：' + miss.join('；'));
+  /* 服务端复核：以服务端记录为准，防止只改本机存档 */
+  try {
+    if (hasServer()) {
+      const r = await fetch(peerUrl('/api/peer/tasks', { student: S.student, lesson: peerLesson() })).then((x) => x.json());
+      if (r && r.ok) {
+        S.g4.reviewed = r.doneCount; save();
+        S.g4.revised = !!r.revised; S.g4.revRound = r.revRound || 0; save();
+        refreshG4Gate();
+        if (r.doneCount < 1) return toast('服务端记录：你还没有完成任何互评。先评 1 份同学作品吧');
+        if (!r.revised) return toast('服务端记录：还没有提交二次修改稿。请按 AI 点评写修改要求并上传改过的 HTML');
+      } else {
+        return toast('暂时连不上服务，无法核实互评与修改稿。请联网后再点一次。');
+      }
+    }
+  } catch (e) { return toast('提交失败：需要联网核实互评与修改稿记录'); }
+  S.gateDone.g4 = true; save(); refreshProgress(); go('g5');
+  loadPeerTop(true);
+}
+async function loadMine(name) {
+  let r = null;
+  try { if (hasServer()) r = await fetch(peerUrl('/api/peer/myscore', { student: name })).then((x) => x.json()); } catch (e) { r = null; }
+  if (r && r.ok) {
+    $('#g4MineCard').style.display = '';
+    if (!r.received.length) {
+      $('#g4Mine').innerHTML = '<p class="lead">还没有同学评价你的作品。评分（1—5）会进入「作品特别徽章榜」——保持在前 10 名就能拿到作品特别徽章。<br><span class="muted">收到评价后，AI 会据此生成必改清单，你再提交二次修改稿。</span></p>';
+      return;
+    }
+    const avgTxt = r.avg == null ? '' : ` · 均分 <b>${r.avg}</b>（${r.count} 人）`;
+    $('#g4Mine').innerHTML = `<p class="lead">我的作品共收到 <b>${r.count}</b> 份真实互评${avgTxt}${(r.avg != null && r.count >= 1) ? '。<a href="javascript:void(0)" id="g4GoTop">去看看作品特别徽章榜 →</a>' : ''}</p>`
+      + r.received.map((d) => `
+      <div class="work"><div class="wt">来自 ${esc(d.reviewer)} 的互评 · 评分 <b>${'★'.repeat(d.score)}</b>（${d.score}/5）</div>
+        <p class="muted" style="margin:6px 0 0">👍 ${esc(d.good)}</p>
+        <p class="muted" style="margin:4px 0 0">🔧 ${esc(d.bad)}</p>
+        <p class="muted" style="margin:4px 0 0">📖 ${esc(d.evidence)}</p></div>`).join('');
+    const go = $('#g4GoTop');
+    if (go) go.addEventListener('click', () => { $('#g4TopCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    return;
+  }
+  // 离线模式：展示本机暂存的互评（不计入通关）
+  try {
+    const all = JSON.parse(localStorage.getItem(LKEY_REVIEWS) || '{}');
+    const mine = Object.keys(all).filter((k) => k.indexOf(name + '::') === 0).map((k) => all[k]);
+    if (!mine.length) return;
+    $('#g4MineCard').style.display = '';
+    $('#g4Mine').innerHTML = '<p class="muted" style="margin:0 0 10px">离线模式下，你写的互评只保存在本机，同学看不到，也暂不计入通关。联网后请重评一次。</p>'
+      + mine.map((d) => `
+      <div class="work"><div class="wt">我评的：${esc(d.targetId)} · 评分 ${d.score || '—'} 分</div>
+      <p class="muted" style="margin:6px 0 0">👍 ${esc(d.good)}</p>
+      <p class="muted" style="margin:4px 0 0">🔧 ${esc(d.bad)}</p>
+      <p class="muted" style="margin:4px 0 0">📖 ${esc(d.evidence)}</p></div>`).join('');
+  } catch (e) {}
+}
+
+/* ── AI 点评 + 二次修改稿（第四关通关的第二道门槛） ──
+   流程：AI 点评（依据同学真实评价）→ 学生写「本次修改要求」→ 上传改过的 HTML → 服务端复核 */
+let AI_BUSY = false;
+async function loadAiCoach(manual) {
+  const box = $('#g4Ai'), list = $('#g4AiList');
+  if (!box || AI_BUSY) return;
+  const name = (S.student || (S.g4 && S.g4.name) || $('#g4Name').value || '').trim();
+  if (!name) return;
+  AI_BUSY = true;
+  if (manual) box.innerHTML = '<p class="lead">AI 点评生成中…</p>';
+  try {
+    if (!hasServer()) throw new Error('offline');
+    const r = await fetch(peerUrl('/api/peer/aicoach', { student: name, lesson: peerLesson() })).then((x) => x.json());
+    if (r && r.ok) {
+      renderAiCoach(r);
+      S.g4.revised = !!r.revised;
+      S.g4.revRound = r.revRound || 0;
+      if (r.revNote) S.g4.reviseNote = r.revNote;
+      save();
+    } else {
+      box.innerHTML = '<p class="lead">' + esc((r && r.err) || '暂时拿不到 AI 点评，请联网后再点「重新加载 AI 点评」。') + '</p>';
+    }
+  } catch (e) {
+    box.innerHTML = '<p class="lead">AI 点评需要联网获取（点评依据来自服务端保存的真实互评记录）。</p>';
+  }
+  AI_BUSY = false;
+  refreshG4Gate();
+}
+function renderAiCoach(r) {
+  const box = $('#g4Ai'), list = $('#g4AiList');
+  if (!box) return;
+  const lvTxt = { great: '优秀', good: '良好', fair: '待改进', weak: '需加强', none: '暂无评价' }[r.level] || '';
+  box.innerHTML = `
+    <div class="hintcard">🤖 <b>AI 诊断：</b>${esc(r.head)}${r.avg != null ? '（均分 <b>' + r.avg + '</b>，共 ' + r.count + ' 条真实评价 · ' + esc(lvTxt) + '）' : ''}</div>
+    ${(r.summary || []).map((x) => '<p class="muted" style="margin:6px 0">' + x + '</p>').join('')}
+    ${(r.mustFix && r.mustFix.length) ? '<h3 style="margin-top:14px">必改清单（' + r.mustFix.length + ' 条）</h3>'
+      + r.mustFix.map((m) => `<div class="hintcard"><b>${m.no}. ${esc(m.topic)}</b>（${m.count} 人提到${m.who ? '：' + esc(m.who) : ''}）<br>${m.quote ? '同学原话：“' + esc(m.quote) + '”<br>' : ''}<span style="color:var(--ok,#0a7)">怎么改：</span>${esc(m.fix)}</div>`).join('')
+      : '<p class="lead" style="margin-top:10px">目前同学没有集中指出的问题。如果还没有收到评价，可以先等同学评价，或检查作品是否已按课本核对。</p>'}
+    ${(r.praise && r.praise.length) ? '<h3 style="margin-top:14px">被肯定的优点（别改掉）</h3>'
+      + r.praise.map((p) => '<p class="muted" style="margin:4px 0">👍 ' + esc(p.who) + '：' + esc(p.text) + '</p>').join('') : ''}`;
+  /* 必改清单勾选框：写修改要求时逐条对照 */
+  if (list) {
+    const items = (r.advice || []).map((a, i) => `
+      <label class="chk"><input type="checkbox" data-ai="${i}" /><span>${esc(a)}</span></label>`).join('');
+    list.innerHTML = items || '<p class="muted">暂无必改项——请把「本次修改要求」写清楚你实际改了什么。</p>';
+    $$('#g4AiList .chk').forEach((el) => el.addEventListener('change', () => el.classList.toggle('on', $('input', el).checked)));
+  }
+  /* 已提交过 → 显示回执 */
+  const done = $('#g4ReviseDone'), dt = $('#g4ReviseDoneTxt');
+  if (done && dt) {
+    if (r.revised) {
+      done.style.display = '';
+      dt.innerHTML = '✓ 你已提交第 <b>' + (r.revRound || 1) + '</b> 轮修改稿（依据 ' + (r.basedOn == null ? '同学评价' : '同学评价') + '）。可以进入第五关；如还想继续优化，可再次修改并上传。';
+    } else { done.style.display = 'none'; }
+  }
+}
+async function submitRevise() {
+  const name = (S.student || (S.g4 && S.g4.name) || $('#g4Name').value || '').trim();
+  if (!name) return toast('请先填写姓名');
+  const note = String($('#g4ReviseNote').value || '').trim();
+  const html = String($('#g4ReviseHtml').value || '').trim();
+  if (!note) return toast('请先写下「本次修改要求」：逐条对照 AI 点评的必改清单');
+  if (note.length < 15) return toast('修改要求至少 15 字，写清楚改了什么、依据课本哪里');
+  if (html.length < 60) return toast('请上传修改后的 HTML 文件（或把内容粘贴到文本框）');
+  const btn = $('#btnSubmitRevise');
+  btn.disabled = true; btn.textContent = '提交中…';
+  try {
+    if (!hasServer()) throw new Error('offline');
+    const r = await fetch('/api/peer/revise', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.assign({ lesson: peerLesson(), note, html, student: name }, myPeer()))
+    }).then((x) => x.json());
+    if (!r.ok) throw new Error(r.err || '提交失败');
+    S.g4.revised = true; S.g4.revRound = r.round || 1; S.g4.reviseNote = note; save();
+    $('#g4ReviseHtml').value = '';
+    toast('二次修改稿已提交 ✓ 第 ' + r.round + ' 轮，依据 ' + r.basedOn + ' 条真实评价');
+    await loadAiCoach(true);
+    refreshG4Gate();
+    $('#g4ReviseCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    toast((e && e.message && e.message !== 'offline') ? e.message : '提交失败：需要联网提交修改稿');
+  }
+  btn.disabled = false; btn.textContent = '提交二次修改稿';
+}
+
+/* ── 作品特别徽章榜：评分最高的前 10 位同学（服务端真实互评数据） ── */
+function topRowHtml(t, me) {
+  const badge = B ? (B.badges.find((x) => x.id === UID) || B.badges[0]) : null;
+  const medal = badge ? medalSVG(badge, t.rank === 1 ? 'gold' : t.rank === 2 ? 'silver' : t.rank === 3 ? 'bronze' : 'bronze', 38) : '';
+  return `<div class="rankrow ${t.name === me ? 'me' : ''} r${t.rank <= 3 ? t.rank : ''}">
+    <div class="rk">${t.rank}</div>
+    <div>${medal}</div>
+    <div><div class="rn">${esc(t.name)}${t.name === me ? ' <span class="muted">（我）</span>' : ''}</div>
+    <div class="rt">《${esc(t.work || '作品')}》 · ${t.reviews} 人评价${t.cls ? ' · ' + esc(t.cls) : ''}</div></div>
+    <div class="rs">${t.avg} 分</div>
+    <div class="rs">${t.rank <= 10 ? '🏅' : ''}</div>
+  </div>`;
+}
+async function loadPeerTop(afterPass) {
+  const card = $('#g4TopCard'), box = $('#g4Top');
+  if (!card || !box) return;
+  let r = null;
+  try {
+    if (!hasServer()) throw new Error('offline');
+    /* 带身份请求：服务端按名单里的班级返回「本班前 10 名」榜 */
+    const _p = peerUrl('/api/peer/top', { lesson: peerLesson() });
+    r = await fetch(_p).then((x) => x.json());
+  } catch (e) { r = null; }
+  if (!r || !r.ok) {
+    card.style.display = afterPass ? '' : 'none';
+    box.innerHTML = '<p class="lead">作品特别徽章榜需要联网查看：作品与评分保存在服务端。</p>';
+    return;
+  }
+  card.style.display = '';
+  const me = (S.student || '').trim();
+  if (!r.top.length) {
+    box.innerHTML = '<p class="lead">还没有同学收到评分。互评时给出的 1—5 分评分，将决定「作品特别徽章榜」——评分最高的前 10 位同学获得徽章。</p>';
+    return;
+  }
+  const scope = r.scope ? String(r.scope) : '本班';
+  box.innerHTML = '<div class="rank">' + r.top.map((t) => topRowHtml(t, me)).join('') + '</div>'
+    + `<p class="muted" style="margin-top:10px">评分全部来自真实互评（每位评价人 1—5 分，取平均）。名次在<b>同一课时的同一班级内</b>计算，${esc(scope)}前 10 名的同学自动获得「作品特别徽章」，并同步到教师端。</p>`;
+  /* 进入前 10 → 授予作品特别徽章（覆盖旧纪录：排名更靠前或均分更高时重新颁发） */
+  const hit = r.top.find((t) => t.name === me);
+  if (hit) {
+    const cur = S.workBadge;
+    if (!cur || cur.rank > hit.rank || (cur.avg || 0) < hit.avg) {
+      S.workBadge = { rank: hit.rank, avg: hit.avg, ts: Date.now() };
+      save();
+      try {
+        await fetch('/api/peer/badge', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.assign({ lesson: peerLesson(), rank: hit.rank, avg: hit.avg }, myPeer(), { student: me }))
+        });
+      } catch (e) {}
+      toast('🏅 你已进入作品评分前 10，获得「作品特别徽章」！');
+      if (typeof renderWall === 'function') renderWall();
+    }
+  }
+}
+
+/* ═══════════ 第五关 · 风暴终考 ═══════════ */
+let EXAM_SINGLE = [], EXAM_MULTI = [], EXAM_COMP = '', EXTRA = [];
+/* 类题重做：examRedo = { 考题id: 变式题 }，综合题同样给一个变式（kind:'comp'） */
+let EXAM_REDO = {};
+function initExamIds() {
+  const e = (C && C.exam) || {};
+  EXAM_SINGLE = e.single || []; EXAM_MULTI = e.multi || [];
+  EXAM_COMP = e.comp || ''; EXTRA = e.extra || [];
+  EXAM_REDO = (C && C.examRedo) || {};
+}
+
+function findQ(id) { return C.l5.find((q) => q.id === id); }
+function buildG5() {
+  $('#btnStartExam').addEventListener('click', startExam);
+  $('#btnExtra').addEventListener('click', showExtra);
+  $('#btnSubmitExam').addEventListener('click', submitExam);
+  if (EXTRA.length) $('#btnExtra').textContent = '额外加练 ' + EXTRA.length + ' 题';
+  const _rf = $('#btnRedoFinish');
+  if (_rf) _rf.addEventListener('click', finishRedo);
+  const _rt = $('#btnRetryExam2');
+  if (_rt) _rt.addEventListener('click', retryExam);
+  /* 刷新后重绘已提交的通关测 */
+  if (S.g5.submitted) {
+    startExam();
+    regradeG5();
+    $('#g5Intro').style.display = 'none';
+  }
+}
+function startExam() {
+  $('#g5Intro').style.display = 'none';
+  $('#g5ExamCard').style.display = '';
+  const host = $('#g5Exam');
+  let n = 0;
+  let html = '';
+  EXAM_SINGLE.forEach((id) => { n++; html += qHtml({ ...findQ(id), id }, 'e_' + id, 'single', n); });
+  EXAM_MULTI.forEach((id) => { n++; html += qHtml({ ...findQ(id), id }, 'e_' + id, 'multi', n); });
+  html += compHtml(findQ(EXAM_COMP), 'e_' + EXAM_COMP);
+  host.innerHTML = html;
+  bindExam();
+  restoreExam();
+  const _cq = findQ(EXAM_COMP);
+  const _compFull = _cq ? (_cq.steps || []).reduce((a, st) => a + (st.blanks || []).length, 0) : 0;
+  const _full = EXAM_SINGLE.length * 2 + EXAM_MULTI.reduce((a, id) => a + ((findQ(id) || {}).score || 3), 0) + _compFull;
+  toast(`共 ${EXAM_SINGLE.length + EXAM_MULTI.length + 1} 题，满分 ${_full} 分`);
+}
+function compHtml(q, qi) {
+  let stepIdx = 0;
+  const body = q.steps.map((st) => {
+    let pr = st.prompt;
+    st.blanks.forEach((b, bi) => {
+      const sels = ['', ...b.opts].map((o, oi) => `<option value="${oi - 1}">${oi === 0 ? '—选—' : esc(o)}</option>`).join('');
+      pr = pr.replace('______', `<select data-blank="${stepIdx}" data-bi="${bi}">${sels}</select>`);
+      stepIdx++;
+    });
+    return `<div style="margin:12px 0"><b>（${st.n}）${esc(st.label)}</b><div class="blankrow">${pr}</div></div>`;
+  }).join('');
+  return `<div class="qbox" data-qw="${qi}">
+    <div class="qhead"><span class="qno">第 ${EXAM_SINGLE.length + EXAM_MULTI.length + 1} 题</span><span class="qkind">综合填空 · 每空 1 分</span></div>
+    ${q.material ? `<div class="qmat">${esc(q.material)}</div>` : ''}
+    <div class="qstem">${esc(q.stem)}</div>
+    ${(q.img || []).filter(Boolean).map((src, i) => `<img class="qimg" src="${esc(src)}" alt="综合题配图 ${i + 1}" loading="lazy" />`).join('')}
+    ${body}</div>`;
+}
+function bindExam() {
+  $$('#g5Exam .qopt').forEach((b) => b.addEventListener('click', () => {
+    const qi = b.dataset.q, oi = Number(b.dataset.o);
+    const wrap = $(`[data-qw="${qi}"]`);
+    const qid = qi.slice(2);
+    const q = findQ(qid);
+    const isMulti = q.kind === 'multi';
+    if (isMulti) {
+      const cur = S.g5.ans[qi] || [];
+      const pos = cur.indexOf(oi);
+      const cap = (q.ans || []).length || 2;
+      if (pos >= 0) cur.splice(pos, 1); else if (cur.length < cap) cur.push(oi); else return toast('最多选 ' + cap + ' 项');
+      S.g5.ans[qi] = cur;
+      $$('.qopt', wrap).forEach((x) => x.classList.toggle('sel', cur.includes(Number(x.dataset.o))));
+    } else {
+      S.g5.ans[qi] = [oi];
+      $$('.qopt', wrap).forEach((x) => x.classList.toggle('sel', Number(x.dataset.o) === oi));
+    }
+    S.g5.ts = S.g5.ts || {}; S.g5.ts[qi] = Date.now();
+    save();
+  }));
+  $$('#g5Exam select[data-blank]').forEach((s) => s.addEventListener('change', () => {
+    S.g5.ans['e_' + EXAM_COMP + '_b' + s.dataset.blank] = Number(s.value); save();
+  }));
+}
+function restoreExam() {
+  Object.keys(S.g5.ans).forEach((qi) => {
+    if (qi.includes('_b')) return;
+    const wrap = $(`[data-qw="${qi}"]`); if (!wrap) return;
+    const v = S.g5.ans[qi];
+    $$('.qopt', wrap).forEach((x) => x.classList.toggle('sel', v.includes(Number(x.dataset.o))));
+  });
+  $$('#g5Exam select[data-blank]').forEach((s) => {
+    const v = S.g5.ans['e_' + EXAM_COMP + '_b' + s.dataset.blank];
+    if (v != null) s.value = v;
+  });
+}
+/* ── 阅卷：与界面解耦，便于刷新后重绘 ── */
+function gradeG5() {
+  let score = 0, detail = [];
+  EXAM_SINGLE.forEach((id) => {
+    const qi = 'e_' + id, q = findQ(id), my = S.g5.ans[qi] || [];
+    const ok = my.length === 1 && q.ans.includes(my[0]);
+    if (ok) score += 2;
+    detail.push({ q, my, ok, got: ok ? 2 : 0, full: 2, type: '单选' });
+  });
+  EXAM_MULTI.forEach((id) => {
+    const qi = 'e_' + id, q = findQ(id), my = (S.g5.ans[qi] || []).slice().sort();
+    const correct = q.ans.slice().sort();
+    const fullQ = q.score || 3;
+    let got = 0;
+    if (my.length === correct.length && my.join() === correct.join()) got = fullQ;
+    else if (my.length === 1 && correct.includes(my[0])) got = 2;
+    score += got;
+    detail.push({ q, my, ok: got === fullQ, got, full: fullQ, type: '双选' });
+  });
+  const cq = findQ(EXAM_COMP);
+  let bi = 0, cGot = 0, cDetail = [];
+  cq.steps.forEach((st) => st.blanks.forEach((b) => {
+    const my = S.g5.ans['e_' + EXAM_COMP + '_b' + bi];
+    const ok = my === b.ans;
+    if (ok) { cGot++; score++; }
+    cDetail.push({ step: st.n, label: st.label, my, ans: b.ans, opts: b.opts, ok });
+    bi++;
+  }));
+  const compFull = (cq.steps || []).reduce((a, st) => a + (st.blanks || []).length, 0);
+  const full = EXAM_SINGLE.length * 2 + EXAM_MULTI.reduce((a, id) => a + ((findQ(id) || {}).score || 3), 0) + compFull;
+  const allFirstOk = detail.every((d) => d.ok) && cDetail.every((x) => x.ok);
+  return { score, full, detail, cDetail, compFull, allFirstOk };
+}
+function colorG5(g) {
+  g.detail.forEach((d) => {
+    const wrap = $(`[data-qw="e_${d.q.id}"]`); if (!wrap) return;
+    $$('.qopt', wrap).forEach((x) => {
+      const j = Number(x.dataset.o); x.disabled = true;
+      if (d.q.ans.includes(j)) x.classList.add('ok');
+      else if (d.my.includes(j)) x.classList.add('no');
+    });
+  });
+  $$('#g5Exam select[data-blank]').forEach((s) => {
+    const idx = Number(s.dataset.blank);
+    s.disabled = true;
+    s.classList.add(g.cDetail[idx].ok ? 'ok' : 'no');
+  });
+}
+function renderG5Result(g) {
+  const pass = !!S.gateDone.g5;
+  const wrongN = g.detail.filter((d) => !d.ok).length + g.cDetail.filter((x) => !x.ok).length;
+  $('#g5Result').innerHTML = `
+    <div class="scorecard ${pass ? 'pass' : 'fail'}" style="margin-top:20px">
+      <div class="big">${g.score} / ${g.full}</div>
+      <div class="sub">${pass ? '🎉 通关！' : `还有 ${wrongN} 处出错`}${pass && g.allFirstOk ? ' · 首次全对，满分通关' : pass ? ' · 错题已通过类题重做全部完成' : ' · 完成下方「类题重做」并全部做对后才能通关'}</div>
+    </div>
+    <div class="kv">
+      <div class="item"><b>${g.detail.filter((d) => d.type === '单选' && d.ok).length}/${EXAM_SINGLE.length}</b><span>单选</span></div>
+      <div class="item"><b>${g.detail.filter((d) => d.type === '双选' && d.ok).length}/${EXAM_MULTI.length}</b><span>双选</span></div>
+      <div class="item"><b>${g.cDetail.filter((x) => x.ok).length}/${g.compFull}</b><span>综合填空</span></div>
+    </div>`;
+}
+function renderG5Review(g) {
+  const wrongs = g.detail.filter((d) => !d.ok);
+  $('#g5ReviewCard').style.display = '';
+  $('#g5Review').innerHTML = (wrongs.length ? wrongs.map((d) => `
+    <div class="work"><div class="wt">${esc(d.q.stem.slice(0, 60))}</div>
+      <p class="muted" style="margin:6px 0 0">你的选择：${d.my.map((x) => LETTER[x]).join('、') || '未作答'} ｜ 正确答案：${d.q.ans.map((x) => LETTER[x]).join('、')}</p>
+      ${d.q.cite ? `<p class="muted" style="margin:4px 0 0">📖 ${em(d.q.cite)}</p>` : ''}
+    </div>`).join('') : '<p class="lead">✅ 客观题全对，很棒。</p>')
+    + (g.cDetail.some((x) => !x.ok) ? '<h3>综合题填空回看</h3>' + g.cDetail.filter((x) => !x.ok).map((x) => `<p class="muted">第（${x.step}）${esc(x.label)}：你选了「${x.my == null ? '未答' : esc(x.opts[x.my])}」，正确应为「${esc(x.opts[x.ans])}」</p>`).join('') : '')
+    + '<h3>知识点回看</h3>' + C.kp.map((k) => `<p class="lead"><b>${esc(k.t)}</b>：${em(k.d)}</p><div class="hintcard">⚠️ ${em(k.pit)}</div>`).join('');
+}
+/* ── 类题重做：错的每道考题配一道同类变式，全部做对才通关 ── */
+function redoQFor(qid) {
+  const direct = EXAM_REDO[qid];
+  if (direct) return direct;
+  const q = findQ(qid);
+  const pool = (C.redo || []).filter((x) => x.kp === (q && q.kp));
+  return pool.length ? pool[0] : null;
+}
+function buildRedoPanel() {
+  const g = gradeG5();
+  const wrongIds = g.detail.filter((d) => !d.ok).map((d) => d.q.id);
+  const compWrong = g.cDetail.some((x) => !x.ok);
+  const items = [];
+  wrongIds.forEach((id) => {
+    const q = redoQFor(id);
+    if (q) items.push({ key: id, kind: (q.kind || findQ(id).kind), q });
+  });
+  let compItem = null;
+  if (compWrong) {
+    const q = EXAM_REDO[EXAM_COMP] || null;
+    if (q) compItem = { key: EXAM_COMP, kind: 'comp', q };
+  }
+  const redo = { items: {}, comp: null, cleared: false };
+  items.forEach((it) => { redo.items[it.key] = { solved: false, attempts: 0 }; });
+  if (compItem) redo.comp = { blanks: {}, attempts: 0 };
+  S.g5.redo = redo; save();
+  renderRedoPanel();
+}
+function redoItemList() {
+  const g = gradeG5();
+  const wrongIds = g.detail.filter((d) => !d.ok).map((d) => d.q.id);
+  const compWrong = g.cDetail.some((x) => !x.ok);
+  const list = [];
+  wrongIds.forEach((id) => { const q = redoQFor(id); if (q) list.push({ key: id, kind: q.kind || findQ(id).kind, q }); });
+  if (compWrong && (EXAM_REDO[EXAM_COMP] || null)) list.push({ key: EXAM_COMP, kind: 'comp', q: EXAM_REDO[EXAM_COMP] });
+  return list;
+}
+function compRedoHtml(q, qi) {
+  let stepIdx = 0;
+  const body = q.steps.map((st) => {
+    let pr = st.prompt;
+    st.blanks.forEach((b, bi) => {
+      const sels = ['', ...b.opts].map((o, oi) => `<option value="${oi - 1}">${oi === 0 ? '—选—' : esc(o)}</option>`).join('');
+      pr = pr.replace('______', `<select data-blank="${stepIdx}" data-bi="${bi}">${sels}</select>`);
+      stepIdx++;
+    });
+    return `<div style="margin:12px 0"><b>（${st.n}）${esc(st.label)}</b><div class="blankrow">${pr}</div></div>`;
+  }).join('');
+  return `<div class="qbox" data-qw="${qi}">
+    <div class="qhead"><span class="qno">类题 · 综合变式</span><span class="qkind">综合填空 · 每空 1 分</span></div>
+    ${q.material ? `<div class="qmat">${esc(q.material)}</div>` : ''}
+    <div class="qstem">${esc(q.stem)}</div>
+    ${body}</div>`;
+}
+function renderRedoPanel() {
+  const card = $('#g5RedoCard'), host = $('#g5Redo');
+  const list = redoItemList();
+  if (!S.g5.redo || !list.length) { card.style.display = 'none'; return; }
+  card.style.display = '';
+  let n = 0;
+  host.innerHTML = list.map((it) => {
+    const st = S.g5.redo.items[it.key] || (it.kind === 'comp' ? S.g5.redo.comp : null);
+    const doneTag = st && (it.kind === 'comp' ? S.g5.redo.comp && Object.keys(S.g5.redo.comp.blanks).length === it.q.steps.reduce((a, s) => a + s.blanks.length, 0) : st.solved);
+    n++;
+    if (it.kind === 'comp') return compRedoHtml(it.q, 'r_' + it.key);
+    return qHtml({ ...it.q, id: it.key }, 'r_' + it.key, it.kind === 'multi' ? 'multi' : 'single', n);
+  }).join('');
+  /* 已锁定状态重绘 */
+  list.forEach((it) => {
+    if (it.kind === 'comp') return;
+    const st = S.g5.redo.items[it.key];
+    const wrap = $(`[data-qw="r_${it.key}"]`);
+    if (!wrap) return;
+    if (st.solved) {
+      $$('.qopt', wrap).forEach((x) => {
+        const j = Number(x.dataset.o); x.disabled = true;
+        if (it.q.ans.includes(j)) x.classList.add('ok');
+      });
+      wrap.insertAdjacentHTML('beforeend', `<div class="qfb ok">✅ 这道类题你已经做对了。</div>`);
+    }
+  });
+  /* 综合变式的已答对空 */
+  if (S.g5.redo.comp) {
+    const cq = EXAM_REDO[EXAM_COMP];
+    let bi = 0;
+    cq.steps.forEach((st) => st.blanks.forEach((b) => {
+      const ok = !!S.g5.redo.comp.blanks[bi];
+      const sel = $(`#g5Redo select[data-blank="${bi}"]`);
+      if (ok && sel) { sel.disabled = true; sel.classList.add('ok'); }
+      bi++;
+    }));
+  }
+  $$('#g5Redo .qopt').forEach((b) => b.addEventListener('click', () => answerRedo(b.dataset.q.slice(2), Number(b.dataset.o))));
+  $$('#g5Redo select[data-blank]').forEach((s) => s.addEventListener('change', () => answerRedoComp(Number(s.dataset.blank), Number(s.value))));
+  const fin = $('#btnRedoFinish');
+  if (fin) fin.disabled = !redoAllDone();
+}
+function answerRedo(qid, oi) {
+  const st = S.g5.redo && S.g5.redo.items[qid];
+  if (!st || st.solved) return;
+  const it = redoItemList().find((x) => x.key === qid);
+  if (!it) return;
+  const q = it.q, wrap = $(`[data-qw="r_${qid}"]`);
+  const ok = q.ans.includes(oi);
+  st.attempts++;
+  let fb = $(`[data-fb="r_${qid}"]`, wrap);
+  if (!fb) { wrap.insertAdjacentHTML('beforeend', `<div class="qfb" data-fb="r_${qid}"></div>`); fb = $(`[data-fb="r_${qid}"]`, wrap); }
+  if (ok) {
+    st.solved = true;
+    $$('.qopt', wrap).forEach((x) => { const j = Number(x.dataset.o); x.disabled = true; if (q.ans.includes(j)) x.classList.add('ok'); else if (j === oi) x.classList.add('sel'); });
+    const kp = C.kp.find((k) => k.k === q.kp) || {};
+    fb.className = 'qfb ok';
+    fb.innerHTML = `✅ <b>类题做对了！</b>${em(kp.d || '')}${q.cite ? `<br>📖 ${em(q.cite)}` : ''}`;
+  } else {
+    $$('.qopt', wrap).forEach((x) => x.classList.remove('sel'));
+    $(`[data-qw="r_${qid}"] .qopt[data-o="${oi}"]`).classList.add('sel');
+    const kp = C.kp.find((k) => k.k === q.kp) || {};
+    fb.className = 'qfb no';
+    if (st.attempts >= 3) {
+      /* 三次仍未答对：给出完整讲解并本题过关（保证循环一定收敛） */
+      st.solved = true;
+      $$('.qopt', wrap).forEach((x) => { const j = Number(x.dataset.o); x.disabled = true; if (q.ans.includes(j)) x.classList.add('ok'); });
+      fb.innerHTML = `<b>正确答案：${q.ans.map((a) => LETTER[a]).join('、')}</b><br>${em(kp.d || '')}${q.cite ? `<br>📖 ${em(q.cite)}` : ''}<br>这道题讲给你听了，回去把它弄懂。`;
+    } else {
+      fb.innerHTML = `<b>再想想。</b>提示：${em(kp.d || kp.p || '回到课本对应知识点再看一遍。')}`;
+    }
+  }
+  save();
+  const fin = $('#btnRedoFinish');
+  if (fin) fin.disabled = !redoAllDone();
+  if (redoAllDone()) toast('类题全部完成，点「确认通关」✓');
+}
+function answerRedoComp(bi, v) {
+  const rc = S.g5.redo && S.g5.redo.comp;
+  if (!rc || rc.blanks[bi]) return;
+  const cq = EXAM_REDO[EXAM_COMP];
+  let idx = 0, target = null;
+  cq.steps.forEach((st) => st.blanks.forEach((b) => { if (idx === bi) target = b; idx++; }));
+  const ok = v === target.ans;
+  const sel = $(`#g5Redo select[data-blank="${bi}"]`);
+  let fb = $(`#g5Redo [data-fb="comp_${bi}"]`);
+  if (ok) {
+    rc.blanks[bi] = true;
+    sel.disabled = true; sel.classList.add('ok'); sel.classList.remove('no');
+    if (!fb) { sel.closest('.blankrow').insertAdjacentHTML('beforeend', `<span class="qfb ok" data-fb="comp_${bi}" style="display:inline-block;margin-left:8px;padding:2px 8px">✅</span>`); }
+  } else {
+    rc.attempts++;
+    sel.value = '-1'; sel.classList.add('no');
+    if (!fb) sel.closest('.blankrow').insertAdjacentHTML('beforeend', `<span class="qfb no" data-fb="comp_${bi}" style="display:inline-block;margin-left:8px;padding:2px 8px"></span>`);
+    fb = $(`#g5Redo [data-fb="comp_${bi}"]`);
+    if (rc.attempts >= 3) {
+      rc.blanks[bi] = true; sel.disabled = true; sel.value = String(target.ans); sel.classList.remove('no'); sel.classList.add('ok');
+      fb.className = 'qfb ok'; fb.textContent = '正确答案：' + target.opts[target.ans];
+    } else {
+      fb.textContent = '再想想';
+    }
+  }
+  save();
+  const fin = $('#btnRedoFinish');
+  if (fin) fin.disabled = !redoAllDone();
+  if (redoAllDone()) toast('类题全部完成，点「确认通关」✓');
+}
+function redoAllDone() {
+  if (!S.g5.redo || S.g5.redo.cleared) return false;
+  const list = redoItemList();
+  if (!list.length) return false;
+  for (const it of list) {
+    if (it.kind === 'comp') {
+      const total = it.q.steps.reduce((a, s) => a + s.blanks.length, 0);
+      if (Object.keys(S.g5.redo.comp.blanks).length !== total) return false;
+    } else if (!S.g5.redo.items[it.key] || !S.g5.redo.items[it.key].solved) return false;
+  }
+  return true;
+}
+function finishRedo() {
+  if (!redoAllDone()) return;
+  S.g5.redo.cleared = true;
+  S.gateDone.g5 = true;
+  if (S.finalSec == null) S.finalSec = S.activeSec || 0;
+  save();
+  try { syncAward(); } catch (e) {}
+  renderG5Result(gradeG5());
+  refreshProgress();
+  toast('🎉 类题全部做对，通关！');
+  $('#btnRedoFinish').disabled = true;
+}
+function retryExam() {
+  S.g5 = { ans: {}, submitted: false, score: null, redo: null };
+  save();
+  $('#g5ExamCard').style.display = ''; $('#g5Result').innerHTML = '';
+  $('#g5ReviewCard').style.display = 'none'; $('#g5RedoCard').style.display = 'none';
+  startExam();
+}
+function submitExam() {
+  if (S.g5.submitted) return;
+  const g = gradeG5();
+  S.g5.submitted = true; S.g5.score = g.score; save();
+  if (g.allFirstOk) {
+    /* 首次全对：直接通关 */
+    S.gateDone.g5 = true;
+    if (S.finalSec == null) S.finalSec = S.activeSec || 0;
+    S.g5.redo = null;
+    save();
+    try { syncAward(); } catch (e) {}
+  }
+  refreshProgress();
+  colorG5(g);
+  renderG5Result(g);
+  renderG5Review(g);
+  if (!S.gateDone.g5) buildRedoPanel();
+  else { $('#g5RedoCard').style.display = 'none'; }
+  window.scrollTo({ top: $('#g5Result').offsetTop - 80, behavior: 'smooth' });
+}
+/* 刷新后重绘已提交状态 */
+function regradeG5() {
+  const g = gradeG5();
+  colorG5(g);
+  renderG5Result(g);
+  renderG5Review(g);
+  if (S.g5.redo && !S.g5.redo.cleared) renderRedoPanel();
+  else if (S.gateDone.g5) $('#g5RedoCard').style.display = 'none';
+}
+function showExtra() {
+  $('#g5ExtraCard').style.display = '';
+  const host = $('#g5Extra');
+  host.innerHTML = EXTRA.map((id) => findQ(id)).map((q, i) => qHtml(q, 'x_' + i, 'single', i + 1)).join('');
+  $$('.qopt', host).forEach((b) => b.addEventListener('click', () => {
+    const qi = b.dataset.q, oi = Number(b.dataset.o), i = Number(qi.split('_')[1]);
+    const q = EXTRA.map((id) => findQ(id))[i];
+    const w = $(`[data-qw="${qi}"]`, host);
+    if (w.dataset.done) return; w.dataset.done = '1';
+    const ok = q.ans.includes(oi);
+    $$('.qopt', w).forEach((x) => { const j = Number(x.dataset.o); x.disabled = true; if (q.ans.includes(j)) x.classList.add('ok'); else if (j === oi) x.classList.add('no'); });
+    w.insertAdjacentHTML('beforeend', `<div class="qfb ${ok ? 'ok' : 'no'}">${ok ? '✅ 正确。' : '❌ 正确答案：' + q.ans.map((a) => LETTER[a]).join('、') + '。'}<br>📖 ${esc(q.cite || '')}</div>`);
+  }));
+  toast('已加载 ' + EXTRA.length + ' 道加练题');
+}
+
+/* ═══════════ 第六栏 · 勋章榜 ═══════════ */
+let B = null;                                  // content/badges.json
+/* ── 徽章图形：纯 SVG 手绘，零外部依赖 ── */
+const ICONS = {
+  orbit: '<circle cx="32" cy="32" r="6.2" fill="currentColor"/><ellipse cx="32" cy="32" rx="25" ry="9.5" fill="none" stroke="currentColor" stroke-width="2.6" transform="rotate(-28 32 32)"/><ellipse cx="32" cy="32" rx="25" ry="9.5" fill="none" stroke="currentColor" stroke-width="2.6" opacity=".5" transform="rotate(34 32 32)"/><circle cx="54" cy="22" r="2.8" fill="currentColor"/>',
+  sun: '<circle cx="32" cy="32" r="11" fill="currentColor"/><g stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="32" y1="8" x2="32" y2="16"/><line x1="32" y1="48" x2="32" y2="56"/><line x1="8" y1="32" x2="16" y2="32"/><line x1="48" y1="32" x2="56" y2="32"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="43" y1="43" x2="49" y2="49"/><line x1="49" y1="15" x2="43" y2="21"/><line x1="21" y1="43" x2="15" y2="49"/></g>',
+  rings: '<circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="32" cy="32" r="16" fill="none" stroke="currentColor" stroke-width="2.6" opacity=".68"/><circle cx="32" cy="32" r="7" fill="currentColor"/>',
+  strata: '<path d="M8 20c8-5 16 5 24 0s16-5 24 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M8 32c8-5 16 5 24 0s16-5 24 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" opacity=".72"/><path d="M8 44c8-5 16 5 24 0s16-5 24 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" opacity=".45"/><circle cx="24" cy="32" r="2.4" fill="currentColor"/><circle cx="42" cy="44" r="2.4" fill="currentColor"/>',
+  river: '<path d="M14 8c0 10 20 12 20 22s-20 12-20 26" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M34 8c0 10 14 12 14 22s-14 12-14 26" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" opacity=".5"/>',
+  dune: '<path d="M6 44c6-16 16-24 26-24s20 8 26 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M6 54c8-9 16-13 24-13s18 4 28 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/>',
+  karst: '<path d="M8 52L20 22l8 16 8-24 12 38z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><line x1="6" y1="52" x2="58" y2="52" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>',
+  atmos: '<path d="M8 46a24 24 0 0 1 48 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 34a24 24 0 0 1 48 0" fill="none" stroke="currentColor" stroke-width="2.6" opacity=".62"/><path d="M8 22a24 24 0 0 1 48 0" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".35"/><circle cx="32" cy="46" r="3.4" fill="currentColor"/>',
+  heat: '<circle cx="20" cy="20" r="8" fill="currentColor"/><path d="M30 44V24M30 24l-5 6M30 24l5 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 52V28M44 28l-5 6M44 28l5 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>',
+  cyclone: '<path d="M32 12a20 20 0 1 1-14 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M32 52a20 20 0 1 1 14-34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".5"/><circle cx="32" cy="32" r="5" fill="currentColor"/>',
+  watercycle: '<path d="M32 8c-9 11-14 18-14 25a14 14 0 0 0 28 0c0-7-5-14-14-25z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 36c2 4 6 6 8 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+  ocean: '<path d="M6 26c6-6 12 6 18 0s12-6 18 0 12 6 16 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M6 38c6-6 12 6 18 0s12-6 18 0 12 6 16 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".62"/><path d="M6 50c6-6 12 6 18 0s12-6 18 0 12 6 16 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".35"/>',
+  anchor: '<circle cx="32" cy="14" r="6" fill="none" stroke="currentColor" stroke-width="3"/><line x1="32" y1="20" x2="32" y2="50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line x1="20" y1="28" x2="44" y2="28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M12 40a20 20 0 0 0 40 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+  forest: '<path d="M20 12l10 18h-6l8 14H8l8-14h-6z" fill="currentColor"/><path d="M44 20l8 14h-5l6 12H35l6-12h-5z" fill="currentColor" opacity=".62"/><line x1="20" y1="44" x2="20" y2="54" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line x1="44" y1="46" x2="44" y2="54" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".62"/>',
+  soil: '<path d="M8 22h48" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 34h48" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".66"/><path d="M8 46h48" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".38"/><circle cx="22" cy="28" r="2.6" fill="currentColor"/><circle cx="40" cy="40" r="2.6" fill="currentColor"/>',
+  compass: '<circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 12l6 18-6 22-6-22z" fill="currentColor"/><circle cx="32" cy="32" r="3" fill="none" stroke="currentColor" stroke-width="2.4"/>'
+};
+
+/* 生成一枚徽章 SVG：外圈（等级金属）→ 内盘（课时主题色）→ 中心图标 */
+function medalSVG(badge, tierKey, size) {
+  const t = (B.tiers.find((x) => x.key === tierKey)) || B.tiers[2];
+  const s = size || 84;
+  const uid = 'bd' + (badge.id || 'x') + t.key + s;
+  const icon = ICONS[badge.icon] || ICONS.atmos;
+  return `<svg class="medal" width="${s}" height="${s}" viewBox="0 0 64 64" role="img" aria-label="${esc(badge.name)}">
+<defs>
+<linearGradient id="${uid}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.rim[0]}"/><stop offset="1" stop-color="${t.rim[1]}"/></linearGradient>
+<linearGradient id="${uid}m" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="${t.metal[0]}"/><stop offset=".48" stop-color="${t.metal[1]}"/><stop offset="1" stop-color="${t.metal[2]}"/></linearGradient>
+<linearGradient id="${uid}i" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${badge.color}"/><stop offset="1" stop-color="${badge.color2 || badge.color}"/></linearGradient>
+<radialGradient id="${uid}g" cx=".3" cy=".24" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="32" cy="32" r="31" fill="url(#${uid}r)"/>
+<circle cx="32" cy="32" r="27.4" fill="url(#${uid}m)"/>
+<circle cx="32" cy="32" r="22.4" fill="url(#${uid}i)"/>
+<circle cx="32" cy="32" r="22.4" fill="url(#${uid}g)"/>
+<g transform="translate(12.2 12.2) scale(.62)" color="#fff">${icon}</g>
+</svg>`;
+}
+
+/* ── 榜单存取（纯本地 localStorage） ── */
+function loadBoard() { try { return JSON.parse(localStorage.getItem(RANK_KEY)) || {}; } catch { return {}; } }
+function saveBoard(b) { try { localStorage.setItem(RANK_KEY, JSON.stringify(b)); } catch {} }
+function sortedBoard() {
+  return Object.values(loadBoard()).sort((a, b) => (a.sec - b.sec) || (b.score - a.score));
+}
+function tierOfRank(n) { return n <= 10 ? 'gold' : n <= 30 ? 'silver' : 'bronze'; }
+function tierName(k) { return k === 'gold' ? '金徽章' : k === 'silver' ? '银徽章' : '铜徽章'; }
+function fmtDur(sec) {
+  const s = Math.max(0, Math.round(sec || 0));
+  return s >= 60 ? `${Math.floor(s / 60)} 分 ${s % 60} 秒` : `${s} 秒`;
+}
+function myTier() {
+  const name = S.student; if (!name) return null;
+  const list = sortedBoard();
+  const i = list.findIndex((r) => r.name === name);
+  return i < 0 ? null : tierOfRank(i + 1);
+}
+
+
+/* ── 计时：只统计页面可见时的活跃时长 ── */
+let _clock = null;
+function startClock() {
+  if (S.activeSec == null) S.activeSec = 0;
+  if (S.t0 == null) S.t0 = Date.now();
+  save();
+  clearInterval(_clock);
+  _clock = setInterval(() => {
+    if (document.hidden || S.gateDone.g5) return;
+    S.activeSec = (S.activeSec || 0) + 5; save();
+  }, 5000);
+}
+
+/* ── 构建第六栏 ── */
+function buildG6() {
+  const badge = B.badges.find((x) => x.id === UID) || B.badges[0];
+  const tk = myTier();
+  $('#g6Medal').innerHTML = medalSVG(badge, tk || 'gold', 128);
+  $('#g6BadgeName').textContent = badge.name + '（' + badge.no + ' ' + badge.title + '）';
+  $('#g6BadgeMotto').textContent = badge.motto;
+  $('#g6Legend').innerHTML = B.tiers.map((t) => `<span class="lg">${medalSVG(badge, t.key, 30)}<span><b>${t.name}</b> · ${t.rank}</span></span>`).join('');
+  $('#g6RuleNote').textContent = '授章规则：' + B.tiers.map((t) => `${t.name}＝${t.rule}`).join('；') + '。徽章按课时分别颁发，集齐必修一 15 枚解锁满贯徽章。';
+  $('#g6Name').value = S.student || '';
+  if ($('#g6Sid')) $('#g6Sid').textContent = S.sid ? '学号 ' + S.sid : '';
+  $('#btnG6Join').addEventListener('click', joinBoard);
+  $('#btnG6Refresh').addEventListener('click', () => { renderRank(); renderWorks(); renderWall(); toast('已刷新'); });
+  const _bSync = $('#btnG6Sync');
+  if (_bSync) _bSync.addEventListener('click', () => { syncAward(true); toast('正在向教师端查询…'); });
+  if ($('#btnG6Export')) $('#btnG6Export').addEventListener('click', exportBoard);
+  if ($('#btnG6Clear')) $('#btnG6Clear').addEventListener('click', clearBoard);
+  syncAward();
+  renderRank(); renderWorks(); renderWall();
+}
+
+function renderRank() {
+  const list = sortedBoard();
+  const me = S.student || '';
+  if (!list.length) {
+    $('#g6Rank').innerHTML = '<div class="rankempty">榜单还是空的。<br>通关测通关的那一刻（首次全对，或错题经类题重做全部做对），你的成绩就会自动写进这份名单，并授予对应徽章。</div>';
+    return;
+  }
+  const badge = B.badges.find((x) => x.id === UID) || B.badges[0];
+  $('#g6Rank').innerHTML = list.map((r, i) => {
+    const n = i + 1, tk = tierOfRank(n);
+    return `<div class="rankrow ${r.name === me ? 'me' : ''} ${n <= 3 ? 'r' + n : ''}">
+<div class="rk">${n}</div>
+<div>${medalSVG(badge, tk, 38)}</div>
+<div><div class="rn">${esc(r.name)}${r.name === me ? ' <span class="muted">（我）</span>' : ''}</div>
+<div class="rt">${tierName(tk)} · 通关测 ${r.score} 分</div></div>
+<div class="rs">${r.score} 分</div>
+<div class="rs">${fmtDur(r.sec)}</div>
+</div>`;
+  }).join('');
+}
+
+/* 作品榜：服务端真实互评数据（均分前 10） */
+async function renderWorks() {
+  const box = $('#g6Works'); if (!box) return;
+  let r = null;
+  try {
+    if (!hasServer()) throw new Error('offline');
+    /* 带身份请求：服务端按名单里的班级返回「本班前 10 名」榜 */
+    const _p = peerUrl('/api/peer/top', { lesson: peerLesson() });
+    r = await fetch(_p).then((x) => x.json());
+  } catch (e) { r = null; }
+  if (!r || !r.ok || !r.top.length) {
+    box.innerHTML = '<div class="rankempty">作品榜还在等第一批互评。<br>同学在第三关提交 HTML 作品、并在第四关互相评分（1—5 分）后，评分最高的前 10 份作品会出现在这里，作者获得「作品特别徽章」。</div>';
+    return;
+  }
+  const me = (S.student || '').trim();
+  box.innerHTML = '<div class="rank">' + r.top.map((t) => topRowHtml(t, me)).join('') + '</div>'
+    + '<p class="muted" style="margin-top:10px">评分全部来自真实互评（每位评价人 1—5 分，取平均）。数据保存在服务端，老师可在教师端查看完整榜单。</p>';
+}
+function renderWall() {
+  const tk = myTier();
+  const own = tk ? { [UID]: tk } : {};
+  let html = '';
+  B.chapters.forEach((ch) => {
+    html += `<div class="chaptag"><i style="background:${ch.color}"></i>${esc(ch.no)} · ${esc(ch.name)}<span class="muted" style="font-weight:400">（${esc(ch.theme)}）</span></div><div class="bdgwall">`;
+    ch.units.forEach((uid) => {
+      const b = B.badges.find((x) => x.id === uid); if (!b) return;
+      const k = own[uid];
+      html += `<div class="bdgcell ${k ? '' : 'locked'}">
+${medalSVG(b, k || 'gold', 68)}
+<div class="bn">${esc(b.name)}</div>
+<div class="bu">${esc(b.no)} ${esc(b.title)}</div>
+<div class="bt tier-${k || 'bronze'}">${k ? tierName(k) : '未解锁'}</div>
+</div>`;
+    });
+    html += '</div>';
+  });
+  const got = Object.keys(own).length;
+  html += `<div class="chaptag"><i style="background:${B.grand.color}"></i>全册总成</div>
+<div class="bdgwall"><div class="bdgcell ${got >= 15 ? '' : 'locked'}">
+${medalSVG({ id: 'grand1', icon: B.grand.icon, name: B.grand.name, color: B.grand.color, color2: B.grand.color2 }, 'gold', 68)}
+<div class="bn">${esc(B.grand.name)}</div>
+<div class="bu">集齐必修一 15 枚课时徽章</div>
+<div class="bt tier-gold">${got} / 15</div>
+</div></div>`;
+  /* 作品特别徽章：作品互评评分进入前 10 名 */
+  if (S.workBadge) {
+    html += `<div class="chaptag"><i style="background:#B8860B"></i>特别徽章 · 作品互评</div>
+<div class="bdgwall"><div class="bdgcell">
+${medalSVG({ id: 'workstar1', icon: 'compass', name: '作品特别徽章', color: '#B8860B', color2: '#8A5A00' }, 'gold', 68)}
+<div class="bn">作品特别徽章</div>
+<div class="bu">作品互评评分前 10 名</div>
+<div class="bt tier-gold">第 ${S.workBadge.rank} 名 · 均分 ${S.workBadge.avg}</div>
+</div></div>`;
+  }
+  $('#g6Wall').innerHTML = html;
+}
+
+function joinBoard() {
+  const name = ($('#g6Name').value.trim()) || S.student || S.g3.name || '';
+  if (!name) return toast('请先填写姓名');
+  if (!S.gateDone.g5) return toast('还没通关：第五关要全对（或错题类题重做全部完成）才能登记');
+  S.student = name; save();
+  const board = loadBoard();
+  const rec = { name, sec: S.finalSec != null ? S.finalSec : (S.activeSec || 0), score: S.g5.score || 0, ts: Date.now(), work: S.g3.title || '', rating: null };
+  const old = board[name];
+  if (!old || rec.sec < old.sec) { if (old && old.rating != null) rec.rating = old.rating; board[name] = rec; }
+  saveBoard(board);
+  renderRank(); renderWorks(); renderWall();
+  toast('已登记 ✓ 用时 ' + fmtDur(rec.sec));
+}
+
+
+
+function exportBoard() {
+  const list = sortedBoard();
+  if (!list.length) return toast('榜单为空');
+  const rows = [['排名', '姓名', '用时(秒)', '通关测得分', '作品标题', '作品评分', '登记时间']];
+  list.forEach((r, i) => rows.push([i + 1, r.name, r.sec, r.score, r.work || '', r.rating == null ? '' : r.rating, new Date(r.ts).toLocaleString('zh-CN')]));
+  const csv = rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = UID + '_勋章榜_' + new Date().toISOString().slice(0, 10) + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('已导出 CSV');
+}
+
+function clearBoard() {
+  if (!confirm('确定清空本机保存的榜单？此操作不可恢复。')) return;
+  localStorage.removeItem(RANK_KEY);
+  renderRank(); renderWorks(); renderWall();
+  toast('榜单已清空');
+}
+
+/* ═══ 通关自动记录与授章 · AUTO-AWARD-2026 ═══ */
+/* 通关不再需要通关码：G5 达标的瞬间自动写入教师端名单并按用时授予金银铜徽章。 */
+function hubBase() {
+  try {
+    var _h = new URLSearchParams(location.search || '').get('hub');
+    _h = (_h || '').trim();
+    if (_h) { localStorage.setItem('HUB_URL', _h); return _h.replace(/\/+$/, ''); }
+    var _s = localStorage.getItem('HUB_URL') || '';
+    return (_s || (window.HUB_URL || '')).replace(/\/+$/, '');
+  } catch (e) { return ''; }
+}
+function myIdentity() {
+  var nm = (S.student || (S.g3 && S.g3.name) || (S.g4 && S.g4.name) || '').trim();
+  var tk = '';
+  try { tk = window.HUB_TOKEN || (JSON.parse(localStorage.getItem('ZZ_IDENTITY') || 'null') || {}).tk || ''; } catch (e) {}
+  return { sid: (S.sid || '').trim(), name: nm, tk: tk };
+}
+function myAwardKey() { return KEY + '_award'; }
+function localRank() {
+  var id = myIdentity(), nm = id.name || id.sid;
+  if (!nm) return 0;
+  var i = sortedBoard().findIndex(function (r) { return r.name === nm; });
+  return i < 0 ? 0 : i + 1;
+}
+function localRegister() {
+  var id = myIdentity(), nm = id.name || id.sid;
+  if (!nm) return null;
+  if (!S.student) { S.student = nm; }
+  var board = loadBoard();
+  var rec = {
+    name: nm, sid: id.sid, unit: UID,
+    sec: S.finalSec != null ? S.finalSec : (S.activeSec || 0),
+    score: (S.g5 && S.g5.score) || 0,
+    ts: Date.now(),
+    work: (S.g3 && S.g3.title) || '',
+    rating: null,
+  };
+  var old = board[nm];
+  if (!old || rec.sec < old.sec) { if (old && old.rating != null) rec.rating = old.rating; board[nm] = rec; }
+  saveBoard(board);
+  return rec;
+}
+function awardPayload(rec, id) {
+  return {
+    sid: id.sid, name: id.name || id.sid, tk: id.tk || '',
+    lesson: (D && D.meta && D.meta.no) ? D.meta.no : UID,
+    lessonTitle: (D && D.meta && D.meta.title) ? D.meta.title : UID,
+    gates: S.gateDone,
+    score: rec.score, sec: rec.sec, work: rec.work,
+    done: true, current: 'g6', elapsed: rec.sec, wrongs: 0, t: Date.now(),
+  };
+}
+function drawAward(res, cached) {
+  var box = document.getElementById('g6AwardBox');
+  if (!box) return;
+  var d = res || cached;
+  if (d && d.awarded) {
+    box.className = 'awardbox ok tier-' + d.tier;
+    box.innerHTML = '<div class="awline"><b>' + esc(String(d.tierName)) + '</b> · 第 ' + d.rank + ' 名</div>'
+      + '<div class="awsub">用时 ' + fmtDur(d.sec) + ' · 通关测 ' + d.score + ' 分 · '
+      + (res ? '已计入教师端名单 ✓' : '（离线缓存，联网后自动同步）') + '</div>';
+    return;
+  }
+  if (!S.gateDone || !S.gateDone.g5) {
+    box.className = 'awardbox';
+    box.innerHTML = '<div class="awline">尚未通关</div>'
+      + '<div class="awsub">第五关通关测通关后自动记录，无需通关码。</div>';
+    return;
+  }
+  box.className = 'awardbox';
+  box.innerHTML = '<div class="awline">已通关 · 待教师端记录</div>'
+    + '<div class="awsub">已写入本机榜单第 ' + localRank() + ' 名，联网后会自动同步到教师端。</div>';
+}
+var _awardBusy = false;
+function syncAward(force) {
+  try {
+    var box = document.getElementById('g6AwardBox');
+    if (!S.gateDone || !S.gateDone.g5) { drawAward(null, null); return; }
+    var id = myIdentity();
+    if (!id.sid && !id.name) {
+      if (box) {
+        box.className = 'awardbox';
+        box.innerHTML = '<div class="awline">请先填写姓名</div>'
+          + '<div class="awsub">在上方「通关榜」填入姓名后，通关即可自动记录。</div>';
+      }
+      return;
+    }
+    /* ① 本机榜单：离线也生效 */
+    var rec = localRegister();
+    if (!rec) return;
+    if (typeof renderRank === 'function') renderRank();
+    if (typeof renderWorks === 'function') renderWorks();
+    if (typeof renderWall === 'function') renderWall();
+    /* ② 教师端：上报 → 拉取自己被授予的徽章 */
+    var base = hubBase();
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(myAwardKey()) || 'null'); } catch (e) {}
+    if (!base) { drawAward(null, cached); return; }
+    if (_awardBusy) return;
+    _awardBusy = true;
+    var key = id.sid || id.name;
+    var lesson = (D && D.meta && D.meta.no) ? D.meta.no : UID;
+    fetch(base + '/api/report', {
+      method: 'POST', mode: 'cors', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(awardPayload(rec, id)),
+    }).then(function () {
+      return fetch(base + '/api/award?sid=' + encodeURIComponent(key) + '&lesson=' + encodeURIComponent(lesson), { mode: 'cors' });
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok) { try { localStorage.setItem(myAwardKey(), JSON.stringify(j)); } catch (e) {} }
+      drawAward(j, null);
+    }).catch(function () { drawAward(null, cached); })
+      .then(function () { _awardBusy = false; });
+  } catch (e) { /* 异常不得影响学习 */ }
+}
+
+/* ═══════════ 启动 ═══════════ */
+boot();
+</script>
+<script>
+
+/* ═══ 进度与通关上报 · GATE-REPORT-2026B ═══ */
+/* 有 sid 或姓名即启用；每 5 秒上报一次；第五关通关时携带 done=1，服务端自动记录并授章。 */
+(function () {
+  if (document.getElementById('hubReporterOn')) return;
+  var mark = document.createElement('div');
+  mark.id = 'hubReporterOn';
+  mark.style.display = 'none';
+  document.body.appendChild(mark);
+
+  function q(name) {
+    try {
+      var m = new RegExp('[?&]' + name + '=([^&]*)').exec(location.search || '');
+      return m ? decodeURIComponent(m[1]) : '';
+    } catch (e) { return ''; }
+  }
+  function hub() {
+    var h = q('hub').trim();
+    if (h) { try { localStorage.setItem('HUB_URL', h); } catch (e) {} return h.replace(/\/+$/, ''); }
+    var saved = '';
+    try { saved = localStorage.getItem('HUB_URL') || ''; } catch (e) {}
+    return (saved || (window.HUB_URL || '')).replace(/\/+$/, '');
+  }
+  function ident() {
+    var sid = q('sid') || '';
+    var name = q('name') || '';
+    try {
+      if (typeof S !== 'undefined' && S) {
+        if (!sid) sid = S.sid || '';
+        if (!name) name = S.student || (S.g3 && S.g3.name) || (S.g4 && S.g4.name) || '';
+      }
+    } catch (e) {}
+    var tk = '';
+    try { tk = (JSON.parse(localStorage.getItem('ZZ_IDENTITY') || 'null') || {}).tk || ''; } catch (e) {}
+    try { tk = tk || window.HUB_TOKEN || ''; } catch (e) {}
+    try { if (window.__AUTO_TK && window.__AUTO_TK_SID === sid) tk = tk || window.__AUTO_TK; } catch (e) {}
+    try { var zq = JSON.parse(localStorage.getItem('ZZ_IDENTITY') || 'null') || {}; if (sid && zq.sid && String(zq.sid) !== String(sid)) tk = ''; } catch (e) {}
+    if (!tk) { try { tk = q('tk') || ''; } catch (e) {} }
+    return { sid: String(sid || '').trim(), name: String(name || '').trim(), tk: String(tk || '') };
+  }
+  function meta() {
+    try {
+      if (typeof D !== 'undefined' && D && D.meta) {
+        return { no: D.meta.no || '', title: D.meta.title || '' };
+      }
+    } catch (e) {}
+    return { no: '', title: (document.title || '').replace(/\s*[-·|].*$/, '') };
+  }
+  function currentGate() {
+    try {
+      var n = 0;
+      if (typeof S !== 'undefined' && S && S.gateDone) {
+        ['g1', 'g2', 'g3', 'g4', 'g5'].forEach(function (k, i) { if (S.gateDone[k]) n = i + 1; });
+      }
+      return n + 1;
+    } catch (e) { return 1; }
+  }
+  function elapsedSec() {
+    try {
+      if (typeof S !== 'undefined' && S && typeof S.t0 === 'number' && S.t0) {
+        return Math.round((Date.now() - S.t0) / 1000);
+      }
+    } catch (e) {}
+    return 0;
+  }
+  function finalSec() {
+    try {
+      if (typeof S !== 'undefined' && S && S.finalSec != null) return Math.round(S.finalSec);
+    } catch (e) {}
+    return null;
+  }
+  function isDone() {
+    try { return !!(S && S.gateDone && S.gateDone.g5); } catch (e) { return false; }
+  }
+  function score() {
+    try { return (S && S.g5 && typeof S.g5.score === 'number') ? S.g5.score : null; } catch (e) { return null; }
+  }
+  function work() {
+    try { return (S && S.g3 && S.g3.title) ? S.g3.title : ''; } catch (e) { return ''; }
+  }
+
+  function post() {
+    try {
+      var id = ident();
+      if (!window.__bootDone) return; /* BOOT-GUARD-2026：页面没初始化完不上报，防止空存档冲掉服务器存档 */
+      if (!id.tk && id.sid && id.name && window.ensureTk) { try { window.ensureTk(id); } catch (e) {} return; }
+      if (!id.sid && !id.name) return;          /* 未登记身份不上报 */
+      var base = hub();
+      if (!base && location.protocol !== 'http:' && location.protocol !== 'https:') return;
+      var m = meta();
+      var done = isDone();
+      var ff = finalSec();
+      var payload = {
+        sid: id.sid, name: id.name || id.sid, tk: id.tk || '',
+        lesson: m.no, lessonTitle: m.title || m.no,
+        gates: (typeof S !== 'undefined' && S && S.gateDone) ? S.gateDone : {},
+        score: done ? score() : null,
+        sec: done ? (ff != null ? ff : elapsedSec()) : elapsedSec(),
+        work: done ? work() : '',
+        done: done,
+        current: currentGate(),
+        elapsed: done ? (ff != null ? ff : elapsedSec()) : elapsedSec(),
+        wrongs: 0,
+        state: (typeof S !== 'undefined' && S) ? S : null,
+        t: Date.now(),
+      };
+      var url = base + '/api/report';
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(url, new Blob([JSON.stringify(payload)], { type: 'application/json' }));
+        } else {
+          fetch(url, { method: 'POST', mode: 'cors', keepalive: true,
+                       headers: { 'Content-Type': 'application/json' },
+                       body: JSON.stringify(payload) }).catch(function () {});
+        }
+      } catch (e) {}
+    } catch (e) { /* 上报失败不影响本地学习 */ }
+  }
+
+  var _psoon = 0;
+  window.__postSoon = function () { if (_psoon) return; _psoon = setTimeout(function () { _psoon = 0; post(); }, 1000); };
+  setTimeout(post, 1200);
+  setInterval(post, 5000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) post(); });
+  window.addEventListener('beforeunload', post);
+})();
+</script>
+</body>
+</html>

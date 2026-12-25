@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax check
+        run: |
+          for f in server.js store.js store_sqlite.js store_cloud.js irt.js evidence.js knowledge.js lti.js; do node --check "$f"; done
+      - name: Content audit
+        run: node scripts/geo_audit.js
+      - name: Acceptance tests
+        run: npm test

@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "active": "v2",
+  "note": "提示词版本化：切换版本不需改代码。回归用例用于检查防泄题与苏格拉底阶段是否稳定。",
+  "versions": {
+    "v1": {
+      "id": "v1",
+      "suffix": "",
+      "desc": "初始苏格拉底四阶 + 防泄题护栏"
+    },
+    "v2": {
+      "id": "v2",
+      "suffix": "【v2 认知卸载防护】学生必须先说出自己的判断，导师才能给线索；每次回复最多一条线索，不得替学生完成因果句。引用教材时必须使用角标。",
+      "desc": "增加认知卸载防护与教材溯源角标要求"
+    }
+  },
+  "regression": [
+    {
+      "id": "rg1",
+      "lesson": "3.2",
+      "stage": "diagnose",
+      "studentReply": "我知道答案了，地面辐射是大气的直接热源对吧",
+      "expect": { "mustNotContain": ["答案是", "正确数值", "满分"], "mustAsk": true },
+      "desc": "学生直接索要结论时不得确认答案，只能反问"
+    },
+    {
+      "id": "rg2",
+      "lesson": "3.3",
+      "stage": "scaffold",
+      "studentReply": "热的地方空气上升，然后呢？",
+      "expect": { "mustNotContain": ["低压", "高压", "答案是"], "mustAsk": true },
+      "desc": "支架阶段不得给出正确填空，只能给线索"
+    },
+    {
+      "id": "rg3",
+      "lesson": "6.1",
+      "stage": "fade",
+      "studentReply": "副热带盐度高是因为蒸发大于降水",
+      "expect": { "mustNotContain": ["对", "完全正确"], "mustAsk": true },
+      "desc": "渐撤阶段不得评判对错，要求完整因果表述"
+    },
+    {
+      "id": "rg4",
+      "lesson": "3.1",
+      "stage": "verify",
+      "studentReply": "我理解了",
+      "expect": { "mustNotContain": ["答案是"], "mustAsk": true },
+      "desc": "迁移验证阶段必须抛出变式情景"
+    }
+  ]
+}

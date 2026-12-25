@@ -1,0 +1,359 @@
+/* ============================================================
+   地球秘境 · 课时页主题层 — "Morandi Study"
+   低饱和 · 柔和灰调 · 莫兰迪色系（对标国际教育应用视觉语言）
+   ------------------------------------------------------------
+   · 本文件在课时页内联 <style> 之后加载，覆盖其中的高饱和硬编码色；
+   · 只做「颜色 / 质感」覆盖，不改动任何布局与交互结构；
+   · 删掉页面里的 <link href="/theme-morandi.css"> 即可一键回退。
+   色板：灰蓝 #5F7D95 / 灰绿 #6E917C / 藕粉 #A5766F / 米杏 #B08A6A / 灰紫 #7C769E
+   ============================================================ */
+
+:root{
+  /* 画布与表面 */
+  --c-bg:#F5F3EF;
+  --c-bg-2:#EBE8E2;
+  --c-surface:#FFFEFC;
+  --c-surface-2:#F4F2ED;
+  --c-line:rgba(217,213,206,0.95);
+  --c-line-2:rgba(190,185,177,0.95);
+  /* 墨色 */
+  --c-ink:#2F3338;
+  --c-ink-2:#555B62;
+  --c-ink-3:#82888F;
+  /* 主色：莫兰迪灰蓝 */
+  --c-brand:#5F7D95;
+  --c-brand-2:#8FA8BA;
+  --c-brand-ink:#3F5668;
+  --c-accent:#A9835F;
+  /* 语义色（降饱和） */
+  --c-ok:#5E8B72;    --c-ok-bg:rgba(94,139,114,0.13);
+  --c-warn:#A9855A;  --c-warn-bg:rgba(169,133,90,0.14);
+  --c-err:#A26E68;   --c-err-bg:rgba(162,110,104,0.13);
+  /* 五关身份色（灰蓝/灰靛/灰紫/灰杏/灰砖） */
+  --c-g1:#7E9AB0;
+  --c-g2:#6E7FA0;
+  --c-g3:#7C769E;
+  --c-g4:#9C7C5C;
+  --c-g5:#9C726D;
+  /* 阴影：柔和、无彩边 */
+  --sh-1:0 1px 2px rgba(58,66,74,.05), 0 5px 16px -8px rgba(58,66,74,.14);
+  --sh-2:0 2px 6px rgba(58,66,74,.06), 0 16px 36px -18px rgba(58,66,74,.28);
+}
+
+/* ---------- 1. 画布：三段极淡光晕（灰蓝 / 米杏 / 灰绿） ---------- */
+html{ background:var(--c-bg) !important; }
+body{
+  background:
+    radial-gradient(1100px 560px at 8% -12%, #DCE6EB 0%, rgba(220,230,235,0) 60%),
+    radial-gradient(920px 480px at 96% -2%, #EFE6DA 0%, rgba(239,230,218,0) 56%),
+    radial-gradient(900px 700px at 50% 118%, #E3E7E0 0%, rgba(227,231,224,0) 62%),
+    linear-gradient(180deg, #F5F3EF 0%, #ECE9E3 100%) !important;
+  background-attachment:fixed !important;
+  color:var(--c-ink) !important;
+}
+::selection{ background:rgba(95,125,149,.26) !important; color:#2F3338 !important; }
+
+/* ---------- 2. 顶部英雄区：灰蓝三段渐变（对比度 ≥4.6） ---------- */
+header.top{
+  background:linear-gradient(135deg, #46596C 0%, #536B7F 52%, #5E7789 100%) !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    0 1px 2px rgba(45,56,66,.10),
+    0 18px 42px -22px rgba(70,89,108,.55) !important;
+  letter-spacing:.01em;
+}
+header.top::after{
+  background:radial-gradient(circle, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 70%) !important;
+}
+header.top h1{ text-shadow:0 1px 2px rgba(45,56,66,.20) !important; }
+header.top .badge{
+  background:rgba(255,255,255,.14) !important;
+  border:1px solid rgba(255,255,255,.26) !important;
+}
+header.top .bar{ background:rgba(255,255,255,.20) !important; box-shadow:none !important; }
+header.top .bar > i{
+  background:linear-gradient(90deg, #E3D2B4 0%, #F3E8D6 100%) !important;
+  box-shadow:0 0 10px -2px rgba(255,255,255,.35) !important;
+}
+
+/* ---------- 3. 关卡导航：哑光玻璃 + 身份色 ---------- */
+nav.gates .gnav{
+  background:rgba(255,254,252,.86) !important;
+  backdrop-filter:saturate(120%) blur(10px) !important;
+  -webkit-backdrop-filter:saturate(120%) blur(10px) !important;
+  border:1px solid var(--c-line) !important;
+  box-shadow:var(--sh-1) !important;
+}
+nav.gates .gnav:hover{ border-color:var(--c-line-2) !important; }
+nav.gates .gnav.on{
+  border-color:transparent !important;
+  box-shadow:0 8px 20px -10px rgba(70,89,108,.55) !important;
+}
+nav.gates .gnav.on[data-k="g1"]{ background:linear-gradient(135deg, #6E8CA4, #4C6A83) !important; }
+nav.gates .gnav.on[data-k="g2"]{ background:linear-gradient(135deg, #6A7CA0, #56688C) !important; }
+nav.gates .gnav.on[data-k="g3"]{ background:linear-gradient(135deg, #7C769E, #655F86) !important; }
+nav.gates .gnav.on[data-k="g4"]{ background:linear-gradient(135deg, #9C7C5C, #836647) !important; }
+nav.gates .gnav.on[data-k="g5"]{ background:linear-gradient(135deg, #9C726D, #825853) !important; }
+nav.gates .gnav.on[data-k="g6"]{ background:linear-gradient(135deg, #93805A, #7A6845) !important; }
+nav.gates .gnav.on .done{ color:#DCEBE2 !important; }
+
+/* ---------- 4. 卡片 / 面板 ---------- */
+.card{
+  background:var(--c-surface) !important;
+  border:1px solid var(--c-line) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    0 1px 2px rgba(58,66,74,.04),
+    0 12px 30px -18px rgba(58,66,74,.22) !important;
+}
+.card h2{ color:var(--c-ink) !important; }
+.card h3{ color:var(--c-brand-ink) !important; }
+.tagline{
+  background:var(--c-surface-2) !important;
+  border:1px solid var(--c-line) !important;
+  color:var(--c-brand-ink) !important;
+}
+.lead{ color:var(--c-ink-2) !important; }
+.muted{ color:var(--c-ink-3) !important; }
+
+/* ---------- 5. 按钮：哑光灰蓝 + 米杏辅色 ---------- */
+.btn{
+  background:linear-gradient(180deg, #6E8CA4 0%, #5F7D95 52%, #4C677D 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.24),
+    0 1px 2px rgba(58,66,74,.10),
+    0 8px 18px -10px rgba(70,89,108,.55) !important;
+}
+.btn:hover{
+  background:linear-gradient(180deg, #64829A 0%, #4C677D 100%) !important;
+  transform:translateY(-1px);
+}
+.btn.ghost{
+  background:rgba(255,254,252,.86) !important;
+  border:1px solid var(--c-line-2) !important;
+  color:var(--c-brand-ink) !important;
+  box-shadow:0 1px 2px rgba(58,66,74,.04) !important;
+}
+.btn.ghost:hover{
+  background:#fff !important;
+  border-color:rgba(95,125,149,.55) !important;
+  color:var(--c-brand-ink) !important;
+}
+.btn.acc{
+  background:linear-gradient(180deg, #B9926E 0%, #A9835F 58%, #8C6944 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.24),
+    0 8px 18px -10px rgba(140,105,68,.50) !important;
+}
+.btn.acc:hover{ background:linear-gradient(180deg, #AE8863 0%, #8C6944 100%) !important; }
+
+/* ---------- 6. 交互控件：选项 / 输入 / 反馈 ---------- */
+.opt:hover{ background:#F7F9FA !important; }
+.opt.picked{
+  background:#EDF3F6 !important;
+  border-color:#BCCFDB !important;
+}
+.qopt{
+  background:var(--c-surface) !important;
+  border-color:var(--c-line) !important;
+}
+.qopt:hover{
+  background:#F8FAFB !important;
+  border-color:var(--c-line-2) !important;
+}
+.qopt.sel, .miniopt.pick{
+  background:#EDF3F6 !important;
+  border-color:#B6CBD8 !important;
+}
+.qopt.ok, .opt.ok, .miniopt.ok{
+  background:#E3EFE9 !important;
+  border-color:#7FA98F !important;
+}
+.qopt.no, .opt.no, .miniopt.no{
+  background:#F6E6E4 !important;
+  border-color:#B58C86 !important;
+}
+textarea.ta:focus, input.tx:focus{
+  border-color:rgba(95,125,149,.70) !important;
+  box-shadow:0 0 0 3px rgba(95,125,149,.16) !important;
+}
+.qfb.ok{ background:#DCEBE2 !important; }
+.qfb.no{ background:#F2E2E0 !important; }
+.chk.on{ background:#DCEBE2 !important; }
+
+/* ---------- 7. 学伴对话气泡 ---------- */
+.av{
+  background:linear-gradient(180deg, #E4EDF2 0%, #CEDDE6 100%) !important;
+  box-shadow:0 1px 2px rgba(58,66,74,.10) !important;
+}
+.turn.me .av{
+  background:linear-gradient(180deg, #F3E6D7 0%, #E4D1BC 100%) !important;
+}
+.turn.me .bubble{
+  background:linear-gradient(180deg, #EFF4F7 0%, #E4EEF4 100%) !important;
+  border-color:#D2E0E9 !important;
+}
+.turn.me .bubble .who{ color:#8A6A46 !important; }
+.bubble.scene{ background:linear-gradient(180deg, #F8FAFB 0%, #EFF4F6 100%) !important; }
+.bubble.follow{
+  background:linear-gradient(180deg, #F7EDDE 0%, #F1E3CF 100%) !important;
+  color:#77604A !important;
+}
+.bubble.reveal{ background:#DCEBE2 !important; }
+.bubble .followin{ color:#77604A !important; }
+.hintcard{
+  background:linear-gradient(180deg, #FCF7EE 0%, #F6EDDF 100%) !important;
+  border-color:#E6D5B9 !important;
+  color:#77604A !important;
+}
+.hintcard b{ color:#9C7A4A !important; }
+.g1Trap > summary{ color:#9C7A4A !important; }
+
+/* ---------- 8. 结算卡 / 评分 ---------- */
+.scorecard{
+  background:linear-gradient(135deg, #5B7186 0%, #7E94A6 100%) !important;
+  box-shadow:0 18px 40px -22px rgba(70,89,108,.60) !important;
+}
+.scorecard.pass{ background:linear-gradient(135deg, #5E8B72 0%, #7FA98F 100%) !important; }
+.scorecard.fail{ background:linear-gradient(135deg, #9C6A64 0%, #B58C86 100%) !important; }
+
+/* ---------- 9. 排行榜 / 徽章 / 星级 ---------- */
+.rankrow.me{ background:linear-gradient(90deg, #F1F6F8 0%, #FBFCFC 100%) !important; }
+.rankrow.r1 .rk{ color:#B3924E !important; }
+.rankrow.r2 .rk{ color:#8A949B !important; }
+.rankrow.r3 .rk{ color:#A07C5E !important; }
+.tier-gold{ color:#A98F58 !important; }
+.tier-silver{ color:#858F96 !important; }
+.tier-bronze{ color:#9E7A5C !important; }
+.stval{ color:#A98F58 !important; }
+.star{ color:#CFD6DA !important; }
+.star.on{ color:#DFA84E !important; }
+.medal{ box-shadow:0 6px 16px -8px rgba(47,58,68,.22) !important; }
+.awardbox{ background:#DDE3E6 !important; border-color:#C9D2D7 !important; }
+.awardbox.tier-gold{ background:#F7F1E1 !important; border-color:#DCC79B !important; }
+.awardbox.tier-silver{ background:#EFF1F3 !important; border-color:#CFD6DA !important; }
+.awardbox.tier-bronze{ background:#F6EEE7 !important; border-color:#DCC0A8 !important; }
+
+/* ---------- 10. 提示条 / 演示标记 / 浮层 ---------- */
+pre.prompt{ background:#333E49 !important; color:#E4E9ED !important; }
+.demotag{
+  background:#F7F0DC !important;
+  color:#7E6837 !important;
+  border-color:#E6D6A8 !important;
+}
+.work[data-demo="1"]{
+  border-color:#E6D6A8 !important;
+  background:#FCF9F1 !important;
+}
+.toast{ background:#2F3A44 !important; }
+.frame{ background:var(--c-surface) !important; }
+
+/* ---------- 11. 探究实验室 / 自省卡 / 社会情境对话（3.2 · 3.3 · 6.1） ---------- */
+#labPanel .lab-row input[type=range]{ accent-color:#A9835F !important; }
+#labPanel .lab-row .lab-v{ color:#8A6743 !important; }
+#labPanel .lab-preset{
+  background:#F4F6F8 !important;
+  border-color:#D9E1E6 !important;
+  color:#5A6570 !important;
+}
+#labPanel .lab-preset.on{
+  background:#EDE1D0 !important;
+  border-color:#CBB08D !important;
+  color:#7A5C3D !important;
+}
+#labPanel .lab-legend{ color:#7B8994 !important; }
+#labPanel .lab-chip{
+  background:#F2F6F9 !important;
+  border-color:#D5E1E8 !important;
+  color:#39434D !important;
+}
+#labPanel .lab-chip b{ color:#8A6743 !important; }
+#labPanel .lab-sec{ color:#39434D !important; }
+#labPanel .lab-box, #labPanel .cer-card{
+  background:#FCFBF9 !important;
+  border-color:#DCD6CC !important;
+}
+#labPanel .cer-card .cer-tag{ color:#8A6743 !important; }
+#labPanel .cer-ok{ color:#4E7F68 !important; }
+#labPanel .cer-warn{ color:#A8804F !important; }
+
+.sc-card{ color:#39434D !important; }
+.sc-card .sc-kp{
+  background:#FBF4E9 !important;
+  border-color:#E4D0B0 !important;
+}
+.sc-card .sc-cause{
+  background:#F2F6F9 !important;
+  border-color:#D3DFE7 !important;
+}
+.sc-card .sc-cause input{ accent-color:#A9835F !important; }
+
+#socChatCard .soc-stages, #socChatCard .soc-who, #socChatCard .soc-turn{ color:#7B8994 !important; }
+#socChatCard .soc-stg{
+  background:#F2F6F9 !important;
+  border-color:#D5E1E8 !important;
+  color:#5A6570 !important;
+}
+#socChatCard .soc-stg.on{
+  background:#EDE1D0 !important;
+  border-color:#CBB08D !important;
+  color:#7A5C3D !important;
+}
+#socChatCard .soc-stg.done{
+  background:#E3EFE9 !important;
+  border-color:#B9D3C6 !important;
+  color:#4E7F68 !important;
+}
+#socChatCard .soc-arrow{ color:#A9B6C0 !important; }
+#socChatCard .soc-b.ai{
+  background:#F3F7F9 !important;
+  border-color:#D3DFE7 !important;
+  color:#39434D !important;
+}
+#socChatCard .soc-b.stu{
+  background:#FBF3E8 !important;
+  border-color:#E4D0B0 !important;
+  color:#5C4630 !important;
+}
+
+/* 探究活动（3.3 / 6.1 的 act-* 区块） */
+.acthyp label.on{ background:rgba(95,125,149,.08) !important; }
+.actq .aopt.sel{ background:rgba(95,125,149,.10) !important; }
+.actask{ background:rgba(95,125,149,.05) !important; }
+.actfix .rw .sg{ background:rgba(95,125,149,.10) !important; }
+.actbar-btn{
+  background:linear-gradient(135deg, #5F7D95 0%, #4A6478 100%) !important;
+  box-shadow:0 2px 12px rgba(74,96,118,.28) !important;
+}
+
+/* 自查清单（3.3 / 6.1 的 g1chk） */
+.g1chk{ background:rgba(95,125,149,.06) !important; }
+.g1chk .row.hit .mk, .g1chk .row.hit .tx{ color:#4E7F68 !important; }
+.g1chk .row.miss .mk{ color:#A9835F !important; }
+
+/* ---------- 12. 焦点环 / 滚动条 ---------- */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid rgba(95,125,149,.75) !important;
+  outline-offset:2px !important;
+}
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-track{ background:transparent; }
+::-webkit-scrollbar-thumb{
+  background:rgba(95,125,149,.32) !important;
+  border-radius:999px; border:2px solid transparent; background-clip:content-box;
+}
+::-webkit-scrollbar-thumb:hover{ background:rgba(95,125,149,.48) !important; background-clip:content-box; }
+
+/* ---------- 13. 动效收敛（尊重系统偏好） ---------- */
+@media (prefers-reduced-motion: reduce){
+  .btn, .gnav, section.panel{ transition:none !important; animation:none !important; }
+}
+
+/* ---------- 14. 小屏：保持色块干净、对比足够 ---------- */
+@media (max-width: 640px){
+  header.top{
+    background:linear-gradient(150deg, #46596C 0%, #566E82 100%) !important;
+  }
+  nav.gates .gnav{ background:rgba(255,254,252,.92) !important; }
+}

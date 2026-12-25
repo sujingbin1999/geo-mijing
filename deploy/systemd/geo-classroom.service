@@ -1,0 +1,23 @@
+[Unit]
+Description=Geo Classroom (Node, zero-dependency)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/user/geo-classroom
+Environment=NODE_ENV=production
+Environment=PORT=3000
+# 如需把名单放在源码目录之外，可取消下面两行注释：
+# Environment=GEO_ROSTER=/home/user/geo-private/roster.json
+# Environment=GEO_DATA_DIR=/home/user/geo-private/data
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=10
+StandardOutput=append:/home/user/geo-classroom/logs/server.log
+StandardError=append:/home/user/geo-classroom/logs/server.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6547 @@
+{
+  "version": "1.0",
+  "total": 654,
+  "basis": "规则估计，可用真实作答数据校准",
+  "items": [
+    {
+      "id": "l1_1",
+      "lesson": "1.1",
+      "kp": "u11k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "1.1",
+      "kp": "u11k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "1.1",
+      "kp": "u11k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "1.1",
+      "kp": "u11k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "1.1",
+      "kp": "u11k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "1.1",
+      "kp": "u11k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "1.1",
+      "kp": "u11k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "1.1",
+      "kp": "u11k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "1.1",
+      "kp": "u11k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "1.1",
+      "kp": "u11k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "1.1",
+      "kp": "u11k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "1.1",
+      "kp": "u11k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "1.1",
+      "kp": "u11k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "1.1",
+      "kp": "u11k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_7",
+      "lesson": "1.1",
+      "kp": "u11k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_8",
+      "lesson": "1.1",
+      "kp": "u11k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "1.1",
+      "kp": "u11k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "1.1",
+      "kp": "u11k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "1.1",
+      "kp": "u11k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "1.1",
+      "kp": "u11k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "1.1",
+      "kp": "u11k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z_u11_a",
+      "lesson": "1.1",
+      "kp": "u11k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z_u11_b",
+      "lesson": "1.1",
+      "kp": "u11k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z_u11_c",
+      "lesson": "1.1",
+      "kp": "u11k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "1.1",
+      "kp": "u11k4",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.59,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_7",
+      "lesson": "1.1",
+      "kp": "u11k2",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "1.1",
+      "kp": "u11k6",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "1.2",
+      "kp": "u12k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "1.2",
+      "kp": "u12k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "1.2",
+      "kp": "u12k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "1.2",
+      "kp": "u12k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "1.2",
+      "kp": "u12k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "1.2",
+      "kp": "u12k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "1.2",
+      "kp": "u12k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "1.2",
+      "kp": "u12k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "1.2",
+      "kp": "u12k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "1.2",
+      "kp": "u12k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "1.2",
+      "kp": "u12k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "1.2",
+      "kp": "u12k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "1.2",
+      "kp": "u12k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "1.2",
+      "kp": "u12k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_7",
+      "lesson": "1.2",
+      "kp": "u12k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_8",
+      "lesson": "1.2",
+      "kp": "u12k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_9",
+      "lesson": "1.2",
+      "kp": "u12k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "1.2",
+      "kp": "u12k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "1.2",
+      "kp": "u12k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "1.2",
+      "kp": "u12k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "1.2",
+      "kp": "u12k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "1.2",
+      "kp": "u12k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z_u12_a",
+      "lesson": "1.2",
+      "kp": "u12k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z_u12_b",
+      "lesson": "1.2",
+      "kp": "u12k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.45,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z_u12_c",
+      "lesson": "1.2",
+      "kp": "u12k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "1.2",
+      "kp": "u12k7",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.59,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_7",
+      "lesson": "1.2",
+      "kp": "u12k8",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "1.2",
+      "kp": "u12k4",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "1.3",
+      "kp": "u13k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "1.3",
+      "kp": "u13k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "1.3",
+      "kp": "u13k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "1.3",
+      "kp": "u13k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "1.3",
+      "kp": "u13k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "1.3",
+      "kp": "u13k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "1.3",
+      "kp": "u13k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "1.3",
+      "kp": "u13k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "1.3",
+      "kp": "u13k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "1.3",
+      "kp": "u13k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "1.3",
+      "kp": "u13k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "1.3",
+      "kp": "u13k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "1.3",
+      "kp": "u13k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "1.3",
+      "kp": "u13k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_7",
+      "lesson": "1.3",
+      "kp": "u13k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_8",
+      "lesson": "1.3",
+      "kp": "u13k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "1.3",
+      "kp": "u13k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "1.3",
+      "kp": "u13k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "1.3",
+      "kp": "u13k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "1.3",
+      "kp": "u13k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "1.3",
+      "kp": "u13k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z_u13_a",
+      "lesson": "1.3",
+      "kp": "u13k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z_u13_b",
+      "lesson": "1.3",
+      "kp": "u13k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z_u13_c",
+      "lesson": "1.3",
+      "kp": "u13k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "1.3",
+      "kp": "u13k2",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.59,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_7",
+      "lesson": "1.3",
+      "kp": "u13k1",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "1.3",
+      "kp": "u13k5",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "1.4",
+      "kp": "u14k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "1.4",
+      "kp": "u14k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "1.4",
+      "kp": "u14k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "1.4",
+      "kp": "u14k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "1.4",
+      "kp": "u14k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "1.4",
+      "kp": "u14k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "1.4",
+      "kp": "u14k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "1.4",
+      "kp": "u14k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "1.4",
+      "kp": "u14k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "1.4",
+      "kp": "u14k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "1.4",
+      "kp": "u14k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "1.4",
+      "kp": "u14k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "1.4",
+      "kp": "u14k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "1.4",
+      "kp": "u14k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_7",
+      "lesson": "1.4",
+      "kp": "u14k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_8",
+      "lesson": "1.4",
+      "kp": "u14k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "1.4",
+      "kp": "u14k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "1.4",
+      "kp": "u14k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "1.4",
+      "kp": "u14k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "1.4",
+      "kp": "u14k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "1.4",
+      "kp": "u14k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z_u14_a",
+      "lesson": "1.4",
+      "kp": "u14k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z_u14_b",
+      "lesson": "1.4",
+      "kp": "u14k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z_u14_c",
+      "lesson": "1.4",
+      "kp": "u14k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.45,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "1.4",
+      "kp": "u14k2",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.59,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_7",
+      "lesson": "1.4",
+      "kp": "u14k6",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "1.4",
+      "kp": "u14k3",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "2.1",
+      "kp": "u21k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "2.1",
+      "kp": "u21k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "2.1",
+      "kp": "u21k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "2.1",
+      "kp": "u21k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "2.1",
+      "kp": "u21k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "2.1",
+      "kp": "u21k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "2.1",
+      "kp": "u21k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "2.1",
+      "kp": "u21k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "2.1",
+      "kp": "u21k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "2.1",
+      "kp": "u21k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "2.1",
+      "kp": "u21k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "2.1",
+      "kp": "u21k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "2.1",
+      "kp": "u21k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "2.1",
+      "kp": "u21k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_7",
+      "lesson": "2.1",
+      "kp": "u21k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_8",
+      "lesson": "2.1",
+      "kp": "u21k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "2.1",
+      "kp": "u21k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "2.1",
+      "kp": "u21k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "2.1",
+      "kp": "u21k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "2.1",
+      "kp": "u21k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "2.1",
+      "kp": "u21k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "zd11b2126",
+      "lesson": "2.1",
+      "kp": "u21k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z22e88e22",
+      "lesson": "2.1",
+      "kp": "u21k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "zc0b9d96b",
+      "lesson": "2.1",
+      "kp": "u21k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "2.1",
+      "kp": "u21k3",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.59,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_7",
+      "lesson": "2.1",
+      "kp": "u21k5",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "2.1",
+      "kp": "u21k1",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "2.2",
+      "kp": "u22k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "2.2",
+      "kp": "u22k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "2.2",
+      "kp": "u22k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "2.2",
+      "kp": "u22k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "2.2",
+      "kp": "u22k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "2.2",
+      "kp": "u22k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "2.2",
+      "kp": "u22k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "2.2",
+      "kp": "u22k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "2.2",
+      "kp": "u22k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "2.2",
+      "kp": "u22k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "2.2",
+      "kp": "u22k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "2.2",
+      "kp": "u22k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "2.2",
+      "kp": "u22k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "2.2",
+      "kp": "u22k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_7",
+      "lesson": "2.2",
+      "kp": "u22k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_8",
+      "lesson": "2.2",
+      "kp": "u22k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "2.2",
+      "kp": "u22k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "2.2",
+      "kp": "u22k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 5,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "2.2",
+      "kp": "u22k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 5,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "2.2",
+      "kp": "u22k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "2.2",
+      "kp": "u22k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "zc9498eba",
+      "lesson": "2.2",
+      "kp": "u22k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "zddb1d7d1",
+      "lesson": "2.2",
+      "kp": "u22k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.45,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "zc8e05fca",
+      "lesson": "2.2",
+      "kp": "u22k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "2.2",
+      "kp": "u22k5",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.59,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_7",
+      "lesson": "2.2",
+      "kp": "u22k7",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "2.2",
+      "kp": "u22k4",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_8",
+      "lesson": "2.2",
+      "kp": "u22k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_9",
+      "lesson": "2.2",
+      "kp": "u22k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "2.3",
+      "kp": "u23k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "2.3",
+      "kp": "u23k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "2.3",
+      "kp": "u23k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "2.3",
+      "kp": "u23k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "2.3",
+      "kp": "u23k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "2.3",
+      "kp": "u23k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "2.3",
+      "kp": "u23k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "2.3",
+      "kp": "u23k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "2.3",
+      "kp": "u23k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "2.3",
+      "kp": "u23k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "2.3",
+      "kp": "u23k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "2.3",
+      "kp": "u23k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "2.3",
+      "kp": "u23k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "2.3",
+      "kp": "u23k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_7",
+      "lesson": "2.3",
+      "kp": "u23k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_8",
+      "lesson": "2.3",
+      "kp": "u23k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_9",
+      "lesson": "2.3",
+      "kp": "u23k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "2.3",
+      "kp": "u23k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "2.3",
+      "kp": "u23k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "2.3",
+      "kp": "u23k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "2.3",
+      "kp": "u23k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "2.3",
+      "kp": "u23k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z4a602cab",
+      "lesson": "2.3",
+      "kp": "u23k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z21e88c7c",
+      "lesson": "2.3",
+      "kp": "u23k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z1e05bd44",
+      "lesson": "2.3",
+      "kp": "u23k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "2.3",
+      "kp": "u23k8",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.59,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_7",
+      "lesson": "2.3",
+      "kp": "u23k5",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "2.3",
+      "kp": "u23k8",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_8",
+      "lesson": "2.3",
+      "kp": "u23k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "3.1",
+      "kp": "u31k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.52,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "3.1",
+      "kp": "u31k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "3.1",
+      "kp": "u31k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "3.1",
+      "kp": "u31k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.51,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "3.1",
+      "kp": "u31k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.58,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "3.1",
+      "kp": "u31k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "3.1",
+      "kp": "u31k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "3.1",
+      "kp": "u31k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "3.1",
+      "kp": "u31k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.65,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "3.1",
+      "kp": "u31k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.63,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "3.1",
+      "kp": "u31k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.7,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "3.1",
+      "kp": "u31k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.64,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "3.1",
+      "kp": "u31k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.63,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "3.1",
+      "kp": "u31k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.69,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_7",
+      "lesson": "3.1",
+      "kp": "u31k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.68,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_8",
+      "lesson": "3.1",
+      "kp": "u31k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "3.1",
+      "kp": "u31k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "3.1",
+      "kp": "u31k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "3.1",
+      "kp": "u31k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "3.1",
+      "kp": "u31k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.51,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "3.1",
+      "kp": "u31k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z6470ee53",
+      "lesson": "3.1",
+      "kp": "u31k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "za377da97",
+      "lesson": "3.1",
+      "kp": "u31k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.53,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "zcdaf35a0",
+      "lesson": "3.1",
+      "kp": "u31k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "3.1",
+      "kp": "u31k2",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.67,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_7",
+      "lesson": "3.1",
+      "kp": "u31k1",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.65,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "3.1",
+      "kp": "u31k2",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.7,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "3.2",
+      "kp": "u32k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.52,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "3.2",
+      "kp": "u32k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "3.2",
+      "kp": "u32k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.51,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.58,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "3.2",
+      "kp": "u32k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.65,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.63,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.7,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.64,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.63,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.69,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_7",
+      "lesson": "3.2",
+      "kp": "u32k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.68,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_8",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "3.2",
+      "kp": "u32k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 5,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 5,
+      "discrimination": 0.51,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 5,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 5,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "zdfd62e51",
+      "lesson": "3.2",
+      "kp": "u32k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "zd06d4d18",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 5,
+      "discrimination": 0.52,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z4623c638",
+      "lesson": "3.2",
+      "kp": "u32k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_7",
+      "lesson": "3.2",
+      "kp": "u32k1",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.65,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "3.2",
+      "kp": "u32k2",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.67,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "3.2",
+      "kp": "u32k1",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.7,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "3.3",
+      "kp": "u33k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "3.3",
+      "kp": "u33k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "3.3",
+      "kp": "u33k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "3.3",
+      "kp": "u33k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "3.3",
+      "kp": "u33k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "3.3",
+      "kp": "u33k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "3.3",
+      "kp": "u33k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "3.3",
+      "kp": "u33k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_9",
+      "lesson": "3.3",
+      "kp": "u33k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_10",
+      "lesson": "3.3",
+      "kp": "u33k10",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_11",
+      "lesson": "3.3",
+      "kp": "u33k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_12",
+      "lesson": "3.3",
+      "kp": "u33k13",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_13",
+      "lesson": "3.3",
+      "kp": "u33k12",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_14",
+      "lesson": "3.3",
+      "kp": "u33k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_15",
+      "lesson": "3.3",
+      "kp": "u33k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.45,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_16",
+      "lesson": "3.3",
+      "kp": "u33k9",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_17",
+      "lesson": "3.3",
+      "kp": "u33k11",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_18",
+      "lesson": "3.3",
+      "kp": "u33k14",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_19",
+      "lesson": "3.3",
+      "kp": "u33k15",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "3.3",
+      "kp": "u33k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "3.3",
+      "kp": "u33k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "3.3",
+      "kp": "u33k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "3.3",
+      "kp": "u33k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "3.3",
+      "kp": "u33k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "3.3",
+      "kp": "u33k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_7",
+      "lesson": "3.3",
+      "kp": "u33k9",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_8",
+      "lesson": "3.3",
+      "kp": "u33k10",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_9",
+      "lesson": "3.3",
+      "kp": "u33k11",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_10",
+      "lesson": "3.3",
+      "kp": "u33k11",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_11",
+      "lesson": "3.3",
+      "kp": "u33k12",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.58,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_12",
+      "lesson": "3.3",
+      "kp": "u33k13",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_13",
+      "lesson": "3.3",
+      "kp": "u33k14",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_14",
+      "lesson": "3.3",
+      "kp": "u33k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_15",
+      "lesson": "3.3",
+      "kp": "u33k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_16",
+      "lesson": "3.3",
+      "kp": "u33k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.58,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_17",
+      "lesson": "3.3",
+      "kp": "u33k15",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.59,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "3.3",
+      "kp": "u33k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "3.3",
+      "kp": "u33k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "3.3",
+      "kp": "u33k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "3.3",
+      "kp": "u33k9",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "3.3",
+      "kp": "u33k10",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "3.3",
+      "kp": "u33k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 5,
+      "discrimination": 0.45,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_7",
+      "lesson": "3.3",
+      "kp": "u33k14",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_8",
+      "lesson": "3.3",
+      "kp": "u33k11",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.64,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "3.3",
+      "kp": "u33k2",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_9",
+      "lesson": "3.3",
+      "kp": "u33k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_10",
+      "lesson": "3.3",
+      "kp": "u33k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_11",
+      "lesson": "3.3",
+      "kp": "u33k13",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_12",
+      "lesson": "3.3",
+      "kp": "u33k15",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_13",
+      "lesson": "3.3",
+      "kp": "u33k11",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_14",
+      "lesson": "3.3",
+      "kp": "u33k1",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_15",
+      "lesson": "3.3",
+      "kp": "u33k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_16",
+      "lesson": "3.3",
+      "kp": "u33k12",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "4.1",
+      "kp": "u41k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "4.1",
+      "kp": "u41k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "4.1",
+      "kp": "u41k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "4.1",
+      "kp": "u41k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "4.1",
+      "kp": "u41k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "4.1",
+      "kp": "u41k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "4.1",
+      "kp": "u41k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "4.1",
+      "kp": "u41k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "4.1",
+      "kp": "u41k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "4.1",
+      "kp": "u41k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "4.1",
+      "kp": "u41k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "4.1",
+      "kp": "u41k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "4.1",
+      "kp": "u41k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "4.1",
+      "kp": "u41k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_7",
+      "lesson": "4.1",
+      "kp": "u41k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_8",
+      "lesson": "4.1",
+      "kp": "u41k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_9",
+      "lesson": "4.1",
+      "kp": "u41k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "4.1",
+      "kp": "u41k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "4.1",
+      "kp": "u41k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "4.1",
+      "kp": "u41k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "4.1",
+      "kp": "u41k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "4.1",
+      "kp": "u41k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "ze985875a",
+      "lesson": "4.1",
+      "kp": "u41k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z01ea8613",
+      "lesson": "4.1",
+      "kp": "u41k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "zd853a553",
+      "lesson": "4.1",
+      "kp": "u41k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_7",
+      "lesson": "4.1",
+      "kp": "u41k3",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "4.1",
+      "kp": "u41k4",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.59,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "4.1",
+      "kp": "u41k3",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_8",
+      "lesson": "4.1",
+      "kp": "u41k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_9",
+      "lesson": "4.1",
+      "kp": "u41k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "4.2",
+      "kp": "u42k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "4.2",
+      "kp": "u42k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "4.2",
+      "kp": "u42k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "4.2",
+      "kp": "u42k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "4.2",
+      "kp": "u42k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "4.2",
+      "kp": "u42k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "4.2",
+      "kp": "u42k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "4.2",
+      "kp": "u42k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_9",
+      "lesson": "4.2",
+      "kp": "u42k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "4.2",
+      "kp": "u42k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "4.2",
+      "kp": "u42k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "4.2",
+      "kp": "u42k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "4.2",
+      "kp": "u42k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "4.2",
+      "kp": "u42k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "4.2",
+      "kp": "u42k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_7",
+      "lesson": "4.2",
+      "kp": "u42k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_8",
+      "lesson": "4.2",
+      "kp": "u42k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_9",
+      "lesson": "4.2",
+      "kp": "u42k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_10",
+      "lesson": "4.2",
+      "kp": "u42k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "4.2",
+      "kp": "u42k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "4.2",
+      "kp": "u42k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "4.2",
+      "kp": "u42k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "4.2",
+      "kp": "u42k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "4.2",
+      "kp": "u42k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z9d0fad80",
+      "lesson": "4.2",
+      "kp": "u42k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "zefa8cd54",
+      "lesson": "4.2",
+      "kp": "u42k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z82f49762",
+      "lesson": "4.2",
+      "kp": "u42k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "4.2",
+      "kp": "u42k3",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.59,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_7",
+      "lesson": "4.2",
+      "kp": "u42k5",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "4.2",
+      "kp": "u42k3",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_8",
+      "lesson": "4.2",
+      "kp": "u42k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_9",
+      "lesson": "4.2",
+      "kp": "u42k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "4.3",
+      "kp": "u43k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "4.3",
+      "kp": "u43k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "4.3",
+      "kp": "u43k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "4.3",
+      "kp": "u43k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "4.3",
+      "kp": "u43k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "4.3",
+      "kp": "u43k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "4.3",
+      "kp": "u43k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "4.3",
+      "kp": "u43k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_9",
+      "lesson": "4.3",
+      "kp": "u43k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_10",
+      "lesson": "4.3",
+      "kp": "u43k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "4.3",
+      "kp": "u43k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "4.3",
+      "kp": "u43k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "4.3",
+      "kp": "u43k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "4.3",
+      "kp": "u43k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "4.3",
+      "kp": "u43k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "4.3",
+      "kp": "u43k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_7",
+      "lesson": "4.3",
+      "kp": "u43k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_8",
+      "lesson": "4.3",
+      "kp": "u43k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "4.3",
+      "kp": "u43k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "4.3",
+      "kp": "u43k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "4.3",
+      "kp": "u43k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "4.3",
+      "kp": "u43k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "4.3",
+      "kp": "u43k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "zb7181836",
+      "lesson": "4.3",
+      "kp": "u43k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "ze05aba66",
+      "lesson": "4.3",
+      "kp": "u43k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z3df5c5a3",
+      "lesson": "4.3",
+      "kp": "u43k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "4.3",
+      "kp": "u43k7",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.59,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_7",
+      "lesson": "4.3",
+      "kp": "u43k7",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "4.3",
+      "kp": "u43k3",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_8",
+      "lesson": "4.3",
+      "kp": "u43k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "5.1",
+      "kp": "u51k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "5.1",
+      "kp": "u51k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "5.1",
+      "kp": "u51k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "5.1",
+      "kp": "u51k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "5.1",
+      "kp": "u51k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "5.1",
+      "kp": "u51k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "5.1",
+      "kp": "u51k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "5.1",
+      "kp": "u51k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "5.1",
+      "kp": "u51k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "5.1",
+      "kp": "u51k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "5.1",
+      "kp": "u51k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "5.1",
+      "kp": "u51k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "5.1",
+      "kp": "u51k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "5.1",
+      "kp": "u51k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_7",
+      "lesson": "5.1",
+      "kp": "u51k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_8",
+      "lesson": "5.1",
+      "kp": "u51k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_9",
+      "lesson": "5.1",
+      "kp": "u51k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_10",
+      "lesson": "5.1",
+      "kp": "u51k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "5.1",
+      "kp": "u51k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "5.1",
+      "kp": "u51k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 5,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "5.1",
+      "kp": "u51k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "5.1",
+      "kp": "u51k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "5.1",
+      "kp": "u51k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 5,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z84d4209f",
+      "lesson": "5.1",
+      "kp": "u51k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.45,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "zafe5015d",
+      "lesson": "5.1",
+      "kp": "u51k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z3942e7e4",
+      "lesson": "5.1",
+      "kp": "u51k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_7",
+      "lesson": "5.1",
+      "kp": "u51k7",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "5.1",
+      "kp": "u51k3",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.59,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "5.1",
+      "kp": "u51k7",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_8",
+      "lesson": "5.1",
+      "kp": "u51k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_9",
+      "lesson": "5.1",
+      "kp": "u51k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "5.2",
+      "kp": "u52k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "5.2",
+      "kp": "u52k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "5.2",
+      "kp": "u52k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "5.2",
+      "kp": "u52k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "5.2",
+      "kp": "u52k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "5.2",
+      "kp": "u52k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "5.2",
+      "kp": "u52k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "5.2",
+      "kp": "u52k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "5.2",
+      "kp": "u52k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "5.2",
+      "kp": "u52k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "5.2",
+      "kp": "u52k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "5.2",
+      "kp": "u52k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "5.2",
+      "kp": "u52k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "5.2",
+      "kp": "u52k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_7",
+      "lesson": "5.2",
+      "kp": "u52k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_8",
+      "lesson": "5.2",
+      "kp": "u52k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_9",
+      "lesson": "5.2",
+      "kp": "u52k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "5.2",
+      "kp": "u52k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "5.2",
+      "kp": "u52k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "5.2",
+      "kp": "u52k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "5.2",
+      "kp": "u52k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "5.2",
+      "kp": "u52k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "za9e632a4",
+      "lesson": "5.2",
+      "kp": "u52k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "zfbf61970",
+      "lesson": "5.2",
+      "kp": "u52k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "z4e6b1090",
+      "lesson": "5.2",
+      "kp": "u52k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "5.2",
+      "kp": "u52k3",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.59,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_7",
+      "lesson": "5.2",
+      "kp": "u52k8",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "5.2",
+      "kp": "u52k1",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_8",
+      "lesson": "5.2",
+      "kp": "u52k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_9",
+      "lesson": "5.2",
+      "kp": "u52k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "6.1",
+      "kp": "t61k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "6.1",
+      "kp": "t61k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "6.1",
+      "kp": "t61k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "6.1",
+      "kp": "t61k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "6.1",
+      "kp": "t61k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "6.1",
+      "kp": "t61k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "6.1",
+      "kp": "t61k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "6.1",
+      "kp": "t61k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_9",
+      "lesson": "6.1",
+      "kp": "t61k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_10",
+      "lesson": "6.1",
+      "kp": "t61k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_11",
+      "lesson": "6.1",
+      "kp": "t61k9",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_12",
+      "lesson": "6.1",
+      "kp": "t61k12",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_13",
+      "lesson": "6.1",
+      "kp": "t61k15",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_14",
+      "lesson": "6.1",
+      "kp": "t61k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_15",
+      "lesson": "6.1",
+      "kp": "t61k10",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.45,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_16",
+      "lesson": "6.1",
+      "kp": "t61k11",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_17",
+      "lesson": "6.1",
+      "kp": "t61k13",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_18",
+      "lesson": "6.1",
+      "kp": "t61k14",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "6.1",
+      "kp": "t61k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "6.1",
+      "kp": "t61k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "6.1",
+      "kp": "t61k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "6.1",
+      "kp": "t61k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "6.1",
+      "kp": "t61k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "6.1",
+      "kp": "t61k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_7",
+      "lesson": "6.1",
+      "kp": "t61k9",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_8",
+      "lesson": "6.1",
+      "kp": "t61k11",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_9",
+      "lesson": "6.1",
+      "kp": "t61k13",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_10",
+      "lesson": "6.1",
+      "kp": "t61k14",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_11",
+      "lesson": "6.1",
+      "kp": "t61k14",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.58,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_12",
+      "lesson": "6.1",
+      "kp": "t61k10",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_13",
+      "lesson": "6.1",
+      "kp": "t61k15",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.69,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_14",
+      "lesson": "6.1",
+      "kp": "t61k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_15",
+      "lesson": "6.1",
+      "kp": "t61k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_16",
+      "lesson": "6.1",
+      "kp": "t61k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.66,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_17",
+      "lesson": "6.1",
+      "kp": "t61k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.59,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_18",
+      "lesson": "6.1",
+      "kp": "t61k12",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "6.1",
+      "kp": "t61k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "6.1",
+      "kp": "t61k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "6.1",
+      "kp": "t61k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "6.1",
+      "kp": "t61k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "6.1",
+      "kp": "t61k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "6.1",
+      "kp": "t61k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.45,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_7",
+      "lesson": "6.1",
+      "kp": "t61k9",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_8",
+      "lesson": "6.1",
+      "kp": "t61k11",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_9",
+      "lesson": "6.1",
+      "kp": "t61k12",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_10",
+      "lesson": "6.1",
+      "kp": "t61k13",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_11",
+      "lesson": "6.1",
+      "kp": "t61k13",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_12",
+      "lesson": "6.1",
+      "kp": "t61k14",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "6.1",
+      "kp": "t61k6",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_13",
+      "lesson": "6.1",
+      "kp": "t61k15",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_14",
+      "lesson": "6.1",
+      "kp": "t61k15",
+      "stage": "l5",
+      "kind": "multi",
+      "difficulty": 5,
+      "discrimination": 0.69,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_15",
+      "lesson": "6.1",
+      "kp": "t61k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_16",
+      "lesson": "6.1",
+      "kp": "t61k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_17",
+      "lesson": "6.1",
+      "kp": "t61k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_18",
+      "lesson": "6.1",
+      "kp": "t61k10",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.45,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "R1",
+      "kp": "r1k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "R1",
+      "kp": "r1k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "R1",
+      "kp": "r1k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "R1",
+      "kp": "r1k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "R1",
+      "kp": "r1k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "R1",
+      "kp": "r1k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "R1",
+      "kp": "r1k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "R1",
+      "kp": "r1k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_r1k7",
+      "lesson": "R1",
+      "kp": "r1k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_r1k8",
+      "lesson": "R1",
+      "kp": "r1k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "R1",
+      "kp": "r1k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "R1",
+      "kp": "r1k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "R1",
+      "kp": "r1k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "R1",
+      "kp": "r1k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "R1",
+      "kp": "r1k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "R1",
+      "kp": "r1k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_r1k2",
+      "lesson": "R1",
+      "kp": "r1k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_r1k7",
+      "lesson": "R1",
+      "kp": "r1k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "R1",
+      "kp": "r1k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "R1",
+      "kp": "r1k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "R1",
+      "kp": "r1k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "R1",
+      "kp": "r1k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "R1",
+      "kp": "r1k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "R1",
+      "kp": "r1k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.45,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "R1",
+      "kp": "r1k3",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r1k1",
+      "lesson": "R1",
+      "kp": "r1k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r1k2",
+      "lesson": "R1",
+      "kp": "r1k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r1k5",
+      "lesson": "R1",
+      "kp": "r1k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r1k7",
+      "lesson": "R1",
+      "kp": "r1k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r1k8",
+      "lesson": "R1",
+      "kp": "r1k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "R2",
+      "kp": "r2k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "R2",
+      "kp": "r2k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "R2",
+      "kp": "r2k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "R2",
+      "kp": "r2k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "R2",
+      "kp": "r2k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "R2",
+      "kp": "r2k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "R2",
+      "kp": "r2k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "R2",
+      "kp": "r2k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_r2k7",
+      "lesson": "R2",
+      "kp": "r2k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.45,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_r2k8",
+      "lesson": "R2",
+      "kp": "r2k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "R2",
+      "kp": "r2k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "R2",
+      "kp": "r2k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "R2",
+      "kp": "r2k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "R2",
+      "kp": "r2k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "R2",
+      "kp": "r2k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_6",
+      "lesson": "R2",
+      "kp": "r2k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.61,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_r2k7",
+      "lesson": "R2",
+      "kp": "r2k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.58,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_r2k8",
+      "lesson": "R2",
+      "kp": "r2k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.54,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "R2",
+      "kp": "r2k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "R2",
+      "kp": "r2k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "R2",
+      "kp": "r2k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "R2",
+      "kp": "r2k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "R2",
+      "kp": "r2k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "R2",
+      "kp": "r2k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.45,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "R2",
+      "kp": "r2k8",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r2k4",
+      "lesson": "R2",
+      "kp": "r2k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r2k5",
+      "lesson": "R2",
+      "kp": "r2k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.45,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r2k6",
+      "lesson": "R2",
+      "kp": "r2k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r2k7",
+      "lesson": "R2",
+      "kp": "r2k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "R3",
+      "kp": "r3k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "R3",
+      "kp": "r3k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "R3",
+      "kp": "r3k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "R3",
+      "kp": "r3k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "R3",
+      "kp": "r3k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "R3",
+      "kp": "r3k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "R3",
+      "kp": "r3k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "R3",
+      "kp": "r3k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_r3k8",
+      "lesson": "R3",
+      "kp": "r3k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "R3",
+      "kp": "r3k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "R3",
+      "kp": "r3k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "R3",
+      "kp": "r3k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "R3",
+      "kp": "r3k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "R3",
+      "kp": "r3k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_r3k1",
+      "lesson": "R3",
+      "kp": "r3k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_r3k4",
+      "lesson": "R3",
+      "kp": "r3k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.6,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_r3k8",
+      "lesson": "R3",
+      "kp": "r3k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.58,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "R3",
+      "kp": "r3k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "R3",
+      "kp": "r3k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "R3",
+      "kp": "r3k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "R3",
+      "kp": "r3k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "R3",
+      "kp": "r3k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "R3",
+      "kp": "r3k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.45,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "R3",
+      "kp": "r3k3",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r3k1",
+      "lesson": "R3",
+      "kp": "r3k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r3k2",
+      "lesson": "R3",
+      "kp": "r3k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r3k6",
+      "lesson": "R3",
+      "kp": "r3k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r3k7",
+      "lesson": "R3",
+      "kp": "r3k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r3k8",
+      "lesson": "R3",
+      "kp": "r3k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "R4",
+      "kp": "r4k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "R4",
+      "kp": "r4k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "R4",
+      "kp": "r4k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "R4",
+      "kp": "r4k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "R4",
+      "kp": "r4k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "R4",
+      "kp": "r4k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "R4",
+      "kp": "r4k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "R4",
+      "kp": "r4k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_r4k2",
+      "lesson": "R4",
+      "kp": "r4k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_r4k8",
+      "lesson": "R4",
+      "kp": "r4k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "R4",
+      "kp": "r4k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "R4",
+      "kp": "r4k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "R4",
+      "kp": "r4k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "R4",
+      "kp": "r4k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "R4",
+      "kp": "r4k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_r4k2",
+      "lesson": "R4",
+      "kp": "r4k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.58,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_r4k5",
+      "lesson": "R4",
+      "kp": "r4k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.58,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_r4k8",
+      "lesson": "R4",
+      "kp": "r4k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.58,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "R4",
+      "kp": "r4k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "R4",
+      "kp": "r4k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "R4",
+      "kp": "r4k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "R4",
+      "kp": "r4k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "R4",
+      "kp": "r4k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "R4",
+      "kp": "r4k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.45,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "R4",
+      "kp": "r4k8",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r4k3",
+      "lesson": "R4",
+      "kp": "r4k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r4k4",
+      "lesson": "R4",
+      "kp": "r4k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r4k5",
+      "lesson": "R4",
+      "kp": "r4k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_1",
+      "lesson": "R5",
+      "kp": "r5k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_2",
+      "lesson": "R5",
+      "kp": "r5k1",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.42,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_3",
+      "lesson": "R5",
+      "kp": "r5k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_4",
+      "lesson": "R5",
+      "kp": "r5k2",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_5",
+      "lesson": "R5",
+      "kp": "r5k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.5,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_6",
+      "lesson": "R5",
+      "kp": "r5k3",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_7",
+      "lesson": "R5",
+      "kp": "r5k4",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_8",
+      "lesson": "R5",
+      "kp": "r5k6",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_r5k5",
+      "lesson": "R5",
+      "kp": "r5k5",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_r5k7",
+      "lesson": "R5",
+      "kp": "r5k7",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l1_r5k8",
+      "lesson": "R5",
+      "kp": "r5k8",
+      "stage": "l1",
+      "kind": "single",
+      "difficulty": 2,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_1",
+      "lesson": "R5",
+      "kp": "r5k1",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_2",
+      "lesson": "R5",
+      "kp": "r5k2",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_3",
+      "lesson": "R5",
+      "kp": "r5k4",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_4",
+      "lesson": "R5",
+      "kp": "r5k3",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_5",
+      "lesson": "R5",
+      "kp": "r5k5",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_r5k6",
+      "lesson": "R5",
+      "kp": "r5k6",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.57,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_r5k7",
+      "lesson": "R5",
+      "kp": "r5k7",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.55,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l2_r5k8",
+      "lesson": "R5",
+      "kp": "r5k8",
+      "stage": "l2",
+      "kind": "single",
+      "difficulty": 3,
+      "discrimination": 0.56,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_1",
+      "lesson": "R5",
+      "kp": "r5k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_2",
+      "lesson": "R5",
+      "kp": "r5k7",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.43,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_3",
+      "lesson": "R5",
+      "kp": "r5k2",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_4",
+      "lesson": "R5",
+      "kp": "r5k6",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.48,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_5",
+      "lesson": "R5",
+      "kp": "r5k8",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.46,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_6",
+      "lesson": "R5",
+      "kp": "r5k5",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.45,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_comp",
+      "lesson": "R5",
+      "kp": "r5k6",
+      "stage": "l5",
+      "kind": "comp",
+      "difficulty": 5,
+      "discrimination": 0.62,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r5k1",
+      "lesson": "R5",
+      "kp": "r5k1",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.44,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r5k3",
+      "lesson": "R5",
+      "kp": "r5k3",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.49,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    },
+    {
+      "id": "l5_r5k4",
+      "lesson": "R5",
+      "kp": "r5k4",
+      "stage": "l5",
+      "kind": "single",
+      "difficulty": 4,
+      "discrimination": 0.47,
+      "basis": "结构估计（层次/题型/题干长度/易错点）"
+    }
+  ]
+}

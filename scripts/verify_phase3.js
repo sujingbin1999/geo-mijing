@@ -473,27 +473,36 @@ function loadExamGradingFns() {
       negP0 === false && negP1 === false && negP2 === false && allYes === true && allNo === false,
       `neg=${negP0},${negP1},${negP2} all=${allYes}/${allNo}`);
 
-    /* 6d 规则判分（HTTP 走 /api/exam/submit）：u1 第 4 小问 */
+    /* 6d 逐空规则判分（HTTP 走 /api/exam/submit）：u1 每份 2 道填空大题、每题 10 空、每空 2 分 */
     const u1 = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'exam', 'u1.json'), 'utf8'));
     const u1Ans = u1.choice.map((q) => q.a);
+    const blankBig = (p0, p1) => {
+      const mk = (part) => new Array(part.subs.reduce((s, x) => s + x.blanks.length, 0)).fill('');
+      const a = [mk(u1.big.parts[0]), mk(u1.big.parts[1])];
+      if (p0) Object.keys(p0).forEach((k) => { a[0][k] = p0[k]; });
+      if (p1) Object.keys(p1).forEach((k) => { a[1][k] = p1[k]; });
+      return a;
+    };
     const examBody = (stu, big) => ({ sid: stu.sid, student: stu.name, tk: stu.tk, paper: 'u1', choice: u1Ans, big: big, sec: 120000 });
-    const rNeg = await req(port, 'POST', '/api/exam/submit', examBody(STU[2], ['', '', '', negText]));
-    const dNeg = rNeg.json && rNeg.json.grade && rNeg.json.grade.bigDetail && rNeg.json.grade.bigDetail[3];
-    T('6d 规则判分（HTTP 交卷 u1）：否定句作答「并非温度适宜，没有液态水，也不能形成大气层」第 4 小问得 0 分（hits 为空，points 全 hit=false，gradedBy=rule）',
+    /* u1 第 1 道大题第 1 空（下标 0）accept = 类地／类地行星 */
+    const rNeg = await req(port, 'POST', '/api/exam/submit', examBody(STU[2], blankBig({ 0: negText })));
+    const dNeg = rNeg.json && rNeg.json.grade && rNeg.json.grade.bigDetail && rNeg.json.grade.bigDetail[0];
+    T('6d 逐空规则判分（HTTP 交卷 u1）：否定句作答「并非温度适宜，没有液态水，也不能形成大气层」填入第 1 空得 0 分（hits 为空，points 全 hit=false，gradedBy=rule）',
       rNeg.status === 200 && rNeg.json && rNeg.json.ok === true && dNeg && dNeg.score === 0 && dNeg.hits.length === 0
-      && dNeg.points.length === 3 && dNeg.points.every((p) => p.hit === false && p.by === 'rule') && dNeg.gradedBy === 'rule',
+      && dNeg.points.length === 10 && dNeg.points.every((p) => p.hit === false && p.by === 'rule') && dNeg.gradedBy === 'rule',
       dNeg ? `score=${dNeg.score}/${dNeg.full} total=${rNeg.json.result && rNeg.json.result.thisScore}` : 'no detail');
-    const posText = '火星距太阳远，获得的太阳能少，温度低；大气很稀薄；表面缺少液态水。';
-    const rPos = await req(port, 'POST', '/api/exam/submit', examBody(STU[3], ['', '', '', posText]));
-    const dPos = rPos.json && rPos.json.grade && rPos.json.grade.bigDetail && rPos.json.grade.bigDetail[3];
-    T('6e 规则判分（HTTP 交卷 u1）：正向同义表述（太阳能/缺少液态水/稀薄）第 4 小问得 12 分（3 个得分点全命中，by=rule）',
-      rPos.status === 200 && rPos.json && rPos.json.ok === true && dPos && dPos.score === 12
-      && dPos.points.length === 3 && dPos.points.every((p) => p.hit === true && p.by === 'rule') && dPos.gradedBy === 'rule',
+    /* 前三空同义表述：类地 / 较远 / 1.03 → 3×2=6 分 */
+    const rPos = await req(port, 'POST', '/api/exam/submit', examBody(STU[3], blankBig({ 0: '类地', 1: '较远', 2: '1.03' })));
+    const dPos = rPos.json && rPos.json.grade && rPos.json.grade.bigDetail && rPos.json.grade.bigDetail[0];
+    T('6e 逐空规则判分（HTTP 交卷 u1）：前三空同义/精确作答（类地/较远/1.03）得 6 分（3 空命中，by=rule）',
+      rPos.status === 200 && rPos.json && rPos.json.ok === true && dPos && dPos.score === 6
+      && dPos.points[0].hit === true && dPos.points[1].hit === true && dPos.points[2].hit === true
+      && dPos.points[0].by === 'rule' && dPos.gradedBy === 'rule',
       dPos ? `score=${dPos.score}/${dPos.full} hits=${dPos.hits.length}` : 'no detail');
-    const llmAnswer = '火星那儿又干又冷，天上几乎没有空气。';
-    const rFlagOff = await req(port, 'POST', '/api/exam/submit', examBody(STU[2], ['', '', '', llmAnswer]));
-    const dFlagOff = rFlagOff.json && rFlagOff.json.grade && rFlagOff.json.grade.bigDetail && rFlagOff.json.grade.bigDetail[3];
-    T('6f EXAM_LLM_GRADE 默认关闭：规则未命中的换述（「又干又冷，几乎没有空气」）在主服务上不触发 LLM 复核，仍得 0 分',
+    const llmAnswer = '火星和地球都是岩质行星，同属太阳系里相近的一类。';
+    const rFlagOff = await req(port, 'POST', '/api/exam/submit', examBody(STU[2], blankBig({ 0: llmAnswer })));
+    const dFlagOff = rFlagOff.json && rFlagOff.json.grade && rFlagOff.json.grade.bigDetail && rFlagOff.json.grade.bigDetail[0];
+    T('6f EXAM_LLM_GRADE 默认关闭：规则未命中的换述（「都是岩质行星，同属相近一类」）在主服务上不触发 LLM 复核，仍得 0 分',
       rFlagOff.json && rFlagOff.json.ok === true && dFlagOff && dFlagOff.score === 0 && dFlagOff.gradedBy === 'rule', dFlagOff ? 'score=' + dFlagOff.score : 'no detail');
 
     /* 6g 第二个服务进程带 EXAM_LLM_GRADE=1：hit / miss / 500 / 超时 四模式 */
@@ -505,40 +514,40 @@ function loadExamGradingFns() {
     await login(sE, port2);
     T('6g 第二个测试服务（GEO_DATA_DIR 独立 + EXAM_LLM_GRADE=1）启动成功', ping2.ok === true && !!sE.tk, `port=${port2}`);
     const examBody2 = (big) => ({ sid: sE.sid, student: sE.name, tk: sE.tk, paper: 'u1', choice: u1Ans, big: big, sec: 120000 });
-    const detail3Of = (r) => r.json && r.json.grade && r.json.grade.bigDetail && r.json.grade.bigDetail[3];
+    const detail0Of = (r) => r.json && r.json.grade && r.json.grade.bigDetail && r.json.grade.bigDetail[0];
 
     mock.state.gradeMode = 'hit';
     const beforeHit = mock.state.captures.length;
-    const rHit = await req(port2, 'POST', '/api/exam/submit', examBody2(['', '', '', llmAnswer]));
-    const dHit = detail3Of(rHit);
+    const rHit = await req(port2, 'POST', '/api/exam/submit', examBody2(blankBig({ 0: llmAnswer })));
+    const dHit = detail0Of(rHit);
     const gradeCalls = mock.state.captures.slice(beforeHit).filter((c) => /高中地理阅卷员/.test(c.sys));
-    T('6h LLM 语义复核命中：规则未命中的 3 个得分点由阅卷员判定为等价表述 → 第 4 小问 12 分，points[].by 与 gradedBy 均为 llm_semantic，且请求含【题目】【得分点】【参考答案】【学生作答】',
-      rHit.status === 200 && rHit.json && rHit.json.ok === true && dHit && dHit.score === 12 && dHit.gradedBy === 'llm_semantic'
-      && dHit.points.length === 3 && dHit.points.every((p) => p.hit === true && p.by === 'llm_semantic')
+    T('6h LLM 语义复核命中：规则未命中的第 1 空由阅卷员判定为等价表述 → 该大题 2 分，points[0].by 与 gradedBy 均为 llm_semantic，且请求含【题目】【得分点】【参考答案】【学生作答】',
+      rHit.status === 200 && rHit.json && rHit.json.ok === true && dHit && dHit.score === 2 && dHit.gradedBy === 'llm_semantic'
+      && dHit.points[0].hit === true && dHit.points[0].by === 'llm_semantic'
       && gradeCalls.length >= 1 && /【题目】/.test(gradeCalls[0].user) && /【得分点】/.test(gradeCalls[0].user) && /【参考答案】/.test(gradeCalls[0].user) && /【学生作答】/.test(gradeCalls[0].user),
       dHit ? `score=${dHit.score} gradedBy=${dHit.gradedBy} calls=${gradeCalls.length}` : 'no detail');
 
     mock.state.gradeMode = 'miss';
-    const rMiss = await req(port2, 'POST', '/api/exam/submit', examBody2(['', '', '', llmAnswer]));
-    const dMiss = detail3Of(rMiss);
-    T('6i 阅卷员返回 hit:false → 不加分（第 4 小问 0 分，gradedBy 保持 rule）',
+    const rMiss = await req(port2, 'POST', '/api/exam/submit', examBody2(blankBig({ 0: llmAnswer })));
+    const dMiss = detail0Of(rMiss);
+    T('6i 阅卷员返回 hit:false → 不加分（该大题 0 分，gradedBy 保持 rule）',
       rMiss.status === 200 && rMiss.json && rMiss.json.ok === true && dMiss && dMiss.score === 0 && dMiss.gradedBy === 'rule' && dMiss.points.every((p) => p.hit === false),
       dMiss ? 'score=' + dMiss.score : 'no detail');
 
     mock.state.gradeMode = '500';
-    const r500 = await req(port2, 'POST', '/api/exam/submit', examBody2(['', '', '', llmAnswer]));
-    const d500 = detail3Of(r500);
-    T('6j 阅卷员接口 500 → 静默回退规则分（仍 200、不报错、第 4 小问 0 分）',
+    const r500 = await req(port2, 'POST', '/api/exam/submit', examBody2(blankBig({ 0: llmAnswer })));
+    const d500 = detail0Of(r500);
+    T('6j 阅卷员接口 500 → 静默回退规则分（仍 200、不报错、该大题 0 分）',
       r500.status === 200 && r500.json && r500.json.ok === true && d500 && d500.score === 0 && d500.gradedBy === 'rule',
       d500 ? 'score=' + d500.score : 'no detail');
 
     mock.state.gradeMode = 'slow';
     const tSlow0 = Date.now();
-    const rSlow = await req(port2, 'POST', '/api/exam/submit', examBody2(['', '', '', llmAnswer]));
+    const rSlow = await req(port2, 'POST', '/api/exam/submit', examBody2(blankBig({ 0: llmAnswer })));
     const slowMs = Date.now() - tSlow0;
-    const dSlow = detail3Of(rSlow);
+    const dSlow = detail0Of(rSlow);
     mock.state.gradeMode = 'hit';
-    T('6k 阅卷员接口超时（mock 延迟 4.6s > 单点 4s 上限）→ 单点超时后静默回退规则分（仍 200、第 4 小问 0 分），整体耗时受控',
+    T('6k 阅卷员接口超时（mock 延迟 4.6s > 单点 4s 上限）→ 单点超时后静默回退规则分（仍 200、该大题 0 分），整体耗时受控',
       rSlow.status === 200 && rSlow.json && rSlow.json.ok === true && dSlow && dSlow.score === 0 && dSlow.gradedBy === 'rule' && slowMs >= 4000 && slowMs < 60000,
       `elapsed=${slowMs}ms score=${dSlow && dSlow.score}`);
 

@@ -6,7 +6,7 @@
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-3c873a)](https://nodejs.org/)
 [![deps](https://img.shields.io/badge/dependencies-0-brightgreen)](#)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![tests](https://img.shields.io/badge/tests-214%20passed-success)](#测试)
+[![tests](https://img.shields.io/badge/tests-226%20passed-success)](#测试)
 
 **零第三方依赖**的 Node.js 教学平台：一个 `node server.js` 即可运行；数据层用 Node 22 内置 `node:sqlite`（WAL + 事务 + 每日备份 + 一键还原），无 SQLite 环境自动降级 JSON 文件；可选云数据库驱动。
 
@@ -49,7 +49,7 @@
 | 五关闯关 | 21 个课时：检索 → 练习 → 创作（HTML 作品）→ 同伴互评 → 终考；每个课时 170 个知识点、654 道题三层分层 |
 | 学习中心 `/hub` | 知识地图（知识点级掌握）、今日一题、交错练习、开放题（生成型题）、图表专项、地理实践力微任务、成长测量、错题本、我的报告 |
 | 教师看板 `/admin` | 实时监控、班级学情、开放题终审、实证看板、AI 公约、运行监控、名单管理、导出（支持脱敏）、备份 / 还原 |
-| 单元测试 `/exam` | 7 套单元 / 综合测试，服务端判分 + 班内排名，成绩只认本人 |
+| 单元测试 `/exam` | 7 套单元 / 期末测试，每卷 15 道单选 + **2 道填空大题**（每道 3 小题、逐空作答、每空 2 分，原问答题已全部改为填空）；服务端逐空判分（含同义词归一与否定窗口）+ 班内排名，成绩只认本人 |
 | 家长只读端 `/parent` | 学号 + 6 位家长码（限流 + 常量时间比较） |
 | 作品集 `/portfolio` | 学生 HTML 作品展示、同伴互评、改稿记录 |
 | 难度自适应 `/adaptive` | **IRT 2PL**：EAP 能力估计 θ + 「答对概率≈70% 且信息量最大」选题；答对变难、答错变易 |
@@ -204,9 +204,10 @@ npm test          # 全部 8 个验收脚本
 | `verify_evidence.js` | 15 | 实证口径：<30 占位、≥30 真实计算（可手算复核）、接口 |
 | `verify_store_cloud.js` | 22 | 云存储协议、写穿缓存、备份还原、降级、服务端端到端 |
 | `verify_theme_morandi.js` | 16 | 课时页莫兰迪主题注入与对比度 |
-| **合计** | **214** | 全部使用临时数据目录与临时名单，不触碰 `data/` |
+| `verify_exam_fill.js` | 12 | 7 卷填空式大题结构、逐空判分、答案保护、全对/全空 |
+| **合计** | **226** | 全部使用临时数据目录与临时名单，不触碰 `data/` |
 
-> 合计 38+40+45+14+24+15+22+16 = 214 项；以 `npm test` 实际输出为准。
+> 合计 38+40+45+14+24+15+22+16+12 = 226 项；以 `npm test` 实际输出为准。
 
 ## 部署
 

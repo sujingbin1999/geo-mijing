@@ -124,15 +124,36 @@ button.ghost:hover:not(:disabled){color:var(--txt);border-color:var(--gold)}
 }
 .ex b{color:var(--gold2)}
 
-/* ── 大题 ── */
+/* ── 大题（填空式：每道大题 3 小题，逐空作答） ── */
 .material{
   white-space:pre-wrap;font-size:14px;line-height:1.95;color:var(--txt2);
   background:rgba(8,14,26,.5);border:1px solid var(--hair);border-radius:10px;
   padding:14px 16px;margin:10px 0 16px;
 }
-.part{padding:16px 0;border-top:1px solid var(--hair)}
+.part{padding:16px 0;border-top:1px dashed var(--hair)}
 .part:first-of-type{border-top:0}
-.partp{font-size:14.5px;font-weight:600;margin:0 0 4px;white-space:pre-wrap}
+.parttitle{font-size:15.5px;font-weight:700;color:var(--gold2);margin:0 0 8px;line-height:1.7;white-space:pre-wrap}
+.sub{padding:12px 14px;margin:10px 0;border:1px solid var(--hair);border-radius:10px;background:rgba(8,14,26,.32)}
+.subhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.subno{
+  flex:none;padding:2px 9px;border-radius:6px;font-size:12.5px;font-weight:700;
+  background:rgba(91,140,255,.18);color:#b9cdff;
+}
+.subscore{margin-left:auto;font-size:12px;color:var(--gold)}
+.substem{font-size:14.5px;line-height:2.5;white-space:pre-wrap;color:var(--txt)}
+.blank{
+  display:inline-block;vertical-align:baseline;width:118px;min-width:72px;
+  margin:0 3px;padding:2px 8px;border-radius:7px;
+  border:1px solid rgba(217,177,104,.55);border-bottom:2px solid var(--gold);
+  background:rgba(217,177,104,.08);color:var(--gold2);
+  font:600 14px/1.6 inherit;text-align:center;outline:none;transition:.16s;
+}
+.blank::placeholder{color:var(--txt3);font-weight:400;font-size:12px}
+.blank:focus{border-color:var(--gold2);background:rgba(217,177,104,.16);box-shadow:0 0 0 3px rgba(217,177,104,.18)}
+.blank:disabled{opacity:.85}
+.blank.ok{border-color:var(--ok);border-bottom-color:var(--ok);color:var(--ok);background:rgba(78,201,160,.12)}
+.blank.no{border-color:var(--bad);border-bottom-color:var(--bad);color:var(--bad);background:rgba(226,112,122,.12)}
+.blank.show-ans{width:auto;min-width:0;font-weight:600;text-align:left;border-style:dashed}
 
 /* ── 配图（原卷 IMA 文档内嵌图，多数为白底扫描件，需浅底衬板才看得清） ── */
 .figs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:10px 0 4px}
@@ -246,9 +267,9 @@ var MARK = ['A', 'B', 'C', 'D', 'E', 'F'];
 var ME = (function () { try { return JSON.parse(localStorage.getItem('ZZ_IDENTITY') || 'null'); } catch (e) { return null; } })();
 var PAPER_ID = '';
 var PAPER = null;
-var BIGFULL = 0;       /* 综合题满分 = 各小问分值之和（由服务端下发的 score 求和） */
+var BIGFULL = 0;       /* 综合题满分 = 各小题分值之和（由服务端下发的 score 求和） */
 var ANSWER = [];     /* 选择题作答：下标=题号，值=选项下标；null=未答 */
-var BIGTEXT = [];    /* 大题作答：下标=小问号，值=文字 */
+var BIGANS = [];     /* 大题作答：二维数组 [partIdx][blankIdx] = 逐空文字；与服务端 points 展平顺序一致 */
 var SEC0 = 0;
 var DONE = false;    /* 是否已交卷并展示解析 */
 
@@ -308,7 +329,12 @@ function load() {
       ? PAPER.big.parts.reduce(function (s, x) { return s + (Number(x.score) || 0); }, 0)
       : 0;
     ANSWER = new Array(PAPER.choice.length).fill(null);
-    BIGTEXT = PAPER.big.parts.map(function () { return ''; });
+    /* 逐空作答：按每个大题的 subs→blanks 展平初始化 */
+    BIGANS = PAPER.big.parts.map(function (p) {
+      var n = 0;
+      (p.subs || []).forEach(function (s) { n += (s.blanks || []).length; });
+      return new Array(n).fill('');
+    });
     SEC0 = Date.now();
     $('#ttl').textContent = PAPER.title;
     $('#scope').textContent = PAPER.scope + ' · 建议用时 ' + PAPER.minutes + ' 分钟 · 满分 ' + PAPER.full + ' 分';
@@ -326,15 +352,49 @@ function answeredN() {
 }
 function bigDoneN() {
   var n = 0;
-  BIGTEXT.forEach(function (t) { if (String(t || '').trim()) n++; });
+  BIGANS.forEach(function (arr) { arr.forEach(function (t) { if (String(t || '').trim()) n++; }); });
   return n;
+}
+function bigBlankTotal() {
+  var n = 0;
+  BIGANS.forEach(function (arr) { n += arr.length; });
+  return n;
+}
+/* 把题干中的 ____ 依次替换为逐空输入框（呈现）或判分结果（成绩页） */
+function stemHTML(stem, partIdx, blankStart, opts) {
+  var o = opts || {};
+  var segs = String(stem || '').split(/_+/);
+  var h = esc(segs[0]);
+  for (var k = 1; k < segs.length; k++) {
+    var bi = blankStart + (k - 1);
+    var val = BIGANS[partIdx] ? (BIGANS[partIdx][bi] || '') : '';
+    var cls = 'blank', extra = '';
+    if (o.result) {
+      var pd = (o.points || [])[bi];
+      var ok = pd && pd.hit;
+      cls += ' ' + (ok ? 'ok' : 'no') + ' show-ans';
+      extra = ' readonly';
+      h += '<span class="' + cls + '" title="' + (val ? '你的作答：' + esc(val) : '未作答') + '">'
+        + (ok ? '✓ ' : '✗ ') + esc(pd && pd.label ? pd.label : '—')
+        + (val ? ' <small style="opacity:.7">（你填：' + esc(val) + '）</small>' : '')
+        + '</span>';
+    } else {
+      h += '<input class="' + cls + '" type="text" data-p="' + partIdx + '" data-b="' + bi + '" '
+        + 'maxlength="40" autocomplete="off" spellcheck="false" placeholder="填空"'
+        + (DONE ? ' disabled' : '') + ' value="' + esc(val) + '"' + extra + '>';
+    }
+    h += esc(segs[k]);
+  }
+  return h;
 }
 
 function renderExam() {
   var body = [];
+  var bigCount = PAPER.big.parts.length;
   body.push('<div class="card">'
     + '<h2>' + esc(PAPER.title) + '</h2>'
-    + '<p class="lead">全卷 <b>' + PAPER.full + '</b> 分：单项选择 15 题（每题 ' + (PAPER.choicePoint || 4) + ' 分）共 ' + (PAPER.choice.length * (PAPER.choicePoint || 4)) + ' 分，综合题 1 道共 ' + BIGFULL + ' 分。'
+    + '<p class="lead">全卷 <b>' + PAPER.full + '</b> 分：单项选择 ' + PAPER.choice.length + ' 题（每题 ' + (PAPER.choicePoint || 4) + ' 分）共 ' + (PAPER.choice.length * (PAPER.choicePoint || 4)) + ' 分，'
+    + '填空大题 ' + bigCount + ' 道共 ' + BIGFULL + ' 分（每空 2 分）。'
     + '交卷后由系统自动判分并给出<b>班内排名</b>。</p>'
     + '<div class="bar"><i id="prog" style="width:0%"></i></div>'
     + '<div class="muted" id="progtxt">已作答 0 题</div>'
@@ -356,17 +416,24 @@ function renderExam() {
   });
   body.push('</div>');
 
-  /* 大题 */
-  body.push('<div class="card"><h3>二、综合题（共 ' + BIGFULL + ' 分）</h3>'
-    + '<div class="lead" style="margin-bottom:4px">' + esc(PAPER.big.q) + '</div>'
-    + '<div class="material">' + esc(PAPER.big.material) + '</div>');
+  /* 填空大题 */
+  body.push('<div class="card"><h3>二、填空大题（共 ' + bigCount + ' 道，' + BIGFULL + ' 分 · 每空 2 分）</h3>'
+    + (PAPER.big.material ? '<div class="material">' + esc(PAPER.big.material) + '</div>' : ''));
   PAPER.big.parts.forEach(function (p, i) {
+    var blankStart = 0;
     body.push('<div class="part" id="p' + i + '">'
-      + '<p class="partp">' + esc(p.p) + '</p>'
-      + figHTML(p.fig, '第 ' + (i + 1) + ' 小问材料图')
-      + '<p class="pts">本题 ' + p.score + ' 分 · 按要点给分，答出要点即得分</p>'
-      + '<textarea id="ta' + i + '" placeholder="按要点分条作答，每行写一条要点，会答满得分"></textarea>'
-      + '</div>');
+      + '<p class="parttitle">' + esc(p.label ? p.label + '．' : '') + esc(p.title || PAPER.big.q) + '</p>'
+      + (p.material ? '<div class="material">' + esc(p.material) + '</div>' : ''));
+    (p.subs || []).forEach(function (s, si) {
+      body.push('<div class="sub" id="s' + i + '-' + si + '">'
+        + '<div class="subhead"><span class="subno">' + esc(s.no) + '</span>'
+        + '<span class="subscore">' + (s.score || ((s.blanks || []).length * 2)) + ' 分 · ' + (s.blanks || []).length + ' 空</span></div>'
+        + '<div class="substem">' + stemHTML(s.stem, i, blankStart, {}) + '</div>'
+        + figHTML(s.fig, '第 ' + (si + 1) + ' 小题配图')
+        + '</div>');
+      blankStart += (s.blanks || []).length;
+    });
+    body.push('</div>');
   });
   body.push('</div>');
 
@@ -389,22 +456,21 @@ function renderExam() {
       updProg();
     });
   });
-  /* 大题输入 */
-  PAPER.big.parts.forEach(function (p, i) {
-    var ta = document.getElementById('ta' + i);
-    if (ta) {
-      ta.value = BIGTEXT[i] || '';
-      ta.addEventListener('input', function () { BIGTEXT[i] = ta.value; updProg(); });
-    }
+  /* 逐空输入 */
+  $$('#body .blank').forEach(function (el) {
+    if (el.tagName !== 'INPUT') return;
+    el.addEventListener('input', function () {
+      var pi = Number(el.dataset.p), bi = Number(el.dataset.b);
+      BIGANS[pi][bi] = el.value;
+      updProg();
+    });
   });
   $('#btnSubmit').addEventListener('click', submit);
   $('#btnReset').addEventListener('click', function () {
     if (DONE) { location.reload(); return; }
     ANSWER = ANSWER.map(function () { return null; });
-    BIGTEXT = BIGTEXT.map(function () { return ''; });
-    PAPER.big.parts.forEach(function (p, i) {
-      var ta = document.getElementById('ta' + i); if (ta) ta.value = '';
-    });
+    BIGANS = BIGANS.map(function (arr) { return arr.map(function () { return ''; }); });
+    $$('#body .blank').forEach(function (el) { if (el.tagName === 'INPUT') el.value = ''; });
     paintOptions(); updProg();
   });
   updProg();
@@ -418,15 +484,15 @@ function paintOptions() {
 }
 function updProg() {
   var n = answeredN(), m = PAPER.choice.length;
-  var b = bigDoneN();
+  var b = bigDoneN(), bt = bigBlankTotal();
   var el = document.getElementById('prog');
-  if (el) el.style.width = Math.round(n / m * 100) + '%';
+  if (el) el.style.width = Math.round((n + b) / (m + bt) * 100) + '%';
   var t = document.getElementById('progtxt');
-  if (t) t.textContent = '选择题已作答 ' + n + '/' + m + ' 题 · 综合题已作答 ' + b + '/' + PAPER.big.parts.length + ' 小问';
+  if (t) t.textContent = '选择题已作答 ' + n + '/' + m + ' 题 · 填空已作答 ' + b + '/' + bt + ' 空';
   var tip = document.getElementById('tip');
   if (tip && !DONE) {
-    if (n < m || b < PAPER.big.parts.length) {
-      tip.innerHTML = '还有 ' + ((m - n) + (PAPER.big.parts.length - b)) + ' 处未作答。';
+    if (n < m || b < bt) {
+      tip.innerHTML = '还有 ' + ((m - n) + (bt - b)) + ' 处未作答。';
       tip.style.color = 'var(--warn)';
     } else {
       tip.textContent = '全部作答完成，可以交卷了。';
@@ -445,7 +511,7 @@ function submit() {
     body: JSON.stringify({
       sid: ME.sid, student: ME.name, tk: ME.tk,
       paper: PAPER_ID, sec: sec,
-      choice: ANSWER, big: BIGTEXT,
+      choice: ANSWER, big: BIGANS,
     }),
   }).then(function (j) {
     if (!j.ok) {
@@ -522,24 +588,26 @@ function renderResult(j) {
   });
   cq.push('</div>');
 
-  /* 综合题解析 */
-  var bq = ['<div class="card"><h2>综合题判分明细</h2>'
-    + '<p class="muted">系统按你的作答逐条比对得分要点：命中得分点即给分，未命中不得分。</p>'];
+  /* 填空大题解析：逐空展示对错与参考答案 */
+  var bq = ['<div class="card"><h2>填空大题判分明细</h2>'
+    + '<p class="muted">每空 2 分，系统按空比对参考答案（含同义表述）：绿色为答对，红色为答错或未作答。</p>'];
   ans.big.parts.forEach(function (p, i) {
-    var d = (g.bigDetail && g.bigDetail[i]) || { score: 0, full: p.score, hits: [], miss: [] };
-    var h = '';
-    if (d.hits && d.hits.length) h += '<span class="hit y">✓ ' + esc(d.hits.join('　')) + '</span>';
-    if (d.miss && d.miss.length) h += '<span class="hit n">✗ 未答到：' + esc(d.miss.join('　')) + '</span>';
+    var d = (g.bigDetail && g.bigDetail[i]) || { score: 0, full: p.score, hits: [], miss: [], points: [] };
+    var blankStart = 0;
     bq.push('<div class="part">'
-      + '<p class="partp">' + esc(p.p) + '</p>'
-      + figHTML(p.fig, '第 ' + (i + 1) + ' 小问材料图')
-      + '<p class="pts">本题得分 <b style="color:' + (d.score >= d.full ? 'var(--ok)' : d.score > 0 ? 'var(--warn)' : 'var(--bad)') + '">'
-      + d.score + ' / ' + d.full + '</b></p>'
-      + '<div class="material" style="background:rgba(8,14,26,.34);margin:8px 0;font-size:13.5px">'
-      + esc(BIGTEXT[i] || '（未作答）') + '</div>'
-      + '<div class="hits">' + (h || '（无要点命中）') + '</div>'
-      + '<div class="refline"><b>参考答案</b>：' + esc(p.ref || '暂无') + '</div>'
-      + '</div>');
+      + '<p class="parttitle">' + esc(p.label ? p.label + '．' : '') + esc(p.title || '') + '</p>'
+      + '<p class="pts">本大题得分 <b style="color:' + (d.score >= d.full ? 'var(--ok)' : d.score > 0 ? 'var(--warn)' : 'var(--bad)') + '">'
+      + d.score + ' / ' + d.full + '</b></p>');
+    (p.subs || []).forEach(function (s, si) {
+      bq.push('<div class="sub">'
+        + '<div class="subhead"><span class="subno">' + esc(s.no) + '</span>'
+        + '<span class="subscore">' + (s.score || ((s.blanks || []).length * 2)) + ' 分</span></div>'
+        + '<div class="substem">' + stemHTML(s.stem, i, blankStart, { result: true, points: d.points }) + '</div>'
+        + figHTML(s.fig, '第 ' + (si + 1) + ' 小题配图')
+        + '</div>');
+      blankStart += (s.blanks || []).length;
+    });
+    bq.push('</div>');
   });
   bq.push('</div>');
 

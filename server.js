@@ -655,25 +655,47 @@ async function llmVerifyExamPoint(part, point, studentAns) {
   } catch (e) { return { hit: false }; }
 }
 
-/* 大题自动判分（纯规则） → { score, full, detail:[{p, score, full, hits:[文字], miss:[文字], points:[...], gradedBy}] } */
+/* 大题自动判分（纯规则）：
+   ① 逐空模式（新，part.subs）：每空独立比对 accept，复用同义词归一与否定窗口；
+   ② 文本模式（兼容旧客户端/验收脚本，提交字符串数组）：按 part.points 逐点判定。
+   → { score, full, detail:[{p, score, full, hits:[文字], miss:[文字], points:[...], gradedBy}] } */
 function examGradeBig(paper, answers) {
   const parts = (paper.big && paper.big.parts) || [];
   const detail = [];
   let got = 0, full = 0;
   parts.forEach((part, i) => {
-    const txt = String((answers && answers[i]) || '').slice(0, EXAM_TEXT_MAX);
+    const raw = answers && answers[i];
+    const byBlank = Array.isArray(raw) && Array.isArray(part.subs) && part.subs.length > 0;
     const hits = [], miss = [], points = [];
-    let pGot = 0;
-    (part.points || []).forEach((pt) => {
-      const ptLabel = pt.label || (pt.any || []).slice(0, 2).join('／');
-      const hit = examPointHit(pt, txt);
-      points.push({ w: pt.w, label: ptLabel, hit: hit, by: 'rule' });
-      if (hit) { pGot += pt.w; hits.push(ptLabel); }
-      else miss.push(ptLabel);
-    });
-    /* 写了但一个点都没命中 → 本小问 0 分；完全没写 → 0 分（不倒扣） */
+    let pGot = 0, anyText = false;
+    if (byBlank) {
+      /* 逐空：按 subs → blanks 展平，与前端 BIGANS 顺序一致 */
+      let k = 0;
+      (part.subs || []).forEach((s) => {
+        (s.blanks || []).forEach((bl) => {
+          const txt = String(raw[k++] || '').slice(0, EXAM_TEXT_MAX);
+          if (txt.trim()) anyText = true;
+          const pt = { any: bl.accept || [], w: bl.w || 2, label: bl.label || (bl.accept || [])[0] || '空' };
+          const hit = examPointHit(pt, txt);
+          points.push({ w: pt.w, label: pt.label, hit: hit, by: 'rule' });
+          if (hit) { pGot += pt.w; hits.push(pt.label); }
+          else miss.push(pt.label);
+        });
+      });
+    } else {
+      const txt = String(raw || '').slice(0, EXAM_TEXT_MAX);
+      anyText = !!txt.trim();
+      (part.points || []).forEach((pt) => {
+        const ptLabel = pt.label || (pt.any || []).slice(0, 2).join('／');
+        const hit = examPointHit(pt, txt);
+        points.push({ w: pt.w, label: ptLabel, hit: hit, by: 'rule' });
+        if (hit) { pGot += pt.w; hits.push(ptLabel); }
+        else miss.push(ptLabel);
+      });
+    }
+    /* 写了但一个点都没命中 → 0 分；完全没写 → 0 分（不倒扣） */
     got += pGot; full += part.score;
-    detail.push({ p: part.p, score: pGot, full: part.score, hits, miss, empty: !txt.trim(), points, gradedBy: 'rule' });
+    detail.push({ p: part.p, score: pGot, full: part.score, hits, miss, empty: !anyText, points, gradedBy: 'rule' });
   });
   return { score: got, full, detail };
 }
@@ -713,21 +735,45 @@ async function examGradeWithLlm(paper, payload) {
   for (let i = 0; i < parts.length; i++) {
     const part = parts[i];
     const d = g.bigDetail[i];
-    const txt = String(answers[i] || '').slice(0, EXAM_TEXT_MAX);
-    if (!d || d.empty || txt.trim().length < 12) continue;
-    const pts = (part.points || []);
-    for (let j = 0; j < pts.length; j++) {
-      const pd = d.points[j];
-      if (!pd || pd.hit) continue;
-      const v = await llmVerifyExamPoint(part, pts[j], txt);
-      if (v && v.hit) {
-        pd.hit = true; pd.by = 'llm_semantic'; pd.evidence = v.evidence || '';
-        d.score += pts[j].w || 0;
-        d.hits.push(pd.label);
-        d.miss = d.miss.filter((x) => x !== pd.label);
-        d.gradedBy = 'llm_semantic';
-        g.bigScore += pts[j].w || 0;
-        g.score += pts[j].w || 0;
+    if (!d) continue;
+    const raw = answers[i];
+    const byBlank = Array.isArray(raw) && Array.isArray(part.subs) && part.subs.length > 0;
+    if (!byBlank) {
+      /* 旧文本模式：整段作答对未命中得分点逐一复核 */
+      const txt = String(raw || '').slice(0, EXAM_TEXT_MAX);
+      if (d.empty || txt.trim().length < 12) continue;
+      const pts = (part.points || []);
+      for (let j = 0; j < pts.length; j++) {
+        const pd = d.points[j];
+        if (!pd || pd.hit) continue;
+        const v = await llmVerifyExamPoint(part, pts[j], txt);
+        if (v && v.hit) {
+          pd.hit = true; pd.by = 'llm_semantic'; pd.evidence = v.evidence || '';
+          d.score += pts[j].w || 0;
+          d.hits.push(pd.label);
+          d.miss = d.miss.filter((x) => x !== pd.label);
+          d.gradedBy = 'llm_semantic';
+          g.bigScore += pts[j].w || 0;
+          g.score += pts[j].w || 0;
+        }
+      }
+    } else {
+      /* 逐空模式：每个未命中且作答 ≥12 字的空单独复核 */
+      for (let j = 0; j < d.points.length; j++) {
+        const pd = d.points[j];
+        if (!pd || pd.hit) continue;
+        const txt = String(raw[j] || '').slice(0, EXAM_TEXT_MAX);
+        if (txt.trim().length < 12) continue;
+        const v = await llmVerifyExamPoint(part, pd, txt);
+        if (v && v.hit) {
+          pd.hit = true; pd.by = 'llm_semantic'; pd.evidence = v.evidence || '';
+          d.score += pd.w || 0;
+          d.hits.push(pd.label);
+          d.miss = d.miss.filter((x) => x !== pd.label);
+          d.gradedBy = 'llm_semantic';
+          g.bigScore += pd.w || 0;
+          g.score += pd.w || 0;
+        }
       }
     }
   }
@@ -781,7 +827,22 @@ function examPaperPublic(paper, opts) {
       material: paper.big.material,
       fig: paper.big.fig,
       parts: paper.big.parts.map((p, i) => {
-        const base = { no: i, p: p.p, score: p.score, fig: p.fig };
+        const subs = (p.subs || []).map((s) => {
+          const sb = {
+            no: s.no, stem: s.stem, score: s.score, fig: s.fig,
+            /* 只下发空的数量，绝不下发 accept / label 答案 */
+            blanks: (s.blanks || []).map(() => ({})),
+          };
+          if (withAnswer) {
+            sb.ref = s.ref;
+            sb.blanks = (s.blanks || []).map((b) => ({ accept: b.accept, label: b.label, w: b.w }));
+          }
+          return sb;
+        });
+        const base = {
+          no: i, label: p.label, title: p.title, material: p.material,
+          p: p.p, score: p.score, fig: p.fig, subs,
+        };
         if (withAnswer) base.ref = p.ref;
         return base;
       }),

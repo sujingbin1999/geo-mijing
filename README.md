@@ -6,7 +6,7 @@
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-3c873a)](https://nodejs.org/)
 [![deps](https://img.shields.io/badge/dependencies-0-brightgreen)](#)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![tests](https://img.shields.io/badge/tests-240%20passed-success)](#测试)
+[![tests](https://img.shields.io/badge/tests-259%20passed-success)](#测试)
 
 **零第三方依赖**的 Node.js 教学平台：一个 `node server.js` 即可运行；数据层用 Node 22 内置 `node:sqlite`（WAL + 事务 + 每日备份 + 一键还原），无 SQLite 环境自动降级 JSON 文件；可选云数据库驱动。
 
@@ -16,7 +16,7 @@
 
 > **无需安装，点开即玩**：[打开在线演示](https://wbapp-5delhu3yo4q5rswcuvco3k.app.workbuddy.cc/?sharecode=BWQ6H2UXCT)
 >
-> **免登录，点开即用**：演示版自动以虚拟示例身份（如 `20260101` / `张三`）进入，**不含任何真实学生信息**；在线练习的数据保存在演示环境中，与正式部署互不影响。
+> **免登录，点开即用**：在线演示以独立访客身份免登录进入，**不含任何真实学生信息**。全部 21 课时闯关、单元/期末测试、学习中心与图表专项全部免费开放；**访客进度不保存**（只存在临时内存中，刷新或关闭页面即清零，绝不写入数据库）。需要长期保存进度与换设备学习时，点击页面顶部「开通专业版保存进度」凭激活码开通云端存档。
 >
 > 自己部署时默认仍是「学号 + 姓名」名单制登录；仅在线演示以 `DEMO_MODE=1 node server.js` 启动才开启免登录。
 
@@ -206,9 +206,10 @@ npm test          # 全部 10 个验收脚本
 | `verify_theme_morandi.js` | 16 | 课时页莫兰迪主题注入与对比度 |
 | `verify_exam_fill.js` | 12 | 7 卷填空式大题结构、逐空判分、答案保护、全对/全空 |
 | `verify_figure_guide.js` | 14 | 39 个原理主题覆盖 95 图、无出处元信息、原理与重点下发、简写命中自测 |
-| **合计** | **240** | 全部使用临时数据目录与临时名单，不触碰 `data/` |
+| `verify_pro_mode.js` | 19 | 访客进度零落盘、重启清零、专业版进度持久保留与跨设备输码找回、前端身份切换 5 场景 |
+| **合计** | **259** | 全部使用临时数据目录与临时名单，不触碰 `data/` |
 
-> 合计 38+40+45+14+24+15+22+16+12+14 = 240 项；以 `npm test` 实际输出为准。
+> 合计 38+40+45+14+24+15+22+16+12+14+19 = 259 项；以 `npm test` 实际输出为准。
 
 ## 部署
 
@@ -229,6 +230,23 @@ npm test          # 全部 10 个验收脚本
 3. **三模型分歧预警**：默认关闭，需要自行配置 LLM 密钥并设 `DISAGREE_GUARD=1`。
 4. **名单制登录是课堂级轻量身份**，不是强身份认证；需要更强认证请接 LTI / 学校统一认证。
 5. **离线单文件版**已废弃。
+
+## 免费体验与专业版（在线演示 `DEMO_MODE=1`）
+
+- **免费体验（功能全开、不保存进度）**：访客免登录进入后，服务端发放临时 `g_` 身份（`POST /api/auth/guest`），前端统一引导脚本 `public/auth_boot.js` 负责在门户、21 个课时页、学习中心、考试页之间传递当次身份：跨页跳转沿用同一临时身份，**手动刷新或关闭标签重开即申请全新身份，进度从 0 开始**。后端所有 `saveStore` / SQLite / JSON 落盘统一经过 `persistableView` 过滤 `g_` 记录，确保访客数据绝不写盘；`checkRoster` 在 DEMO 下对合法 `g_` 放行，因此 `/api/mine`、`/api/myprogress`、`/api/exam/*`、课时闯关上报等全部可用。
+- **专业版（云端保存进度、跨设备找回）**：激活码格式 `MJ-XXXX-XXXX`，存放于独立的 `data/pro_store.json`（原子落盘）。`POST /api/pro/login` 输入激活码：
+  - 首次输入：创建 `p_` 前缀专业档案，并把当前访客内存中的进度/成绩迁移到该档案名下触发正常落盘（写入 `geo.db`）；有效期按码的 `days` 起算。
+  - 再次输入（任意设备）：直接返回同一 `p_` 档案身份与 token，恢复全部云端进度（激活码即登录钥匙）。
+  - 专业版身份在前端 localStorage `ZZ_IDENTITY` 持久保存，刷新不清零。
+- **收款与发码**：把微信收款码图片放到 `public/pay/pay_qr.png`；价格、微信号通过环境变量 `PRO_PRICE`（默认 `29 元 / 180 天`）、`PRO_CONTACT` 设置。服务端配置 `ADMIN_KEY` 环境变量后，用通用脚本在线管理（无需重新部署）：
+  ```bash
+  export BASE_URL="https://你的链接/?sharecode=XXXX" ADMIN_KEY="管理密钥"
+  node scripts/online_codes.js generate 180 10
+  node scripts/online_codes.js list
+  node scripts/online_codes.js backup
+  ```
+  > 在线托管沙盒重建时本地落盘文件存在重置风险，请定期用 `backup` 把专业版激活与进度备份下载到电脑。
+- **自部署课堂模式（默认，无 `DEMO_MODE`）**：保持原名单制登录与规则，不启用访客或自动横幅。
 
 ## 相关项目
 

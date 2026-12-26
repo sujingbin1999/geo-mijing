@@ -5,10 +5,18 @@
   "description": "地球秘境 · 高中地理 AI 辅助教学系列主项目：湘教版必修一 21 课时五关闯关 · 学习中心 · 教师实时看板 · 家长端 · 作品集 · LTI 1.3",
   "main": "server.js",
   "license": "MIT",
-  "keywords": ["geography", "education", "ai-tutor", "irt", "spaced-repetition", "lti", "nodejs"],
+  "keywords": [
+    "geography",
+    "education",
+    "ai-tutor",
+    "irt",
+    "spaced-repetition",
+    "lti",
+    "nodejs"
+  ],
   "scripts": {
     "start": "node server.js",
-    "test": "node scripts/verify_phase1.js && node scripts/verify_phase2.js && node scripts/verify_phase3.js && node scripts/verify_progress_restore_20261218.js && node scripts/verify_adaptive.js && node scripts/verify_evidence.js && node scripts/verify_store_cloud.js && node scripts/verify_theme_morandi.js && node scripts/verify_exam_fill.js && node scripts/verify_figure_guide.js",
+    "test": "node scripts/verify_phase1.js && node scripts/verify_phase2.js && node scripts/verify_phase3.js && node scripts/verify_progress_restore_20261218.js && node scripts/verify_adaptive.js && node scripts/verify_evidence.js && node scripts/verify_store_cloud.js && node scripts/verify_theme_morandi.js && node scripts/verify_exam_fill.js && node scripts/verify_figure_guide.js && node scripts/verify_pro_mode.js",
     "test:phase1": "node scripts/verify_phase1.js",
     "test:phase2": "node scripts/verify_phase2.js",
     "test:phase3": "node scripts/verify_phase3.js",
@@ -20,7 +28,8 @@
     "test:exam-fill": "node scripts/verify_exam_fill.js",
     "test:figure-guide": "node scripts/verify_figure_guide.js",
     "audit": "node scripts/geo_audit.js",
-    "evidence:export": "node scripts/evidence_export.js"
+    "evidence:export": "node scripts/evidence_export.js",
+    "test:pro": "node scripts/verify_pro_mode.js"
   },
   "engines": {
     "node": ">=20"

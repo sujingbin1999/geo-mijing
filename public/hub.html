@@ -183,14 +183,14 @@ header .sub{color:var(--mut);font-size:12.5px}
     <section id="tab-fig" class="hide">
       <div class="card">
         <div class="row" style="justify-content:space-between">
-          <h3 style="margin:0">读图三步法</h3>
+          <h3 style="margin:0">图表专项 · 看原理 · 抓重点</h3>
           <select id="figType" class="btn ghost" style="padding:6px 10px;font-size:13px">
             <option value="">全部图型</option><option value="contour">等值线图</option>
             <option value="chart">统计图</option><option value="region">区域图</option>
             <option value="landscape">景观/示意图</option>
           </select>
         </div>
-        <div class="muted" style="margin-top:6px">先读图例 → 再找规律 → 后下结论。勾选「高置信」可只看有明确图注的图片。</div>
+        <div class="muted" style="margin-top:6px">一张图讲清一个地理原理与形成过程，只抓 2~3 个重点，不机械填三步。</div>
         <label class="muted" style="font-size:12.5px;margin-top:8px"><input type="checkbox" id="figHigh" checked> 只看有明确图注的图</label>
       </div>
       <div id="figList"><div class="empty">加载中…</div></div>
@@ -497,50 +497,60 @@ function loadOpen(){
   });
 }
 
-/* ───────── 图表专项 · 读图三步 ───────── */
+/* ───────── 图表专项 · 看原理 · 抓重点（简练版） ───────── */
 function loadFigures(){
   var t = $('#figType') ? $('#figType').value : '';
   var conf = $('#figHigh') && $('#figHigh').checked ? 'high' : '';
   var box = $('#figList'); box.innerHTML = '<div class="empty">加载中…</div>';
   api('/api/figures?type=' + encodeURIComponent(t) + '&confidence=' + encodeURIComponent(conf)).then(function(j){
     if (!j || !j.ok) { box.innerHTML = '<div class="empty">' + esc((j && j.err) || '加载失败') + '</div>'; return; }
-    if (!j.items.length) { box.innerHTML = '<div class="empty">这类图暂时没有带图注的样本，取消「只看高置信」可看更多。</div>'; return; }
-    box.innerHTML = '<div class="muted" style="margin-bottom:8px">共 ' + j.total + ' 张，显示前 ' + j.items.length + ' 张</div><div class="kpis" style="grid-template-columns:repeat(auto-fill,minmax(128px,1fr))">' +
-      j.items.map(function(f,i){ return '<div class="kpi" data-i="'+i+'" style="padding:8px;cursor:pointer">' +
-        '<img src="'+esc(f.src)+'" alt="'+esc(f.cap || f.label)+'" loading="lazy" style="width:100%;height:86px;object-fit:cover;border-radius:8px">' +
-        '<span style="display:block;margin-top:6px;font-size:12px">'+esc(f.label)+'</span></div>'; }).join('') + '</div>';
+    var items = (j.items || []).filter(function(f){ return f.title && f.principle; });
+    if (!items.length) { box.innerHTML = '<div class="empty">这类图暂无原理讲解，可切换图型或取消「只看高置信」。</div>'; return; }
+    /* 同一主题只显示一张代表图，避免 95 张混杂 */
+    var seen = {}, reps = [];
+    items.forEach(function(f){ if (!seen[f.title]) { seen[f.title] = 1; reps.push(f); } });
+    box.innerHTML = '<div class="muted" style="margin-bottom:8px">共 ' + reps.length + ' 个原理主题（覆盖 ' + items.length + ' 张图）</div><div class="kpis" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">' +
+      reps.map(function(f,i){ return '<div class="kpi" data-i="'+i+'" style="padding:8px;cursor:pointer">' +
+        '<img src="'+esc(f.src)+'" alt="'+esc(f.title)+'" loading="lazy" style="width:100%;height:86px;object-fit:cover;border-radius:8px">' +
+        '<span style="display:block;margin-top:6px;font-size:12.5px;font-weight:600">'+esc(f.title)+'</span>' +
+        '<span style="display:block;margin-top:2px;font-size:11px;color:var(--mut)">'+esc(f.chapter)+'</span></div>'; }).join('') + '</div>';
     box.querySelectorAll('.kpi').forEach(function(el){
-      el.addEventListener('click', function(){ openFigure(j.items[Number(el.dataset.i)]); });
+      el.addEventListener('click', function(){ openFigure(reps[Number(el.dataset.i)]); });
     });
   });
 }
 function openFigure(f){
   var box = $('#figWork');
-  box.innerHTML = '<div class="card"><h3>读图三步 · ' + esc(f.label) + '</h3><div class="empty">加载中…</div></div>';
-  api('/api/figure/steps?src=' + encodeURIComponent(f.src)).then(function(j){
+  box.innerHTML = '<div class="card"><h3>' + esc(f.title) + '</h3><div class="empty">加载原理讲解…</div></div>';
+  api('/api/figure/guide?src=' + encodeURIComponent(f.src)).then(function(j){
     if (!j || !j.ok) { box.innerHTML = '<div class="empty">' + esc((j && j.err) || '加载失败') + '</div>'; return; }
+    var g = j.figure;
     box.innerHTML = '<div class="card"><div class="row" style="align-items:flex-start;gap:16px">' +
-      '<img src="'+esc(f.src)+'" alt="'+esc(f.cap || f.label)+'" style="max-width:340px;width:100%;border-radius:10px;border:1px solid var(--line)">' +
-      '<div style="flex:1;min-width:220px"><h3 style="margin:0 0 6px">读图三步 · ' + esc(f.label) + '</h3>' +
-      (f.cap ? '<div class="muted" style="margin-bottom:8px">图注：' + esc(f.cap) + '</div>' : '<div class="muted" style="margin-bottom:8px">此图未带图注，按三步法自行判读。</div>') +
-      j.steps.map(function(s,i){ return '<div style="margin-bottom:10px"><div style="font-size:13.5px;font-weight:600">'+esc(s.prompt)+'</div>' +
-        '<textarea class="ds-input" id="figStep'+i+'" rows="2" placeholder="写下你的判读…" style="margin-top:4px"></textarea>' +
-        '<button class="btn ghost" data-step="'+i+'" style="margin-top:4px;padding:5px 12px;font-size:12.5px">检查第 '+(i+1)+' 步</button>' +
-        '<div class="fb hide" id="figFb'+i+'"></div></div>'; }).join('') + '</div></div></div>';
-    box.querySelectorAll('button[data-step]').forEach(function(b){
-      b.addEventListener('click', function(){
-        var i = Number(b.dataset.step);
-        var text = $('#figStep'+i).value.trim();
-        var fb = $('#figFb'+i);
-        if (text.length < 4) { fb.className='fb no'; fb.textContent='请至少写 4 个字'; fb.classList.remove('hide'); return; }
-        post('/api/figure/check', { src: f.src, step: i+1, text: text }).then(function(r){
-          fb.classList.remove('hide');
-          if (!r || !r.ok) { fb.className='fb no'; fb.textContent=(r&&r.err)||'检查失败'; return; }
-          fb.className = 'fb ' + (r.score >= 60 ? 'ok' : 'no');
-          fb.innerHTML = '本步 ' + r.score + ' 分 · 要点覆盖 ' + r.coverage + '%' +
-            (r.hitKeys && r.hitKeys.length ? '<div style="margin-top:4px">已抓到：' + r.hitKeys.map(esc).join('、') + '</div>' : '') +
-            '<div style="margin-top:4px">提示：' + esc(r.tip) + '</div>';
-        });
+      '<img src="'+esc(g.src)+'" alt="'+esc(g.title)+'" style="max-width:340px;width:100%;border-radius:10px;border:1px solid var(--line)">' +
+      '<div style="flex:1;min-width:220px">' +
+      '<div class="muted" style="margin-bottom:4px">'+esc(g.chapter)+'</div>' +
+      '<h3 style="margin:0 0 10px">'+esc(g.title)+'</h3>' +
+      '<div style="font-weight:700;font-size:13.5px;color:var(--gold)">原理与形成过程</div>' +
+      '<div style="margin:8px 0 14px;padding:12px 14px;line-height:1.9;font-size:14px;background:rgba(255,255,255,.04);border-radius:10px;border:1px solid var(--line)">'+esc(g.principle)+'</div>' +
+      '<div style="font-weight:700;font-size:13.5px;color:var(--gold)">抓住这几点</div>' +
+      '<div id="figKeys" style="display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 4px">' +
+      (g.keys||[]).map(function(k){ return '<span style="padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600;background:rgba(91,140,255,.16);color:#b9cdff">'+esc(k)+'</span>'; }).join('') + '</div>' +
+      '<div style="margin-top:14px;border-top:1px dashed var(--line);padding-top:12px">' +
+      '<div class="muted" style="font-size:12.5px">自测（选做）：用自己的话说说形成过程，点「对照重点」核对是否抓住要点。</div>' +
+      '<textarea class="ds-input" id="figSelf" rows="3" placeholder="例如：地壳抬升使河流下切，原河漫滩高出洪水位形成阶地…" style="margin-top:8px"></textarea>' +
+      '<button class="btn ghost" id="figCheck" style="margin-top:6px;padding:5px 12px;font-size:12.5px">对照重点</button>' +
+      '<div class="fb hide" id="figFb"></div></div>' +
+      '</div></div></div>';
+    $('#figCheck').addEventListener('click', function(){
+      var text = $('#figSelf').value.trim(), fb = $('#figFb');
+      if (text.length < 4) { fb.className='fb no'; fb.textContent='请至少写 4 个字'; fb.classList.remove('hide'); return; }
+      post('/api/figure/check', { src: g.src, text: text }).then(function(r){
+        fb.classList.remove('hide');
+        if (!r || !r.ok) { fb.className='fb no'; fb.textContent=(r&&r.err)||'对照失败'; return; }
+        fb.className = 'fb ' + (r.mastered ? 'ok' : '');
+        fb.innerHTML = '<b>' + (r.mastered ? '几点都抓住了！' : '再对照一下重点：') + '</b>' +
+          (r.hitKeys && r.hitKeys.length ? '<div style="margin-top:4px">已抓到：' + r.hitKeys.map(esc).join('、') + '</div>' : '') +
+          (r.missKeys && r.missKeys.length ? '<div style="margin-top:4px">还需注意：' + r.missKeys.map(esc).join('、') + '</div>' : '');
       });
     });
     box.scrollIntoView({ behavior:'smooth', block:'start' });

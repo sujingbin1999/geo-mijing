@@ -361,12 +361,26 @@ const OPEN_BANK = (() => {
   catch (e) { return []; }
 })();
 const OPEN_BY_ID = new Map(OPEN_BANK.map((q) => [q.id, q]));
-/* 图库索引：四类图 + 标注置信度；读图三步诊断按图注生成评分要点 */
+/* 图库索引：四类图 + 标注置信度；图表专项按「原理与形成过程 + 重点」讲解 */
 const FIGURE_INDEX = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'figure_index.json'), 'utf8')); }
   catch (e) { return { labels: {}, items: [] }; }
 })();
 const FIGURE_BY_SRC = new Map(FIGURE_INDEX.items.map((f) => [f.src, f]));
+/* 「原理与形成过程」讲解库：src → 主题（聚焦地理原理与重点，不含出处/图名/方向元信息） */
+const FIGURE_GUIDE = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'figure_guide.json'), 'utf8')); }
+  catch (e) { return { topics: [] }; }
+})();
+const GUIDE_BY_SRC = new Map();
+(FIGURE_GUIDE.topics || []).forEach((t) => (t.srcs || []).forEach((src) => GUIDE_BY_SRC.set(src, t)));
+function guideTopic(src) { return GUIDE_BY_SRC.get(String(src || '')) || null; }
+function figureGuidePublic(src) {
+  const f = FIGURE_BY_SRC.get(String(src || ''));
+  const t = guideTopic(src);
+  if (!f || !t) return null;
+  return { src: f.src, title: t.title, chapter: t.chapter, principle: t.principle, keys: t.keys };
+}
 /* 题目难度 / 区分度标签 + 自适应选题 */
 const QUESTION_META = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'question_meta.json'), 'utf8')).items || []; }
@@ -399,18 +413,6 @@ function adaptiveCandidates(lessonFilter) {
     });
   });
   return out;
-}
-function figureSteps(f) {
-  const cap = String(f.cap || '');
-  const keys = cap.split(/[（()），,；;、\s]+/).filter((s) => s.length >= 2).slice(0, 9);
-  const fallback = ['图例', '空间分布', '变化趋势', '成因', '区域差异', '结论'];
-  while (keys.length < 9) keys.push(fallback[keys.length % fallback.length]);
-  const prompts = [
-    '① 读图例：这张图标了哪些要素？写出你能直接看到的关键信息。',
-    '② 找规律：图中的数值或空间分布有什么变化趋势？',
-    '③ 得结论：由这些规律可以推出什么地理结论？',
-  ];
-  return prompts.map((p, i) => ({ step: i + 1, prompt: p }));
 }
 /* 第二阶段新增两表：多轮苏格拉底会话 + 全班迷思概念遥测（均走 1.5s 防抖异步落盘） */
 const COACH_FILE = path.join(DATA_DIR, 'coach_sessions.json');
@@ -4223,45 +4225,55 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, EVIDENCE.compute(items));
   }
 
-  /* ═══════════ 图表专项：四类图索引 + 读图三步诊断 ═══════════ */
+  /* ═══════════ 图表专项：看原理 · 抓重点（简练版） ═══════════ */
   if (p === '/api/figures' && req.method === 'GET') {
     const type = String(url.searchParams.get('type') || '').trim();
     const min = String(url.searchParams.get('confidence') || '').trim();
     const rank = { low: 1, medium: 2, high: 3 };
     const items = FIGURE_INDEX.items.filter((f) => (!type || f.type === type) && (!min || (rank[f.confidence] || 0) >= (rank[min] || 0)));
-    return sendJson(res, 200, { ok: true, labels: FIGURE_INDEX.labels, total: items.length, items: items.slice(0, 200) });
+    const list = items.map((f) => {
+      const t = guideTopic(f.src);
+      return {
+        src: f.src, type: f.type, label: f.label, confidence: f.confidence,
+        title: t ? t.title : '', chapter: t ? t.chapter : '', principle: t ? t.principle : '', keys: t ? t.keys : [],
+      };
+    });
+    return sendJson(res, 200, { ok: true, labels: FIGURE_INDEX.labels, topics: FIGURE_GUIDE.topics || [], total: list.length, items: list.slice(0, 200) });
   }
-  if (p === '/api/figure/steps' && req.method === 'GET') {
-    const f = FIGURE_BY_SRC.get(String(url.searchParams.get('src') || ''));
-    if (!f) return sendJson(res, 404, { ok: false, err: '图片不存在' });
-    return sendJson(res, 200, { ok: true, figure: f, steps: figureSteps(f) });
+  if ((p === '/api/figure/guide' || p === '/api/figure/steps') && req.method === 'GET') {
+    const g = figureGuidePublic(url.searchParams.get('src'));
+    if (!g) return sendJson(res, 404, { ok: false, err: '图片不存在' });
+    return sendJson(res, 200, { ok: true, figure: g });
   }
   if (p === '/api/figure/check' && req.method === 'POST') {
     const d = await readBody(req);
     const sid = norm(d.sid), tk = d.tk || '';
     if (!verifyToken(sid, tk)) return sendJson(res, 401, { ok: false, err: '登录已失效，请回到首页重新登录' });
-    const f = FIGURE_BY_SRC.get(String(d.src || ''));
-    if (!f) return sendJson(res, 404, { ok: false, err: '图片不存在' });
-    const step = Math.max(1, Math.min(3, Number(d.step) || 1));
+    const g = figureGuidePublic(d.src);
+    if (!g) return sendJson(res, 404, { ok: false, err: '图片不存在' });
     const text = String(d.text || '').trim().slice(0, 600);
     if (text.length < 4) return sendJson(res, 400, { ok: false, err: '请至少写 4 个字' });
-    const cap = String(f.cap || f.name);
-    const keys = cap.split(/[（()），,；;、\s]+/).filter((s) => s.length >= 2);
-    while (keys.length < 9) keys.push(['图例', '空间分布', '变化趋势', '成因', '区域差异', '结论'][keys.length % 6]);
-    const own = keys.slice((step - 1) * 3, step * 3);
-    const r = scoreOpenAnswer({ keys: own, ref: cap }, text);
-    const tips = [
-      '先说清图名、图例、坐标或注记，不要急着下结论。',
-      '用「从…到…」「哪里高哪里低」「疏密如何」描述规律。',
-      '把规律和地理原理连起来，回答「为什么」和「意味着什么」。',
-    ];
-    /* 即时反馈：给出本步“正确答案”（来自图注要点，非编造）+ 整图图注，供学生对照 */
-    return sendJson(res, 200, Object.assign({
-      ok: true, step,
-      answer: own.join('；') + (cap ? '（整图图注：' + cap + '）' : ''),
-      ref: cap,
-      tip: tips[step - 1]
-    }, r));
+    /* 只比对真正的地理重点（keys），允许常见简写命中，不出现出处/图名/方向等元信息 */
+    const flat = (s) => String(s || '').replace(/[\s　，。、；：,.!?！？「」“”"'()（）]/g, '').toLowerCase();
+    const ans = flat(text);
+    const keyHit = (k) => {
+      const t = flat(k);
+      if (!t) return false;
+      if (ans.indexOf(t) >= 0) return true;
+      const minLen = Math.max(2, Math.ceil(t.length / 2));
+      for (let i = 0; i < t.length; i++) {
+        for (let len = t.length - 1; len >= minLen; len--) {
+          if (i + len <= t.length && ans.indexOf(t.slice(i, i + len)) >= 0) return true;
+        }
+      }
+      return false;
+    };
+    const hitKeys = g.keys.filter(keyHit);
+    const missKeys = g.keys.filter((k) => hitKeys.indexOf(k) < 0);
+    return sendJson(res, 200, {
+      ok: true, title: g.title, principle: g.principle, keys: g.keys,
+      hitKeys, missKeys, mastered: missKeys.length === 0,
+    });
   }
 
   /* ═══════════ 地理实践力微任务：家庭可完成 + 照片 + 教师评语 ═══════════ */

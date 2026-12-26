@@ -8,7 +8,7 @@
   "keywords": ["geography", "education", "ai-tutor", "irt", "spaced-repetition", "lti", "nodejs"],
   "scripts": {
     "start": "node server.js",
-    "test": "node scripts/verify_phase1.js && node scripts/verify_phase2.js && node scripts/verify_phase3.js && node scripts/verify_progress_restore_20261218.js && node scripts/verify_adaptive.js && node scripts/verify_evidence.js && node scripts/verify_store_cloud.js && node scripts/verify_theme_morandi.js && node scripts/verify_exam_fill.js",
+    "test": "node scripts/verify_phase1.js && node scripts/verify_phase2.js && node scripts/verify_phase3.js && node scripts/verify_progress_restore_20261218.js && node scripts/verify_adaptive.js && node scripts/verify_evidence.js && node scripts/verify_store_cloud.js && node scripts/verify_theme_morandi.js && node scripts/verify_exam_fill.js && node scripts/verify_figure_guide.js",
     "test:phase1": "node scripts/verify_phase1.js",
     "test:phase2": "node scripts/verify_phase2.js",
     "test:phase3": "node scripts/verify_phase3.js",
@@ -18,6 +18,7 @@
     "test:cloud": "node scripts/verify_store_cloud.js",
     "test:theme": "node scripts/verify_theme_morandi.js",
     "test:exam-fill": "node scripts/verify_exam_fill.js",
+    "test:figure-guide": "node scripts/verify_figure_guide.js",
     "audit": "node scripts/geo_audit.js",
     "evidence:export": "node scripts/evidence_export.js"
   },

@@ -6,7 +6,7 @@
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-3c873a)](https://nodejs.org/)
 [![deps](https://img.shields.io/badge/dependencies-0-brightgreen)](#)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![tests](https://img.shields.io/badge/tests-226%20passed-success)](#测试)
+[![tests](https://img.shields.io/badge/tests-240%20passed-success)](#测试)
 
 **零第三方依赖**的 Node.js 教学平台：一个 `node server.js` 即可运行；数据层用 Node 22 内置 `node:sqlite`（WAL + 事务 + 每日备份 + 一键还原），无 SQLite 环境自动降级 JSON 文件；可选云数据库驱动。
 
@@ -132,7 +132,7 @@ node server.js
 ├── lti.js                   # LTI 1.3（OIDC / JWKS / AGS / NRPS）
 ├── public/                  # 门户 / 学习中心 / 看板 / 家长端 / 作品集 / 自适应页 + 设计系统 CSS
 ├── lessons/                 # 21 个课时（五关页面 + 内容 JSON + 题目）
-├── content/                 # 题库与素材：open_bank / practice_tasks / question_meta / figure_index / exam / assessments / survey / prompt_registry
+├── content/                 # 题库与素材：open_bank / practice_tasks / question_meta / figure_index / figure_guide（原理与重点）/ exam / assessments / survey / prompt_registry
 ├── templates/subject/       # 多学科模板
 ├── deploy/                  # systemd / 守护 / 健康检查 / 隧道模板
 ├── data/private/            # 名单与密钥（仅示例文件入库）
@@ -179,7 +179,7 @@ node server.js
 | GET | `/api/adaptive` | **IRT 选题**：返回 θ、能力标签与 1—10 道题（不含答案） |
 | POST | `/api/adaptive/answer` | **IRT 判分**：返回对错、正确答案、θ 变化 |
 | GET | `/api/evidence` | **实证指标**：样本 <30 占位；达标后真实计算 |
-| GET | `/api/figures` `/api/figure/steps` `POST /api/figure/check` | 图表专项（读图三步） |
+| GET/POST | `/api/figures` `/api/figure/guide`（兼容 `/api/figure/steps`）`POST /api/figure/check` | 图表专项（看原理·抓重点：原理与形成过程 + 地理重点 + 选做自测） |
 | GET/POST | `/api/practice/tasks` `/api/practice/submit` | 地理实践力微任务（含 GIS 证据链） |
 | GET | `/api/report/card` `/api/report/class` | 个人学情卡 / 班级诊断 |
 | GET/POST | `/api/backup` `/api/backups` `/api/restore` `/api/export` | 备份 / 还原 / 导出（`?mask=1` 脱敏） |
@@ -191,7 +191,7 @@ node server.js
 ## 测试
 
 ```bash
-npm test          # 全部 8 个验收脚本
+npm test          # 全部 10 个验收脚本
 ```
 
 | 脚本 | 项数 | 覆盖 |
@@ -205,9 +205,10 @@ npm test          # 全部 8 个验收脚本
 | `verify_store_cloud.js` | 22 | 云存储协议、写穿缓存、备份还原、降级、服务端端到端 |
 | `verify_theme_morandi.js` | 16 | 课时页莫兰迪主题注入与对比度 |
 | `verify_exam_fill.js` | 12 | 7 卷填空式大题结构、逐空判分、答案保护、全对/全空 |
-| **合计** | **226** | 全部使用临时数据目录与临时名单，不触碰 `data/` |
+| `verify_figure_guide.js` | 14 | 39 个原理主题覆盖 95 图、无出处元信息、原理与重点下发、简写命中自测 |
+| **合计** | **240** | 全部使用临时数据目录与临时名单，不触碰 `data/` |
 
-> 合计 38+40+45+14+24+15+22+16+12 = 226 项；以 `npm test` 实际输出为准。
+> 合计 38+40+45+14+24+15+22+16+12+14 = 240 项；以 `npm test` 实际输出为准。
 
 ## 部署
 
@@ -234,7 +235,7 @@ npm test          # 全部 8 个验收脚本
 | 项目 | 定位 |
 |---|---|
 | **地球秘境**（本仓库） | 必修一 21 课时五关闯关 · 学习中心 · 教师看板 · 家长端 · 作品集 · LTI 1.3 |
-| **地球秘境 · 学考中心** | 学考 40 考点自主过关 · 图表专项读图三步（独立部署，`XUEKAO_URL` 对接） |
+| **地球秘境 · 学考中心** | 学考 40 考点自主过关 · 图表专项「看原理 · 抓重点」（独立部署，`XUEKAO_URL` 对接） |
 | **地球密码** | 高三地理一轮复习与考前特训（浙江选考真题 · 一轮学案 · 课时精学 · 自适应练习） |
 
 ## 许可

@@ -156,6 +156,16 @@ tr.grp .gs b{color:var(--txt2);font-weight:600}
 
     <div class="cards" id="cards"></div>
 
+    <div class="panel" id="proPanel">
+      <h3>⭐ 专业版学员 · 学习过程记录
+        <small>激活码用户的学习轨迹：激活时间、完成课时、关卡通过、测试成绩、复习与作品 · 仅教师可见</small>
+        <span class="spacer"></span>
+        <button class="btn" id="btnProRefresh" style="padding:6px 12px;font-size:12.5px">刷新</button>
+      </h3>
+      <div id="proSummary" style="padding:10px 16px 0;font-size:12.8px;color:var(--muted)">加载中…</div>
+      <div class="tbox"><table id="tPro"></table></div>
+    </div>
+
     <div class="panel">
       <h3>🏅 通关授章榜
         <small>名次在<strong>同一课时的同一班级内</strong>计算：🏆 掌握度榜（推荐）授「探索大师」金/银/铜章（班内前 10 / 11—30 / 其余）· ⏱️ 敏捷用时榜授「敏捷先锋」金/银/铜章（按通关用时）</small>
@@ -412,6 +422,7 @@ function tryIn() {
       connect();
       loadLessons();
       loadExtra();
+      loadProStudents();
       loadComp();
       loadOpenReview();
       loadEvidence();
@@ -1116,6 +1127,41 @@ function fillProgLessonOptions() {
   sel.value = nos.indexOf(cur) >= 0 ? cur : '';
 }
 
+/* ── 专业版学员学习过程记录（激活码用户） ── */
+function fmtTs(ts) {
+  if (!ts) return '—';
+  var d = new Date(ts);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+function loadProStudents() {
+  return api('/api/pro/students').then(function (j) {
+    var box = $('#proSummary'), tb = $('#tPro');
+    if (!j || !j.ok) { box.textContent = (j && j.err) || '加载失败'; tb.innerHTML = ''; return; }
+    var rows = j.list || [];
+    box.innerHTML = rows.length
+      ? '共 <b>' + j.total + '</b> 位专业版学员 · 近 7 天活跃 <b>' + j.active7 + '</b> 位 · 人均完成课时 <b>' + j.avgLessonsDone + '</b> 个' + (j.avgExam != null ? ' · 测试平均分 <b>' + j.avgExam + '</b>' : '')
+      : '还没有专业版学员。学员在「专业版」页输入激活码并设置昵称后，这里会自动记录并分析他的学习过程。';
+    if (!rows.length) { tb.innerHTML = ''; return; }
+    var html = '<thead><tr>' +
+      '<th>昵称</th><th>激活时间</th><th>有效期至</th><th>完成课时</th><th>关卡通过</th><th>测试（次 / 均分）</th><th>复习（待回炉）</th><th>作品</th><th>开放题</th><th>最近活跃</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      html += '<tr>' +
+        '<td><b>' + esc(r.name || '专业版学员') + '</b></td>' +
+        '<td>' + fmtTs(r.createdAt) + '</td>' +
+        '<td>' + (r.planUntil ? fmtTs(r.planUntil).slice(0, 10) + '（剩 ' + r.daysLeft + ' 天）' : '—') + '</td>' +
+        '<td>' + r.lessonsDone + ' / ' + r.lessonsStarted + '</td>' +
+        '<td>' + r.gatesPassed + ' 关</td>' +
+        '<td>' + (r.examCount ? r.examCount + ' 次 / ' + (r.examAvg == null ? '—' : r.examAvg + ' 分') : '—') + '</td>' +
+        '<td>' + r.reviews + (r.reviewDue ? '（' + r.reviewDue + '）' : '') + '</td>' +
+        '<td>' + r.works + '</td>' +
+        '<td>' + r.openAnswers + '</td>' +
+        '<td>' + fmtTs(r.lastActive) + '</td></tr>';
+    });
+    html += '</tbody>';
+    tb.innerHTML = html;
+  }).catch(function () { $('#proSummary').textContent = '加载失败（请刷新重试）'; });
+}
+
 /* ── 名单管理：名单外学生 ── */
 function postRoster(path, body) {
   return fetch(path + '?token=' + encodeURIComponent(TOKEN), {
@@ -1248,6 +1294,7 @@ $('#fOnline').addEventListener('change', renderProg);
 if ($('#fProgCls')) $('#fProgCls').addEventListener('change', renderProg);
 if ($('#fProgLesson')) $('#fProgLesson').addEventListener('change', renderProg);
 $('#btnStudents').addEventListener('click', function () { window.open('/', '_blank'); });
+if ($('#btnProRefresh')) $('#btnProRefresh').addEventListener('click', function () { loadProStudents(); toast('已刷新专业版学员记录'); });
 $('#btnCsv').addEventListener('click', function () { location.href = '/api/export.csv?token=' + encodeURIComponent(TOKEN); });
 $('#btnBoardCsv').addEventListener('click', function () {
   var f = encodeURIComponent($('#fBoardLesson').value || '');

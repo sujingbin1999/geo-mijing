@@ -73,6 +73,26 @@ function saveProStore() {
   fs.writeFileSync(tmp, JSON.stringify(PRO_STORE, null, 2), 'utf8');
   fs.renameSync(tmp, PRO_FILE);
 }
+/* 激活码接口防爆破：同一来源每分钟失败超过 20 次暂时拒绝（成功不计数，避免误伤正常开通） */
+const PRO_FAIL = new Map();
+function proLoginBlocked(ip) {
+  const r = PRO_FAIL.get(ip);
+  return !!(r && r.until > Date.now() && r.n >= 20);
+}
+function proLoginFail(ip) {
+  const now = Date.now();
+  let r = PRO_FAIL.get(ip);
+  if (!r || r.until < now) r = { n: 0, until: now + 60000 };
+  r.n += 1;
+  PRO_FAIL.set(ip, r);
+  if (PRO_FAIL.size > 5000) PRO_FAIL.clear();
+}
+/* 管理密钥常量时间比对，避免计时侧信道 */
+function adminKeyOk(req) {
+  const got = Buffer.from(String(req.headers['x-admin-key'] || ''), 'utf8');
+  const want = Buffer.from(ADMIN_KEY, 'utf8');
+  return got.length === want.length && crypto.timingSafeEqual(got, want);
+}
 function proMainSidForCode(code) { return 'p_' + crypto.createHash('sha256').update('mj-pro:' + code).digest('hex').slice(0, 12); }
 function loginWithProCodeMain(rawCode, guestSid, guestTk) {
   const code = String(rawCode || '').trim().toUpperCase();
@@ -116,9 +136,63 @@ function loginWithProCodeMain(rawCode, guestSid, guestTk) {
     status: 200,
     body: {
       ok: true, sid: u.sid, name: u.name, cls: '专业版', tk: sign(u.sid), pro: true, guest: false, plan: 'pro', planUntil: u.planUntil,
-      firstActivate,
+      firstActivate, needName: !u.name || u.name === '专业版学员',
       message: firstActivate ? '已开通专业版（' + (c.days || 180) + ' 天），云端进度已开始保存' : '已找回你的专业版进度（有效期至 ' + new Date(u.planUntil).toLocaleDateString('zh-CN') + '）',
     },
+  };
+}
+/* 专业版学员学习过程汇总（教师端后台查看）：从各业务表按 sid 聚合，只读不改 */
+function proStudentsReport() {
+  const now = Date.now();
+  const list = Object.values(PRO_STORE.users || {}).map((u) => {
+    const sid = u.sid;
+    let lessonsStarted = 0, lessonsDone = 0, gatesPassed = 0, elapsedSec = 0, lastActive = u.createdAt || 0;
+    Object.values(MEM.progress || {}).forEach((r) => {
+      if (!r || norm(r.sid) !== sid) return;
+      lessonsStarted += 1;
+      if (r.done) lessonsDone += 1;
+      const g = r.gates || {};
+      gatesPassed += GATE_KEYS.filter((k) => g[k]).length;
+      elapsedSec += Number(r.elapsed) || 0;
+      if ((r.lastSeen || 0) > lastActive) lastActive = r.lastSeen;
+    });
+    const exams = [];
+    Object.values(MEM.exam || {}).forEach((r) => {
+      if (!r || norm(r.sid) !== sid) return;
+      exams.push({ paper: r.paper, score: r.bestScore != null ? r.bestScore : (r.score != null ? r.score : null), at: r.updatedAt || r.ts || 0 });
+      if ((r.updatedAt || r.ts || 0) > lastActive) lastActive = r.updatedAt || r.ts || 0;
+    });
+    exams.sort((a, b) => (b.at || 0) - (a.at || 0));
+    const scored = exams.filter((e) => e.score != null);
+    const examAvg = scored.length ? Math.round(scored.reduce((s2, e) => s2 + Number(e.score || 0), 0) / scored.length) : null;
+    let reviews = 0, reviewDue = 0;
+    Object.entries(MEM.review || {}).forEach(([k, v]) => {
+      if (String(k).indexOf(sid + '|') !== 0 || String(k).indexOf('__streak') > 0) return;
+      reviews += 1;
+      if (v && v.due && v.due <= now) reviewDue += 1;
+      if (v && (v.lastTs || 0) > lastActive) lastActive = v.lastTs;
+    });
+    let works = 0;
+    Object.values((MEM.peer && MEM.peer.works) || {}).forEach((w) => { if (w && norm(w.sid) === sid) works += 1; });
+    let openAnswers = 0;
+    Object.values(MEM.open || {}).forEach((r) => { if (r && norm(r.sid) === sid) openAnswers += 1; });
+    return {
+      sid, name: u.name || '专业版学员', createdAt: u.createdAt || 0, planUntil: u.planUntil || 0,
+      daysLeft: u.planUntil ? Math.max(0, Math.ceil((u.planUntil - now) / 86400000)) : null,
+      lessonsStarted, lessonsDone, gatesPassed, elapsedSec,
+      examCount: exams.length, examAvg, exams: exams.slice(0, 6),
+      reviews, reviewDue, works, openAnswers, lastActive,
+    };
+  });
+  list.sort((a, b) => (b.lastActive || 0) - (a.lastActive || 0));
+  const week = now - 7 * 86400000;
+  const withExam = list.filter((x) => x.examAvg != null);
+  return {
+    total: list.length,
+    active7: list.filter((x) => x.lastActive >= week).length,
+    avgLessonsDone: list.length ? Math.round((list.reduce((s2, x) => s2 + x.lessonsDone, 0) / list.length) * 10) / 10 : 0,
+    avgExam: withExam.length ? Math.round(withExam.reduce((s2, x) => s2 + x.examAvg, 0) / withExam.length) : null,
+    list,
   };
 }
 function demoAccount() {
@@ -528,9 +602,27 @@ let summaryDirty = true;
 let summaryCache = null;
 
 /* 访客个人进度（g_ 前缀）只保留在内存中：所有 SQLite / JSON 落盘入口统一过滤，绝不写入磁盘 */
+function peerPersistView(src) {
+  /* 互评作品库为嵌套结构：逐子表剔除访客（g_）数据，保证访客作品只留在内存、绝不落盘 */
+  const out = {};
+  ['works', 'reviews', 'badges', 'revise'].forEach((sub) => {
+    const m = src[sub];
+    if (!m || typeof m !== 'object') return;
+    const keep = {};
+    for (const k of Object.keys(m)) {
+      const v = m[k];
+      if (String(k).split(/[|:]+/).some((seg) => isGuestSid(seg))) continue;
+      if (v && typeof v === 'object' && isGuestSid(v.sid)) continue;
+      keep[k] = v;
+    }
+    out[sub] = keep;
+  });
+  Object.keys(src).forEach((k) => { if (!(k in out)) out[k] = src[k]; });
+  return out;
+}
 function persistableView(name) {
   const src = MEM[name] || {};
-  if (name === 'peer') return src; /* 互评作品库为嵌套结构且非个人进度 */
+  if (name === 'peer') return peerPersistView(src); /* 互评作品库：只保留非访客作品/评价/徽章 */
   const out = {};
   for (const k of Object.keys(src)) {
     const keyParts = String(k).split('|');
@@ -1221,6 +1313,7 @@ function htmlHash(html) {
   return crypto.createHash('sha256').update(String(html || ''), 'utf8').digest('hex').slice(0, 16);
 }
 function writeWorkFile(lesson, sid, kind, html) {
+  if (isGuestSid(sid)) return ''; /* 在线体验访客的作品只留在内存，绝不写盘（调用方会自动降级为内联保存） */
   const rel = workKindFile(lesson, sid, kind);
   const abs = worksAbs(rel);
   if (!abs) return '';
@@ -2927,6 +3020,13 @@ function peerAuthLenient(d, res) {
       }
       return out;
     }
+    /* 在线体验访客（DEMO）与专业版学员：令牌有效即身份成立（数据按 g_ / p_ 前缀各自隔离） */
+    if (DEMO_MODE && isGuestSid(sid)) {
+      return { ok: true, cls: '在线体验', sid, name: '体验访客', guest: true };
+    }
+    if (isProSid(sid) && PRO_STORE.users[sid] && (!PRO_STORE.users[sid].planUntil || PRO_STORE.users[sid].planUntil > Date.now())) {
+      return { ok: true, cls: '专业版', sid, name: PRO_STORE.users[sid].name || '专业版学员', guest: false, pro: true };
+    }
     sendJson(res, 403, { ok: false, err: '学号不在名单中，请向老师申请加入' });
     return null;
   }
@@ -3550,7 +3650,8 @@ function readLessonPage(abs) {
   let tail = html.slice(anchor);
 
   /* ① 课时标识：插在最后一个 </head> 之前（head 段内，不会碰到内联数据） */
-  const headTag = `<script src="/auth_boot.js"></script>${DEMO_MODE ? '<script>window.__DEMO_SERVER__=1;</script>' : ''}<script>window.LESSON_NO=${JSON.stringify(lessonNo)};</script>`;
+  /* 注意顺序：必须先设置 window.__DEMO_SERVER__，再加载 auth_boot.js（它同步执行，读取该标记决定是否启用） */
+  const headTag = `${DEMO_MODE ? '<script>window.__DEMO_SERVER__=1;</script>' : ''}<script src="/auth_boot.js"></script><script>window.LESSON_NO=${JSON.stringify(lessonNo)};</script>`;
   /* 真正的 </head> 一定是文档里第一处；内联数据里若混进学生作品的 </head>，都排在它后面 */
   const he = head.toLowerCase().indexOf('</head>');
   if (he >= 0) head = head.slice(0, he) + headTag + '\n' + head.slice(he);
@@ -4397,7 +4498,7 @@ const server = http.createServer(async (req, res) => {
     }
     let imgPath = '';
     const m = /^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=\s]+)$/i.exec(String(d.image || ''));
-    if (m) {
+    if (m && !isGuestSid(sid)) { /* 访客只存内存，照片绝不写盘 */
       const buf = Buffer.from(m[2].replace(/\s/g, ''), 'base64');
       if (buf.length > 3 * 1024 * 1024) return sendJson(res, 413, { ok: false, err: '照片请压缩到 3MB 以内' });
       try {
@@ -4931,12 +5032,41 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { ok: true, sid, name: '体验访客', tk: sign(sid), guest: true });
   }
   if (req.method === 'POST' && p === '/api/pro/login') {
+    const ip = (req.socket && req.socket.remoteAddress) || '';
+    if (proLoginBlocked(ip)) return sendJson(res, 429, { ok: false, err: '激活码尝试过于频繁，请 1 分钟后再试' });
     const d = await readBody(req);
     const r = loginWithProCodeMain(d.code, norm(d.guestSid), String(d.guestTk || ''));
+    if (r.status !== 200) proLoginFail(ip);
     return sendJson(res, r.status, r.body);
   }
+  /* 专业版学员设置昵称（激活码登录后调用；同步更新进度/成绩/榜单里的显示名） */
+  if (req.method === 'POST' && p === '/api/pro/profile') {
+    const d = await readBody(req);
+    const sid = norm(d.sid);
+    if (!isProSid(sid) || !verifyToken(sid, d.tk)) return sendJson(res, 401, { ok: false, err: '请先用激活码登录专业版' });
+    const u = PRO_STORE.users[sid];
+    if (!u) return sendJson(res, 404, { ok: false, err: '专业版档案不存在' });
+    if (u.planUntil && u.planUntil < Date.now()) return sendJson(res, 403, { ok: false, err: '专业版已到期，请联系老师续期' });
+    const nm = String(d.name || '').replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, 16);
+    if (!nm) return sendJson(res, 400, { ok: false, err: '请输入昵称（1~16 个字）' });
+    u.name = nm;
+    saveProStore();
+    ['progress', 'exam', 'board'].forEach((name) => {
+      const src = MEM[name]; if (!src) return;
+      let touched = false;
+      Object.values(src).forEach((r) => { if (r && norm(r.sid) === sid && r.name !== nm) { r.name = nm; touched = true; } });
+      if (touched) saveStore(name, STORE_FILES[name]);
+    });
+    return sendJson(res, 200, { ok: true, sid, name: nm });
+  }
+  /* 教师端后台：专业版学员学习过程记录与分析（教师口令鉴权） */
+  if (req.method === 'GET' && p === '/api/pro/students') {
+    if (!isTeacher(req, url)) return sendJson(res, 403, { ok: false, err: '需要教师口令' });
+    const rep = proStudentsReport();
+    return sendJson(res, 200, Object.assign({ ok: true }, rep));
+  }
   if (req.method === 'POST' && p === '/api/admin/pro') {
-    if (!ADMIN_KEY || String(req.headers['x-admin-key'] || '') !== ADMIN_KEY) {
+    if (!ADMIN_KEY || !adminKeyOk(req)) {
       return sendJson(res, 403, { ok: false, err: '未配置管理密钥或密钥不正确（服务端需设置环境变量 ADMIN_KEY）' });
     }
     const d = await readBody(req);
@@ -4945,8 +5075,8 @@ const server = http.createServer(async (req, res) => {
       const count = Math.min(200, Math.max(1, Number(d.count) || 5));
       const made = [];
       for (let i = 0; i < count; i++) {
-        const raw = crypto.randomBytes(4).toString('hex').toUpperCase();
-        const code = 'MJ-' + raw.slice(0, 4) + '-' + raw.slice(4, 8);
+        const raw = crypto.randomBytes(6).toString('hex').toUpperCase();
+        const code = 'MJ-' + raw.slice(0, 4) + '-' + raw.slice(4, 8) + '-' + raw.slice(8, 12);
         PRO_STORE.codes[code] = { days, createdAt: Date.now(), usedBy: null, usedAt: null };
         made.push(code);
       }
@@ -6408,7 +6538,8 @@ const server = http.createServer(async (req, res) => {
   const extMime = MIME[path.extname(abs).toLowerCase()] || 'application/octet-stream';
   if (abs.endsWith('.html')) {
     let html = fs.readFileSync(abs, 'utf8');
-    const injectTag = '<script src="/auth_boot.js"></script>' + (DEMO_MODE ? '<script>window.__DEMO_SERVER__=1;</script>' : '');
+    /* 先设置 DEMO 标记再加载 auth_boot.js（顺序反了脚本会直接跳过，访客引导与激活码弹窗都不会生效） */
+    const injectTag = (DEMO_MODE ? '<script>window.__DEMO_SERVER__=1;</script>' : '') + '<script src="/auth_boot.js"></script>';
     html = html.replace(/<head[^>]*>/i, (m) => m + injectTag);
     return sendSmart(req, res, 200, Buffer.from(html, 'utf8'), extMime);
   }

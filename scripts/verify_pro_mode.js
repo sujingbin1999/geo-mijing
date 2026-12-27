@@ -39,7 +39,8 @@ async function req(port, method, p, body, extraHeaders) {
   fs.copyFileSync(path.join(ROOT, 'data/private/roster.example.json'), path.join(tmp, 'private/roster.example.json'));
   const port = await getFreePort();
   const ADMIN = 'test-admin-mj-key';
-  const env = { ...process.env, PORT: String(port), GEO_DATA_DIR: tmp, DEMO_MODE: '1', ADMIN_KEY: ADMIN, LLM_API_KEY: '', AI_KEY: '' };
+  const TEACHER = 'test-teacher-token';
+  const env = { ...process.env, PORT: String(port), GEO_DATA_DIR: tmp, DEMO_MODE: '1', ADMIN_KEY: ADMIN, TEACHER_TOKEN: TEACHER, LLM_API_KEY: '', AI_KEY: '' };
   function spawnSrv() { return cp.spawn(process.execPath, ['server.js'], { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'] }); }
   let srv = spawnSrv();
   async function waitReady() {
@@ -58,19 +59,29 @@ async function req(port, method, p, body, extraHeaders) {
       return rows.map((r) => r.k);
     } catch (e) { return null; }
   }
+  /* 读取某张表全部行内容（v 列为 JSON 字符串），用于检查是否混入 g_ 访客数据 / 是否包含 p_ 专业版数据 */
+  function dbVals(storeName) {
+    try {
+      const { DatabaseSync } = require('node:sqlite');
+      const db = new DatabaseSync(path.join(tmp, 'geo.db'), { readOnly: true });
+      const rows = db.prepare('SELECT k, v FROM kv WHERE store = ?').all(storeName);
+      db.close();
+      return rows.map((r) => String(r.v));
+    } catch (e) { return []; }
+  }
   try {
     const h = await waitReady();
     T('1a DEMO 模式启动成功', !!(h && h.demo));
 
     const home = await req(port, 'GET', '/');
-    T('1b 门户 HTML 注入 auth_boot.js 与 DEMO 标记', home.status === 200 && home.text.includes('/auth_boot.js') && home.text.includes('__DEMO_SERVER__'));
+    T('1b 门户 HTML 注入 auth_boot.js 与 DEMO 标记（且 DEMO 标记在脚本之前）', home.status === 200 && home.text.includes('/auth_boot.js') && home.text.includes('__DEMO_SERVER__') && home.text.indexOf('__DEMO_SERVER__') < home.text.indexOf('/auth_boot.js'));
     const lsn = await req(port, 'GET', '/api/lessons');
     const l0 = (lsn.json && (lsn.json.list || [])[0]) || null;
     const lurl = l0 && (l0.url || l0.href || '');
     let lessonHtmlOk = false;
     if (lurl) {
       const lp = await req(port, 'GET', lurl.startsWith('/') ? lurl : '/' + lurl);
-      lessonHtmlOk = lp.status === 200 && lp.text.includes('/auth_boot.js');
+      lessonHtmlOk = lp.status === 200 && lp.text.includes('/auth_boot.js') && lp.text.indexOf('__DEMO_SERVER__') >= 0 && lp.text.indexOf('__DEMO_SERVER__') < lp.text.indexOf('/auth_boot.js');
     }
     T('1c 课时页服务端注入 auth_boot.js（无需改动 21 个课时文件）', !!lurl && lessonHtmlOk, lurl || 'no url');
 
@@ -88,20 +99,43 @@ async function req(port, method, p, body, extraHeaders) {
     const elG2 = await req(port, 'GET', `/api/exam/list?sid=${g2.sid}&tk=${g2.tk}&name=${encodeURIComponent('体验访客')}`);
     T('1g 访客之间互不影响（G2 无成绩）', elG2.json.list[0].score === null);
 
+    const peerHtml = '<!DOCTYPE html><html><body><h1>访客作品</h1><p>' + '这是一份用于验收作品互评提交的访客测试作品内容，'.repeat(6) + '</p></body></html>';
+    const peerG = await req(port, 'POST', '/api/peer/submit', { sid: g1.sid, student: '体验访客', tk: g1.tk, lesson: '2.1', title: '访客测试作品', html: peerHtml });
+    T('1h 访客可提交作品互评（第三关不再被名单拦截）', peerG.status === 200 && peerG.json && peerG.json.ok === true, (peerG.json && (peerG.json.err || peerG.json.workId)) || '');
+
     /* 强制把内存所有脏数据同步落盘后再查 SQLite */
     await req(port, 'GET', '/api/health');
     await sleep(1700); // 等待 1.5s 防抖落盘执行
     const examKeys = dbKeys('exam') || [];
-    T('1h SQLite 中绝不写入任何访客（g_）成绩记录', examKeys.length >= 0 && !examKeys.some((k) => String(k).startsWith('g_')), `exam 库内键=${JSON.stringify(examKeys)}`);
+    T('1i SQLite 中绝不写入任何访客（g_）成绩记录', examKeys.length >= 0 && !examKeys.some((k) => String(k).startsWith('g_')), `exam 库内键=${JSON.stringify(examKeys)}`);
+    const peerVals = dbVals('peer');
+    const worksDir = path.join(tmp, 'works');
+    const workFiles = fs.existsSync(worksDir) ? fs.readdirSync(worksDir, { recursive: true }) : [];
+    T('1j 访客作品只留内存：SQLite peer 库与作品目录均无 g_ 记录', !peerVals.some((v) => v.indexOf('g_') >= 0) && !workFiles.some((f) => String(f).indexOf('g_') >= 0), `peer 行数=${peerVals.length} 作品文件=${JSON.stringify(workFiles)}`);
 
     const gen = await req(port, 'POST', '/api/admin/pro', { action: 'generate', days: 180, count: 1 }, { 'x-admin-key': ADMIN });
     const code = gen.json.made[0];
     T('2a 在线生成 MJ- 前缀激活码', gen.status === 200 && /^MJ-/.test(code), code);
+    T('2a2 激活码为 48 位熵格式 MJ-XXXX-XXXX-XXXX（旧 8 位码仍可识别）', /^MJ-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/.test(code), code);
 
     const act = (await req(port, 'POST', '/api/pro/login', { code, guestSid: g1.sid, guestTk: g1.tk })).json;
     T('2b 首次激活专业版并迁移当次访客成绩', act.ok && act.pro === true && act.sid.indexOf('p_') === 0 && act.firstActivate === true);
+    T('2b1 首次激活返回 needName（提示设置昵称）', act.needName === true);
+    const prof = await req(port, 'POST', '/api/pro/profile', { sid: act.sid, tk: act.tk, name: '地理小达人' });
+    T('2b2 激活码登录后可设置自己的昵称', prof.status === 200 && prof.json.ok === true && prof.json.name === '地理小达人');
+    const profBad = await req(port, 'POST', '/api/pro/profile', { sid: act.sid, tk: 'bad-tk', name: 'x' });
+    T('2b3 未通过令牌校验不能改昵称（401）', profBad.status === 401);
+    const rep1 = await req(port, 'GET', '/api/pro/students?token=' + TEACHER);
+    const rep1Row = (rep1.json && rep1.json.list || [])[0] || {};
+    T('2b4 教师后台可查看专业版学员学习记录（含昵称与学习统计）', rep1.status === 200 && rep1.json.ok === true && rep1.json.total >= 1 && rep1Row.name === '地理小达人' && rep1Row.lessonsStarted >= 0 && typeof rep1Row.exams !== 'undefined');
+    const repBad = await req(port, 'GET', '/api/pro/students?token=wrong');
+    T('2b5 学习记录接口需教师口令（错误口令 403）', repBad.status === 403);
+    const rec2 = (await req(port, 'POST', '/api/pro/login', { code })).json;
+    T('2b6 已设置昵称后再次找回：needName=false 且返回自定义昵称', rec2.ok && rec2.needName === false && rec2.name === '地理小达人');
     const elPro = await req(port, 'GET', `/api/exam/list?sid=${act.sid}&tk=${act.tk}&name=${encodeURIComponent(act.name)}`);
     T('2c 专业档案下的试卷成绩与访客时期一致', elPro.json.list[0].score === elAfter.json.list[0].score);
+    const peerP = await req(port, 'POST', '/api/peer/submit', { sid: act.sid, student: act.name, tk: act.tk, lesson: '2.1', title: '专业版作品', html: peerHtml });
+    T('2c2 专业版学员可提交作品互评（作品随云端进度保存）', peerP.status === 200 && peerP.json && peerP.json.ok === true, (peerP.json && (peerP.json.err || peerP.json.workId)) || '');
     await sleep(1700);
 
     /* 重启服务 */
@@ -115,11 +149,21 @@ async function req(port, method, p, body, extraHeaders) {
     const elGuestAfter = await req(port, 'GET', `/api/exam/list?sid=${g1.sid}&tk=${g1.tk}&name=${encodeURIComponent('体验访客')}`);
     T('2d 服务重启后：专业版云端进度完整保留', elProAfter.json.list[0].score === elAfter.json.list[0].score);
     T('2e 服务重启后：旧访客进度彻底清零（真正不保存）', elGuestAfter.json.list[0].score === null);
+    const peerValsPro = dbVals('peer');
+    T('2e2 重启后专业版作品仍在 SQLite（p_ 记录），访客作品已消失', peerValsPro.some((v) => v.indexOf('p_') >= 0) && !peerValsPro.some((v) => v.indexOf('g_') >= 0), `peer 行数=${peerValsPro.length}`);
 
     const rec = (await req(port, 'POST', '/api/pro/login', { code })).json;
     const elRec = await req(port, 'GET', `/api/exam/list?sid=${rec.sid}&tk=${rec.tk}&name=${encodeURIComponent(rec.name || '专业版学员')}`);
     T('2f 新设备仅凭同一激活码找回专业版（同 sid、成绩一致、时长不重复累加）',
       rec.ok && rec.sid === act.sid && rec.firstActivate === false && rec.planUntil === act.planUntil && elRec.json.list[0].score === elAfter.json.list[0].score);
+    /* 激活码接口防爆破：连续输错 20 次后触发限流 */
+    let limited = false;
+    for (let i = 0; i < 25; i++) {
+      const r = await req(port, 'POST', '/api/pro/login', { code: 'MJ-0000-0000-0000' });
+      if (r.status === 429) { limited = true; break; }
+    }
+    T('2f2 连续输错激活码触发限流（429）', limited);
+
   /* ── 3. auth_boot.js 浏览器端身份控制流（vm 模拟 5 种场景） ── */
   console.log('\n▶ 3. auth_boot.js 身份切换控制流（vm 模拟）');
   const vm = require('vm');

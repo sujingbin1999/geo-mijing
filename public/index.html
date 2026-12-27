@@ -214,6 +214,32 @@ button.ghost:hover{color:var(--txt);border-color:var(--gold)}
       <div class="msg" id="applyMsg" aria-live="polite" role="status"></div>
     </div>
 
+    <!-- 专业版激活码登录 / 开通 -->
+    <div style="text-align:center;margin:12px 0 0">
+      <button type="button" id="btnProEntry"
+        style="background:none;border:none;padding:4px 6px;font-size:13px;color:var(--brand,#5b8cff);cursor:pointer;text-decoration:underline;text-underline-offset:3px">
+        已有专业版激活码？点此用激活码登录 / 开通</button>
+    </div>
+    <div id="proLoginBox" class="hide" style="margin-top:12px;border:1px solid var(--hair,#dbe3ef);border-radius:12px;padding:14px">
+      <p class="tip" style="margin:0 0 10px;font-size:14px;color:var(--txt,#e8eefc)"><b>专业版 · 激活码登录</b></p>
+      <div class="field">
+        <label for="iCode">激活码</label>
+        <input id="iCode" type="text" autocomplete="off" placeholder="例如 MJ-XXXX-XXXX-XXXX" style="text-transform:uppercase;letter-spacing:1px">
+      </div>
+      <button class="full" id="btnProLogin">用激活码登录 / 开通</button>
+      <div class="msg" id="proMsg" aria-live="polite" role="status"></div>
+      <p class="tip" style="margin:10px 0 0;font-size:12.5px">首次输入：开通新的专业档案，有效期开始计算，学习进度长期保存到云端；<br>再次输入：换手机 / 换电脑找回你原来的云端进度。</p>
+      <div id="nickBox" class="hide" style="margin-top:12px;border-top:1px dashed var(--hair,#dbe3ef);padding-top:12px">
+        <p class="tip" style="margin:0 0 8px;font-size:14px;color:var(--txt,#e8eefc)"><b>给自己起个昵称</b>（老师后台看到的学习记录会显示这个名字）</p>
+        <div class="field">
+          <label for="iNick">昵称</label>
+          <input id="iNick" type="text" maxlength="16" autocomplete="off" placeholder="例如 地理小达人（最多 16 字）">
+        </div>
+        <button class="full" id="btnNickSave">保存昵称并进入</button>
+        <div class="msg" id="nickMsg" aria-live="polite" role="status"></div>
+      </div>
+    </div>
+
     <div class="note">
       学号与姓名必须与班内名单<b>完全一致</b>才能进入，随便填写无法记录成绩。<br>
       登录后每次闯关进度会自动同步给老师，换设备登录也能接着看自己的记录。<br>
@@ -253,7 +279,8 @@ function esc(s) {
 
 /* ── 登录态读写 ── */
 function saveMe(m) {
-  try { localStorage.setItem('ZZ_IDENTITY', JSON.stringify({ sid: m.sid, name: m.name, tk: m.tk })); } catch (e) {}
+  /* 保留 pro / planUntil / cls 等字段：专业版身份需要长期保持，刷新与跨页都要认得 */
+  try { localStorage.setItem('ZZ_IDENTITY', JSON.stringify({ sid: m.sid, name: m.name, cls: m.cls || '', tk: m.tk, pro: !!m.pro, planUntil: m.planUntil || 0 })); } catch (e) {}
 }
 function loadMe() {
   try { return JSON.parse(localStorage.getItem('ZZ_IDENTITY') || 'null'); } catch (e) { return null; }
@@ -322,18 +349,80 @@ function logout() {
   $('#exams').innerHTML = '';
   $('#iSid').value = '';
   $('#iName').value = '';
+  $('#proLoginBox').classList.add('hide');
+  $('#nickBox').classList.add('hide');
+  $('#proMsg').textContent = '';
 }
 
 function enterPortal() {
   $('#loginBox').classList.add('hide');
   $('#portal').classList.remove('hide');
+  var isPro = !!(ME && (ME.pro || String(ME.sid || '').indexOf('p_') === 0));
   $('#topRight').innerHTML =
-    '<span class="chip">' + esc(ME.cls || '') + ' <b>' + esc(ME.name) + '</b>（' + esc(ME.sid) + '）</span>' +
+    (isPro
+      ? '<span class="chip">⭐ 专业版 <b>' + esc(ME.name) + '</b></span>' +
+        '<button class="chip" id="btnNick" style="cursor:pointer">✏️ 改昵称</button>'
+      : '<span class="chip">' + esc(ME.cls || '') + ' <b>' + esc(ME.name) + '</b>（' + esc(ME.sid) + '）</span>') +
     '<a class="chip" href="/hub" style="text-decoration:none;color:inherit">🧭 学习中心</a>' +
     '<a class="chip" href="/portfolio" style="text-decoration:none;color:inherit">🎨 作品集</a>' +
     '<button class="ghost" id="btnOut" style="padding:6px 14px;font-size:13px">退出</button>';
   $('#btnOut').addEventListener('click', logout);
+  if ($('#btnNick')) $('#btnNick').addEventListener('click', openNickEditor);
   refresh();
+}
+
+/* 专业版：修改昵称（优先用全站统一弹窗；没有弹窗时退回本地小输入框） */
+function openNickEditor() {
+  if (window.__mjOpenPro) { window.__mjOpenPro(); return; }
+  var nm = window.prompt('请输入新的昵称（1~16 个字）', ME.name === '专业版学员' ? '' : ME.name);
+  if (nm == null) return;
+  nm = String(nm).trim();
+  if (!nm) return;
+  api('/api/pro/profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sid: ME.sid, tk: ME.tk, name: nm }) })
+    .then(function (r) {
+      if (r && r.ok) { ME.name = r.name; saveMe(ME); toast('昵称已保存：' + r.name); enterPortal(); }
+      else toast((r && (r.err || r.error)) || '保存失败');
+    }).catch(function (e) { toast('网络异常：' + e.message); });
+}
+
+/* ── 专业版激活码登录 / 开通 ── */
+function doProLogin() {
+  var code = $('#iCode').value.trim().toUpperCase();
+  var msg = $('#proMsg');
+  msg.className = 'msg'; msg.textContent = '';
+  if (!code) { msg.textContent = '请输入激活码。'; return; }
+  msg.textContent = '正在验证激活码…';
+  api('/api/pro/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) })
+    .then(function (r) {
+      if (!r || !r.ok) { msg.textContent = (r && (r.err || r.error)) || '激活码无效，请核对后重试。'; return; }
+      ME = { sid: r.sid, name: r.name, cls: r.cls || '专业版', tk: r.tk, pro: true, planUntil: r.planUntil || 0 };
+      saveMe(ME);
+      if (r.needName) {
+        msg.className = 'msg ok'; msg.textContent = r.message || '激活成功';
+        $('#nickBox').classList.remove('hide');
+        $('#iNick').value = '';
+        try { $('#iNick').focus(); } catch (e) {}
+        return;
+      }
+      enterPortal();
+    }).catch(function (e) { msg.textContent = '连不上服务器（' + e.message + '），请稍后重试。'; });
+}
+function saveNickAndEnter() {
+  var nm = $('#iNick').value.trim();
+  var msg = $('#nickMsg');
+  msg.className = 'msg'; msg.textContent = '';
+  if (!nm) { msg.textContent = '请输入昵称（1~16 个字）。'; return; }
+  api('/api/pro/profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sid: ME.sid, tk: ME.tk, name: nm }) })
+    .then(function (r) {
+      if (r && r.ok) {
+        ME.name = r.name; saveMe(ME);
+        $('#nickBox').classList.add('hide');
+        toast('昵称已保存：' + r.name);
+        enterPortal();
+      } else {
+        msg.textContent = (r && (r.err || r.error)) || '保存失败，请重试。';
+      }
+    }).catch(function (e) { msg.textContent = '网络异常：' + e.message; });
 }
 
 /* ── 课时进度 ── */
@@ -494,6 +583,16 @@ function render(mine) {
 }
 
 $('#btnLogin').addEventListener('click', doLogin);
+$('#btnProEntry').addEventListener('click', function () {
+  var box = $('#proLoginBox');
+  var willShow = box.classList.contains('hide');
+  box.classList.toggle('hide');
+  if (willShow) { try { $('#iCode').focus(); } catch (e) {} }
+});
+$('#btnProLogin').addEventListener('click', doProLogin);
+$('#btnNickSave').addEventListener('click', saveNickAndEnter);
+$('#iCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') doProLogin(); });
+$('#iNick').addEventListener('keydown', function (e) { if (e.key === 'Enter') saveNickAndEnter(); });
 
 /* 登录页常驻入口：展开/收起「加入申请」 */
 $('#btnApplyEntry').addEventListener('click', function () {
@@ -562,7 +661,7 @@ $('#btnCancelApply').addEventListener('click', function () {
         body: JSON.stringify({ sid: m.sid, name: m.name })
       }).then(function (l) {
         if (!l.ok) { clearMe(); return; }
-        ME = { sid: l.sid, name: l.name, cls: l.cls, tk: l.tk };
+        ME = { sid: l.sid, name: l.name, cls: l.cls, tk: l.tk, pro: !!(m.pro || String(l.sid).indexOf('p_') === 0), planUntil: m.planUntil || 0 };
         saveMe(ME);
         enterPortal();
       }).catch(function () {});

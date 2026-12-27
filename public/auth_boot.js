@@ -76,8 +76,9 @@
       ? 'padding:8px 14px;background:#ecfdf3;border-bottom:1px solid #a8e6bf;color:#1d6b3a;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;position:relative;z-index:50'
       : 'padding:8px 14px;background:#fff8e6;border-bottom:1px solid #f0d48a;color:#7a5200;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;position:relative;z-index:50';
     var untilTxt = pro && cur.planUntil ? '（有效期至 ' + new Date(cur.planUntil).toLocaleDateString('zh-CN') + '）' : '';
+    var nickTxt = pro && cur.name && cur.name !== '专业版学员' ? ' · ' + esc(cur.name) : '';
     banner.innerHTML = pro
-      ? '<span><b>专业版</b> · 学习进度已云端保存' + untilTxt + '，换设备输入激活码即可找回。</span><button id="mjProOpenBtn" style="border:1px solid #16a34a;background:#fff;color:#15803d;border-radius:7px;padding:3px 10px;font-size:12px;cursor:pointer">管理专业版</button>'
+      ? '<span><b>专业版</b>' + nickTxt + ' · 学习进度已云端保存' + untilTxt + '，换设备输入激活码即可找回。</span><button id="mjProOpenBtn" style="border:1px solid #16a34a;background:#fff;color:#15803d;border-radius:7px;padding:3px 10px;font-size:12px;cursor:pointer">管理专业版 / 改昵称</button>'
       : '<span><b>免费体验模式</b> · 课时、测试、学习中心全部开放，但进度不保存（刷新或关闭页面即清零）。</span><button id="mjProOpenBtn" style="border:none;background:#d97706;color:#fff;border-radius:7px;padding:4px 11px;font-size:12px;font-weight:600;cursor:pointer">开通专业版保存进度</button>';
     document.body.insertBefore(banner, document.body.firstChild);
 
@@ -93,6 +94,7 @@
     document.getElementById('mjProOpenBtn').onclick = openModal;
     document.getElementById('mjProClose').onclick = closeModal;
     modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+    window.__mjOpenPro = openModal; /* 供页面内「改昵称」等按钮调用 */
   }
 
   function closeModal() { var m = document.getElementById('mjProModal'); if (m) m.style.display = 'none'; }
@@ -109,8 +111,29 @@
     if (isProObj(cur)) {
       var until = cur.planUntil ? new Date(cur.planUntil).toLocaleDateString('zh-CN') : '';
       body.innerHTML = '<p>当前已开通<b style="color:#16a34a">专业版</b>' + (until ? '（有效期至 ' + esc(until) + '）' : '') + '，所有闯关、测试、复习进度自动保存到云端。</p>' +
+        '<div style="background:#f7f8f7;border-radius:10px;padding:12px 14px;margin-bottom:12px">' +
+        '<div style="font-weight:600;margin-bottom:6px">我的昵称（老师后台看到的学习记录名）</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="mjNickInput" maxlength="16" value="' + esc(cur.name === '专业版学员' ? '' : (cur.name || '')) + '" placeholder="例如 地理小达人（最多 16 字）" style="flex:1;min-width:180px;box-sizing:border-box;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px">' +
+        '<button id="mjNickSave" style="border:none;background:#16a34a;color:#fff;font-weight:600;border-radius:8px;padding:8px 16px;cursor:pointer">保存昵称</button></div>' +
+        '<div id="mjNickMsg" style="font-size:12.5px;min-height:18px;margin-top:4px"></div></div>' +
         '<div style="background:#f7f8f7;border-radius:10px;padding:12px 14px;margin-bottom:12px"><b>换电脑 / 换手机学习：</b><br>在另一台设备打开本站，点击页面顶部的「管理专业版 / 开通专业版」，输入你的同一个激活码即可恢复全部云端进度。请务必保存好激活码。</div>' +
         '<button id="mjProQuit" style="border:1px solid #ccc;background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer">退出当前专业版（回免费体验）</button>';
+      document.getElementById('mjNickSave').onclick = function () {
+        var nm = document.getElementById('mjNickInput').value.trim();
+        var msgEl = document.getElementById('mjNickMsg');
+        msgEl.style.color = '#dc2626'; msgEl.textContent = '';
+        if (!nm) { msgEl.textContent = '请输入昵称（1~16 个字）'; return; }
+        fetch('/api/pro/profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sid: cur.sid, tk: cur.tk, name: nm }) })
+          .then(function (r) { return r.json(); })
+          .then(function (r) {
+            if (!r || !r.ok) { msgEl.textContent = (r && (r.err || r.error)) || '保存失败，请重试'; return; }
+            var nxt = Object.assign({}, cur, { name: r.name });
+            try { localStorage.setItem('ZZ_IDENTITY', JSON.stringify(nxt)); } catch (e) {}
+            msgEl.style.color = '#16a34a'; msgEl.textContent = '昵称已保存：' + r.name;
+            var bn = document.querySelector('#mjProBanner span'); if (bn) bn.innerHTML = '<b>专业版</b> · ' + esc(r.name) + ' · 学习进度已云端保存' + (cur.planUntil ? '（有效期至 ' + new Date(cur.planUntil).toLocaleDateString('zh-CN') + '）' : '') + '，换设备输入激活码即可找回。';
+            setTimeout(function () { location.reload(); }, 700);
+          }).catch(function (e) { msgEl.textContent = '网络异常：' + e.message; });
+      };
       document.getElementById('mjProQuit').onclick = function () {
         try { localStorage.removeItem('ZZ_IDENTITY'); sessionStorage.removeItem('ZZ_GUEST'); } catch (e) {}
         location.href = '/';
@@ -119,6 +142,7 @@
     }
     fetch('/api/pro/info').then(function (r) { return r.json(); }).then(function (info) {
       var contact = info.contact ? '<p style="margin:4px 0;font-size:13.5px">微信号：<b>' + esc(info.contact) + '</b></p>' : '';
+      var contactQr = '<div style="border:1px dashed #cbd5e1;border-radius:10px;background:#f8fafc;text-align:center;padding:10px;margin-top:8px"><img src="' + esc(info.contactQr || '/pay/contact_qr.png') + '" alt="老师微信二维码" style="max-width:170px;width:100%;display:block;margin:0 auto" onerror="this.parentNode.style.display=\'none\'"><div style="font-size:12px;color:#64748b;margin-top:4px">扫码添加老师微信领激活码</div></div>';
       body.innerHTML =
         '<table style="width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:14px">' +
         '<tr style="background:#f4f5f6"><th style="border:1px solid #e3e5e8;padding:8px;text-align:left">权益</th><th style="border:1px solid #e3e5e8;padding:8px">免费体验版</th><th style="border:1px solid #e3e5e8;padding:8px">专业版</th></tr>' +
@@ -130,10 +154,10 @@
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">' +
         '<div><div style="border:1px dashed #cbd5e1;border-radius:10px;background:#f8fafc;text-align:center;padding:12px;margin-bottom:8px">' +
         '<img src="' + esc(info.payQr || '/pay/pay_qr.png') + '" alt="微信收款码" style="max-width:190px;width:100%;display:block;margin:0 auto" onerror="this.style.display=\'none\';document.getElementById(\'mjPayMiss\').style.display=\'block\'">' +
-        '<div id="mjPayMiss" style="display:none;padding:26px 4px;font-size:12px;color:#94a3b8">收款码待上传<br>请放置 public/pay/pay_qr.png</div></div>' + contact +
+        '<div id="mjPayMiss" style="display:none;padding:26px 4px;font-size:12px;color:#94a3b8">收款码待上传<br>请放置 public/pay/pay_qr.png</div></div>' + contact + contactQr +
         '<p style="font-size:12.5px;color:#64748b;margin:4px 0">① 微信扫码支付 ' + esc(info.price || '') + '<br>② 加老师微信发付款截图，领取激活码<br>③ 在右侧输入激活码开通</p></div>' +
         '<div><label style="font-size:13px;font-weight:600">激活码（开通 / 找回通用）</label>' +
-        '<input id="mjCodeInput" placeholder="MJ-XXXX-XXXX" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;margin:6px 0 8px;text-transform:uppercase;font-size:15px;letter-spacing:1px">' +
+        '<input id="mjCodeInput" placeholder="MJ-XXXX-XXXX-XXXX" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;margin:6px 0 8px;text-transform:uppercase;font-size:15px;letter-spacing:1px">' +
         '<div id="mjCodeErr" style="color:#dc2626;font-size:12.5px;min-height:20px"></div>' +
         '<button id="mjRedeemBtn" style="width:100%;border:none;background:#d97706;color:#fff;font-weight:600;padding:11px;border-radius:9px;cursor:pointer;font-size:14px">开通 / 找回专业版</button>' +
         '<p style="font-size:12.5px;color:#64748b;margin-top:10px">• 首次输入：开通新档案，<b>本次做题进度自动带入云端</b>。<br>• 以后再次输入：直接恢复该码对应的云端进度。</p></div></div>';

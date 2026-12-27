@@ -75,7 +75,7 @@
     banner.style.cssText = pro
       ? 'padding:8px 14px;background:#ecfdf3;border-bottom:1px solid #a8e6bf;color:#1d6b3a;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;position:relative;z-index:50'
       : 'padding:8px 14px;background:#fff8e6;border-bottom:1px solid #f0d48a;color:#7a5200;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;position:relative;z-index:50';
-    var untilTxt = pro && cur.planUntil ? '（有效期至 ' + new Date(cur.planUntil).toLocaleDateString('zh-CN') + '）' : '';
+    var untilTxt = pro ? (cur.planUntil ? '（有效期至 ' + new Date(cur.planUntil).toLocaleDateString('zh-CN') + '）' : '（永久有效）') : '';
     var nickTxt = pro && cur.name && cur.name !== '专业版学员' ? ' · ' + esc(cur.name) : '';
     banner.innerHTML = pro
       ? '<span><b>专业版</b>' + nickTxt + ' · 学习进度已云端保存' + untilTxt + '，换设备输入激活码即可找回。</span><button id="mjProOpenBtn" style="border:1px solid #16a34a;background:#fff;color:#15803d;border-radius:7px;padding:3px 10px;font-size:12px;cursor:pointer">管理专业版 / 改昵称</button>'
@@ -109,8 +109,8 @@
     var body = document.getElementById('mjProBody');
     var cur = getLS();
     if (isProObj(cur)) {
-      var until = cur.planUntil ? new Date(cur.planUntil).toLocaleDateString('zh-CN') : '';
-      body.innerHTML = '<p>当前已开通<b style="color:#16a34a">专业版</b>' + (until ? '（有效期至 ' + esc(until) + '）' : '') + '，所有闯关、测试、复习进度自动保存到云端。</p>' +
+      var until = cur.planUntil ? '（有效期至 ' + new Date(cur.planUntil).toLocaleDateString('zh-CN') + '）' : '（永久有效）';
+      body.innerHTML = '<p>当前已开通<b style="color:#16a34a">专业版</b>' + until + '，所有闯关、测试、复习进度自动保存到云端。</p>' +
         '<div style="background:#f7f8f7;border-radius:10px;padding:12px 14px;margin-bottom:12px">' +
         '<div style="font-weight:600;margin-bottom:6px">我的昵称（老师后台看到的学习记录名）</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="mjNickInput" maxlength="16" value="' + esc(cur.name === '专业版学员' ? '' : (cur.name || '')) + '" placeholder="例如 地理小达人（最多 16 字）" style="flex:1;min-width:180px;box-sizing:border-box;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px">' +
@@ -130,7 +130,7 @@
             var nxt = Object.assign({}, cur, { name: r.name });
             try { localStorage.setItem('ZZ_IDENTITY', JSON.stringify(nxt)); } catch (e) {}
             msgEl.style.color = '#16a34a'; msgEl.textContent = '昵称已保存：' + r.name;
-            var bn = document.querySelector('#mjProBanner span'); if (bn) bn.innerHTML = '<b>专业版</b> · ' + esc(r.name) + ' · 学习进度已云端保存' + (cur.planUntil ? '（有效期至 ' + new Date(cur.planUntil).toLocaleDateString('zh-CN') + '）' : '') + '，换设备输入激活码即可找回。';
+            var bn = document.querySelector('#mjProBanner span'); if (bn) bn.innerHTML = '<b>专业版</b> · ' + esc(r.name) + ' · 学习进度已云端保存' + (cur.planUntil ? '（有效期至 ' + new Date(cur.planUntil).toLocaleDateString('zh-CN') + '）' : '（永久有效）') + '，换设备输入激活码即可找回。';
             setTimeout(function () { location.reload(); }, 700);
           }).catch(function (e) { msgEl.textContent = '网络异常：' + e.message; });
       };
@@ -150,7 +150,7 @@
         '<tr><td style="border:1px solid #e3e5e8;padding:8px">学习中心 · 自适应 · 图表专项</td><td style="border:1px solid #e3e5e8;padding:8px;text-align:center">✓ 全部开放</td><td style="border:1px solid #e3e5e8;padding:8px;text-align:center">✓ 全部开放</td></tr>' +
         '<tr><td style="border:1px solid #e3e5e8;padding:8px"><b>进度是否保存</b></td><td style="border:1px solid #e3e5e8;padding:8px;text-align:center;color:#b45309"><b>不保存</b>（刷新即清零）</td><td style="border:1px solid #e3e5e8;padding:8px;text-align:center;color:#16a34a"><b>云端长期保存</b></td></tr>' +
         '<tr><td style="border:1px solid #e3e5e8;padding:8px"><b>换设备继续学习</b></td><td style="border:1px solid #e3e5e8;padding:8px;text-align:center">✗ 不支持</td><td style="border:1px solid #e3e5e8;padding:8px;text-align:center">✓ 输激活码找回</td></tr>' +
-        '<tr><td style="border:1px solid #e3e5e8;padding:8px"><b>费用</b></td><td style="border:1px solid #e3e5e8;padding:8px;text-align:center">¥0</td><td style="border:1px solid #e3e5e8;padding:8px;text-align:center"><b>' + esc(info.price || '29 元 / 180 天') + '</b></td></tr></table>' +
+        '<tr><td style="border:1px solid #e3e5e8;padding:8px"><b>费用</b></td><td style="border:1px solid #e3e5e8;padding:8px;text-align:center">¥0</td><td style="border:1px solid #e3e5e8;padding:8px;text-align:center"><b>' + esc(info.price || '99 元 / 永久使用') + '</b></td></tr></table>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">' +
         '<div><div style="border:1px dashed #cbd5e1;border-radius:10px;background:#f8fafc;text-align:center;padding:12px;margin-bottom:8px">' +
         '<img src="' + esc(info.payQr || '/pay/pay_qr.png') + '" alt="微信收款码" style="max-width:190px;width:100%;display:block;margin:0 auto" onerror="this.style.display=\'none\';document.getElementById(\'mjPayMiss\').style.display=\'block\'">' +

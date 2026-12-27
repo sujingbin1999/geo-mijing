@@ -1143,12 +1143,12 @@ function loadProStudents() {
       : '还没有专业版学员。学员在「专业版」页输入激活码并设置昵称后，这里会自动记录并分析他的学习过程。';
     if (!rows.length) { tb.innerHTML = ''; return; }
     var html = '<thead><tr>' +
-      '<th>昵称</th><th>激活时间</th><th>有效期至</th><th>完成课时</th><th>关卡通过</th><th>测试（次 / 均分）</th><th>复习（待回炉）</th><th>作品</th><th>开放题</th><th>最近活跃</th></tr></thead><tbody>';
+      '<th>昵称</th><th>激活时间</th><th>有效期</th><th>完成课时</th><th>关卡通过</th><th>测试（次 / 均分）</th><th>复习（待回炉）</th><th>作品</th><th>开放题</th><th>最近活跃</th></tr></thead><tbody>';
     rows.forEach(function (r) {
       html += '<tr>' +
         '<td><b>' + esc(r.name || '专业版学员') + '</b></td>' +
         '<td>' + fmtTs(r.createdAt) + '</td>' +
-        '<td>' + (r.planUntil ? fmtTs(r.planUntil).slice(0, 10) + '（剩 ' + r.daysLeft + ' 天）' : '—') + '</td>' +
+        '<td>' + (r.planUntil ? fmtTs(r.planUntil).slice(0, 10) + '（剩 ' + r.daysLeft + ' 天）' : '永久有效') + '</td>' +
         '<td>' + r.lessonsDone + ' / ' + r.lessonsStarted + '</td>' +
         '<td>' + r.gatesPassed + ' 关</td>' +
         '<td>' + (r.examCount ? r.examCount + ' 次 / ' + (r.examAvg == null ? '—' : r.examAvg + ' 分') : '—') + '</td>' +

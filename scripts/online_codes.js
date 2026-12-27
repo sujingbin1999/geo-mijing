@@ -6,7 +6,7 @@
  *   export BASE_URL="https://你的在线链接/?sharecode=XXXX"
  *   export ADMIN_KEY="部署时设置的管理密钥"
  *
- *   node scripts/online_codes.js generate 180 10    # 在线生成 10 个 180 天激活码（直接在线上生效，无需重新部署）
+ *   node scripts/online_codes.js generate 0 10        # 在线生成 10 个永久激活码（直接在线上生效，无需重新部署；天数填 0 = 永久）
  *   node scripts/online_codes.js list               # 查看激活码列表与绑定状态
  *   node scripts/online_codes.js backup             # 下载专业版数据备份到本地 pro_backup_日期.json（建议定期执行）
  *   node scripts/online_codes.js restore 文件名.json # 把备份恢复到线上（沙盒数据若意外丢失时使用）
@@ -40,10 +40,10 @@ async function call(body) {
 (async function main() {
   const cmd = process.argv[2] || '';
   if (cmd === 'generate') {
-    const days = Number(process.argv[3]) || 180;
+    const days = process.argv[3] === undefined ? 0 : Number(process.argv[3]);
     const count = Number(process.argv[4]) || 10;
     const j = await call({ action: 'generate', days, count });
-    console.log(`已在线上生成 ${j.made.length} 个 ${days} 天激活码：`);
+    console.log(`已在线上生成 ${j.made.length} 个${days > 0 ? ' ' + days + ' 天' : '永久'}激活码：`);
     j.made.forEach((c) => console.log('  ' + c));
     console.log(`线上激活码总数：${j.total}`);
   } else if (cmd === 'list') {
@@ -64,6 +64,6 @@ async function call(body) {
     await call({ action: 'import', data });
     console.log('已恢复备份到线上。');
   } else {
-    console.log('支持命令：generate <天数> <数量> | list | backup | restore <备份文件>');
+    console.log('支持命令：generate <天数 0=永久> <数量> | list | backup | restore <备份文件>');
   }
 })().catch((e) => { console.error('操作失败：' + e.message); process.exit(1); });

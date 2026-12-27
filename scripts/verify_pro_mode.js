@@ -156,6 +156,12 @@ async function req(port, method, p, body, extraHeaders) {
     const elRec = await req(port, 'GET', `/api/exam/list?sid=${rec.sid}&tk=${rec.tk}&name=${encodeURIComponent(rec.name || '专业版学员')}`);
     T('2f 新设备仅凭同一激活码找回专业版（同 sid、成绩一致、时长不重复累加）',
       rec.ok && rec.sid === act.sid && rec.firstActivate === false && rec.planUntil === act.planUntil && elRec.json.list[0].score === elAfter.json.list[0].score);
+    const genP = await req(port, 'POST', '/api/admin/pro', { action: 'generate', days: 0, count: 1 }, { 'x-admin-key': ADMIN });
+    const codeP = genP.json.made[0];
+    const actP = (await req(port, 'POST', '/api/pro/login', { code: codeP })).json;
+    T('2f3 永久激活码（days=0）激活后 planUntil=0 且提示永久有效', genP.json.days === 0 && actP.ok && actP.planUntil === 0 && /永久/.test(actP.message || ''));
+    const recP = (await req(port, 'POST', '/api/pro/login', { code: codeP })).json;
+    T('2f4 永久激活码再次登录仍有效且同档案', recP.ok && recP.planUntil === 0 && recP.firstActivate === false && recP.sid === actP.sid);
     /* 激活码接口防爆破：连续输错 20 次后触发限流 */
     let limited = false;
     for (let i = 0; i < 25; i++) {
@@ -190,7 +196,7 @@ async function req(port, method, p, body, extraHeaders) {
           calls.fetchGuest++;
           return Promise.resolve({ json: () => Promise.resolve({ ok: true, sid: 'g_new' + calls.fetchGuest + '_' + Math.random().toString(36).slice(2, 5), tk: 't' + calls.fetchGuest }) });
         }
-        return Promise.resolve({ json: () => Promise.resolve({ price: '29 元 / 180 天', payQr: '/pay/pay_qr.png' }) });
+        return Promise.resolve({ json: () => Promise.resolve({ price: '99 元 / 永久使用', payQr: '/pay/pay_qr.png' }) });
       },
     };
     sandbox.window = sandbox;

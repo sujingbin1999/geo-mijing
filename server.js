@@ -55,7 +55,7 @@ const HOST = '0.0.0.0';
 const DEMO_MODE = /^(1|true|yes)$/i.test(process.env.DEMO_MODE || '');
 /* 专业版（云端保存进度）配置：收款码放 public/pay/，价格与微信号可用环境变量覆盖 */
 const PRO_INFO = {
-  price: process.env.PRO_PRICE || '29 元 / 180 天',
+  price: process.env.PRO_PRICE || '99 元 / 永久使用',
   contact: process.env.PRO_CONTACT || '',
   payQr: '/pay/pay_qr.png',
   contactQr: '/pay/contact_qr.png',
@@ -100,9 +100,10 @@ function loginWithProCodeMain(rawCode, guestSid, guestTk) {
   if (!c) return { status: 404, body: { ok: false, err: '激活码无效，请核对后重试' } };
   let sid = c.usedBy || null;
   const firstActivate = !sid || !PRO_STORE.users[sid];
+  const days = c.days === undefined ? 180 : Number(c.days);
   if (firstActivate) {
     sid = proMainSidForCode(code);
-    const planUntil = Date.now() + (Number(c.days) || 180) * 86400000;
+    const planUntil = days > 0 ? Date.now() + days * 86400000 : 0;
     PRO_STORE.users[sid] = { sid, name: '专业版学员', plan: 'pro', planUntil, createdAt: PRO_STORE.users[sid] ? PRO_STORE.users[sid].createdAt : Date.now() };
     c.usedBy = sid; c.usedAt = c.usedAt || Date.now();
     /* 首次开通：把当次访客内存中的进度迁移到专业版档案下并落盘 */
@@ -137,7 +138,7 @@ function loginWithProCodeMain(rawCode, guestSid, guestTk) {
     body: {
       ok: true, sid: u.sid, name: u.name, cls: '专业版', tk: sign(u.sid), pro: true, guest: false, plan: 'pro', planUntil: u.planUntil,
       firstActivate, needName: !u.name || u.name === '专业版学员',
-      message: firstActivate ? '已开通专业版（' + (c.days || 180) + ' 天），云端进度已开始保存' : '已找回你的专业版进度（有效期至 ' + new Date(u.planUntil).toLocaleDateString('zh-CN') + '）',
+      message: firstActivate ? (days > 0 ? '已开通专业版（' + days + ' 天），云端进度已开始保存' : '已开通专业版（永久有效），云端进度已开始保存') : '已找回你的专业版进度' + (u.planUntil ? '（有效期至 ' + new Date(u.planUntil).toLocaleDateString('zh-CN') + '）' : '（永久有效）'),
     },
   };
 }
@@ -5071,7 +5072,8 @@ const server = http.createServer(async (req, res) => {
     }
     const d = await readBody(req);
     if (d.action === 'generate') {
-      const days = Math.min(3650, Math.max(1, Number(d.days) || 180));
+      const rawDays = Number(d.days);
+      const days = Number.isFinite(rawDays) ? Math.min(3650, Math.max(0, Math.floor(rawDays))) : 180;
       const count = Math.min(200, Math.max(1, Number(d.count) || 5));
       const made = [];
       for (let i = 0; i < count; i++) {

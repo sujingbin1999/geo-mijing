@@ -238,10 +238,10 @@ npm test          # 全部 10 个验收脚本
   - 首次输入：创建 `p_` 前缀专业档案，并把当前访客内存中的进度/成绩迁移到该档案名下触发正常落盘（写入 `geo.db`）；有效期按码的 `days` 起算。
   - 再次输入（任意设备）：直接返回同一 `p_` 档案身份与 token，恢复全部云端进度（激活码即登录钥匙）。
   - 专业版身份在前端 localStorage `ZZ_IDENTITY` 持久保存，刷新不清零。
-- **收款与发码**：把微信收款码图片放到 `public/pay/pay_qr.png`；价格、微信号通过环境变量 `PRO_PRICE`（默认 `29 元 / 180 天`）、`PRO_CONTACT` 设置。服务端配置 `ADMIN_KEY` 环境变量后，用通用脚本在线管理（无需重新部署）：
+- **收款与发码**：把微信收款码图片放到 `public/pay/pay_qr.png`；价格、微信号通过环境变量 `PRO_PRICE`（默认 `99 元 / 永久使用`）、`PRO_CONTACT` 设置。服务端配置 `ADMIN_KEY` 环境变量后，用通用脚本在线管理（无需重新部署）：
   ```bash
   export BASE_URL="https://你的链接/?sharecode=XXXX" ADMIN_KEY="管理密钥"
-  node scripts/online_codes.js generate 180 10
+  node scripts/online_codes.js generate 0 10        # 天数填 0 = 永久
   node scripts/online_codes.js list
   node scripts/online_codes.js backup
   ```

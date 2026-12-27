@@ -225,6 +225,8 @@ async function req(port, method, p, body, extraHeaders) {
   s5.runReady();
   T('5a 专业版用户刷新：保持原专业版身份不变且不重载', s5.calls.fetchGuest === 0 && s5.calls.reload === 0 && JSON.parse(s5.store.ls.ZZ_IDENTITY).sid === 'p_abc');
 
+    const admHtml = fs.readFileSync(path.join(ROOT, 'public/admin.html'), 'utf8');
+    T('2g 教师后台 /admin 含可视化永久激活码生成面板', /codeGenPanel/.test(admHtml) && /mjAdGen/.test(admHtml) && /0 = 永久/.test(admHtml));
   } finally {
     srv.kill('SIGKILL');
     fs.rmSync(tmp, { recursive: true, force: true });

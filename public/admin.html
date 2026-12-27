@@ -166,6 +166,25 @@ tr.grp .gs b{color:var(--txt2);font-weight:600}
       <div class="tbox"><table id="tPro"></table></div>
     </div>
 
+    <div class="panel" id="codeGenPanel">
+      <h3>🎟️ 专业版激活码生成
+        <small>填管理密钥，点一下生成永久激活码；发给买家即可。永久码有效期填 0</small>
+      </h3>
+      <div style="padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+        <div style="flex:1 1 220px"><div style="font-size:12px;color:var(--muted);margin-bottom:4px">管理密钥（ADMIN_KEY）</div>
+          <input id="mjAdKey" type="password" placeholder="见 专业版运营配置.local.md" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;box-sizing:border-box"></div>
+        <div><div style="font-size:12px;color:var(--muted);margin-bottom:4px">有效天数（0 = 永久）</div>
+          <input id="mjAdDays" type="number" value="0" min="0" max="3650" style="width:120px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px"></div>
+        <div><div style="font-size:12px;color:var(--muted);margin-bottom:4px">生成数量</div>
+          <input id="mjAdCount" type="number" value="5" min="1" max="200" style="width:90px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px"></div>
+        <button class="btn" id="mjAdGen" style="padding:8px 16px">生成激活码</button>
+        <button class="btn ghost" id="mjAdList" style="padding:8px 14px">查看全部码</button>
+      </div>
+      <div id="mjAdMsg" style="padding:0 16px 8px;font-size:12.5px;color:#b45309;min-height:18px"></div>
+      <div id="mjAdMade" style="padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:8px"></div>
+      <div class="tbox" id="mjAdTblWrap" style="display:none"><table id="mjAdTbl"></table></div>
+    </div>
+
     <div class="panel">
       <h3>🏅 通关授章榜
         <small>名次在<strong>同一课时的同一班级内</strong>计算：🏆 掌握度榜（推荐）授「探索大师」金/银/铜章（班内前 10 / 11—30 / 其余）· ⏱️ 敏捷用时榜授「敏捷先锋」金/银/铜章（按通关用时）</small>
@@ -375,6 +394,20 @@ tr.grp .gs b{color:var(--txt2);font-weight:600}
 
 <script>
 'use strict';
+/* 在线版网关校验 sharecode：所有 fetch 自动带上地址栏中的 sharecode 参数 */
+(function () {
+  var _fetch = window.fetch;
+  window.fetch = function (input, init) {
+    var u = typeof input === 'string' ? input : (input && input.url) || '';
+    var m = String(location.search || '').match(/[?&]sharecode=[^&]+/);
+    if (u.charAt(0) === '/' && m && u.indexOf('sharecode=') < 0) {
+      var sc = m[0].replace(/^&/, '?');
+      u += (u.indexOf('?') < 0 ? sc : sc.replace('?', '&'));
+      input = typeof input === 'string' ? u : new Request(u, input);
+    }
+    return _fetch.call(this, input, init);
+  };
+})();
 var TOKEN = '';
 var SNAP = { stat: {}, list: [], board: [] };
 var HIGHLIGHT = {};
@@ -1295,6 +1328,46 @@ if ($('#fProgCls')) $('#fProgCls').addEventListener('change', renderProg);
 if ($('#fProgLesson')) $('#fProgLesson').addEventListener('change', renderProg);
 $('#btnStudents').addEventListener('click', function () { window.open('/', '_blank'); });
 if ($('#btnProRefresh')) $('#btnProRefresh').addEventListener('click', function () { loadProStudents(); toast('已刷新专业版学员记录'); });
+
+/* ── 专业版激活码生成（管理密钥） ── */
+function mjAdCall(body) {
+  var key = ($('#mjAdKey').value || '').trim();
+  if (!key) { $('#mjAdMsg').textContent = '请先填写管理密钥（见 GitHub发布/专业版运营配置.local.md）'; return Promise.reject(new Error('缺少管理密钥')); }
+  var q = location.search || '';
+  return fetch('/api/admin/pro' + (q ? q + '&' : '?') + '_=' + Date.now(), {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-key': key }, body: JSON.stringify(body)
+  }).then(function (r) { return r.json().then(function (j) { if (!r.ok || j.ok === false) throw new Error(j.err || j.error || ('HTTP ' + r.status)); return j; }); });
+}
+function mjAdRenderCodes(list) {
+  var h = '<thead><tr><th>激活码</th><th>有效期</th><th>状态</th><th>激活时间</th><th>到期日</th></tr></thead><tbody>';
+  (list || []).forEach(function (x) {
+    h += '<tr><td><b>' + esc(x.code) + '</b></td><td>' + (x.days > 0 ? x.days + ' 天' : '永久') + '</td><td>' + (x.activated ? '已激活' : '未激活') + '</td><td>' + (x.usedAt ? new Date(x.usedAt).toLocaleDateString('zh-CN') : '—') + '</td><td>' + (x.planUntil ? new Date(x.planUntil).toLocaleDateString('zh-CN') : (x.activated ? '永久' : '—')) + '</td></tr>';
+  });
+  $('#mjAdTbl').innerHTML = h + '</tbody>';
+  $('#mjAdTblWrap').style.display = 'block';
+}
+if ($('#mjAdGen')) {
+  try { $('#mjAdKey').value = sessionStorage.getItem('MJ_ADMIN_KEY') || ''; } catch (e) {}
+  $('#mjAdGen').onclick = function () {
+    var days = Number($('#mjAdDays').value) || 0, count = Number($('#mjAdCount').value) || 5;
+    $('#mjAdMsg').textContent = '生成中…'; $('#mjAdGen').disabled = true;
+    mjAdCall({ action: 'generate', days: days, count: count }).then(function (j) {
+      $('#mjAdGen').disabled = false; $('#mjAdMsg').textContent = '已生成 ' + j.made.length + ' 个' + (days > 0 ? days + ' 天' : '永久') + '激活码（点击即可复制）';
+      try { sessionStorage.setItem('MJ_ADMIN_KEY', ($('#mjAdKey').value || '').trim()); } catch (e) {}
+      $('#mjAdMade').innerHTML = (j.made || []).map(function (c) { return '<span data-c="' + esc(c) + '" style="border:1px solid #16a34a;background:#ecfdf3;color:#15803d;border-radius:8px;padding:6px 12px;font-family:ui-monospace,monospace;font-size:13px;cursor:pointer">' + esc(c) + '</span>'; }).join('');
+      $('#mjAdMade').querySelectorAll('[data-c]').forEach(function (el) {
+        el.onclick = function () { var c = el.getAttribute('data-c'); try { navigator.clipboard.writeText(c); el.textContent = c + ' ✓已复制'; } catch (e) {} };
+      });
+      return mjAdCall({ action: 'list' });
+    }).then(function (j) { mjAdRenderCodes(j.list); }).catch(function (e) { $('#mjAdGen').disabled = false; $('#mjAdMsg').textContent = '生成失败：' + e.message; });
+  };
+  $('#mjAdList').onclick = function () {
+    $('#mjAdMsg').textContent = '';
+    mjAdCall({ action: 'list' }).then(function (j) { mjAdRenderCodes(j.list); try { sessionStorage.setItem('MJ_ADMIN_KEY', ($('#mjAdKey').value || '').trim()); } catch (e) {} })
+      .catch(function (e) { $('#mjAdMsg').textContent = '查询失败：' + e.message; });
+  };
+}
+
 $('#btnCsv').addEventListener('click', function () { location.href = '/api/export.csv?token=' + encodeURIComponent(TOKEN); });
 $('#btnBoardCsv').addEventListener('click', function () {
   var f = encodeURIComponent($('#fBoardLesson').value || '');

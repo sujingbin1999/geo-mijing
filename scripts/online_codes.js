@@ -49,7 +49,7 @@ async function call(body) {
   } else if (cmd === 'list') {
     const j = await call({ action: 'list' });
     console.log('共 ' + j.total + ' 个激活码：');
-    j.list.forEach((x) => console.log(`  ${x.code}  ${x.days}天  ${x.activated ? '已激活' : '未激活'}  ${x.planUntil ? '到期:' + new Date(x.planUntil).toLocaleDateString('zh-CN') : ''}`));
+    j.list.forEach((x) => console.log(`  ${x.code}  ${x.days > 0 ? x.days + '天' : '永久'}  ${x.activated ? '已激活' : '未激活'}  ${x.planUntil ? '到期:' + new Date(x.planUntil).toLocaleDateString('zh-CN') : ''}`));
   } else if (cmd === 'backup') {
     const j = await call({ action: 'export' });
     const d = new Date();

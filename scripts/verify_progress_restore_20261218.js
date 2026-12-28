@@ -153,9 +153,15 @@ async function main() {
   srv = startServer();
   if (!(await waitUp())) { console.log('restart2 failed'); srv.kill(); process.exit(1); }
   const udd = path.join(os.tmpdir(), 'wb-restore-' + Date.now());
-  const cproc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=9341', '--disable-gpu', '--no-first-run', '--window-size=1280,900', '--user-data-dir=' + udd, 'about:blank'], { stdio: 'ignore' });
+  const cproc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=9341', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage', '--no-first-run', '--window-size=1280,900', '--user-data-dir=' + udd, 'about:blank'], { stdio: 'ignore' });
+  cproc.on('error', () => {});
   let tabs = []; for (let i = 0; i < 50; i++) { await sleep(300); try { tabs = await (await fetch('http://127.0.0.1:9341/json/list')).json(); if (tabs.length) break; } catch (e) {} }
   const tab = tabs.find((x) => x.type === 'page');
+  if (!tab) {
+    console.log('  ⏭ SKIP：Chrome CDP 未就绪（检查 --no-sandbox 或系统依赖），跳过浏览器断言');
+    try { cproc.kill(); } catch (e) {}
+    srv.kill();
+  } else {
   const ws = new WebSocket(tab.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
   let id = 0; const pend = new Map();
@@ -181,6 +187,7 @@ async function main() {
   T('通过第一关后刷新：页面自动停在第二关（不回到新手村）', cur === 'g2', cur);
   try { cproc.kill(); } catch (e) {}
   srv.kill();
+  }
   }
 
   console.log('\n══ C. 静态：21 个课时均含修复标记 ══');

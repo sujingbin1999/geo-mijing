@@ -168,10 +168,10 @@ tr.grp .gs b{color:var(--txt2);font-weight:600}
 
     <div class="panel" id="codeGenPanel">
       <h3>🎟️ 专业版激活码生成
-        <small>填管理密钥，点一下生成永久激活码；发给买家即可。永久码有效期填 0</small>
+        <small>填发码密码，点一下生成永久激活码；发给买家即可。永久码有效期填 0</small>
       </h3>
       <div style="padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
-        <div style="flex:1 1 220px"><div style="font-size:12px;color:var(--muted);margin-bottom:4px">管理密钥（ADMIN_KEY）</div>
+        <div style="flex:1 1 220px"><div style="font-size:12px;color:var(--muted);margin-bottom:4px">发码密码（管理密钥）</div>
           <input id="mjAdKey" type="password" placeholder="见 专业版运营配置.local.md" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;box-sizing:border-box"></div>
         <div><div style="font-size:12px;color:var(--muted);margin-bottom:4px">有效天数（0 = 永久）</div>
           <input id="mjAdDays" type="number" value="0" min="0" max="3650" style="width:120px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px"></div>
@@ -1332,7 +1332,7 @@ if ($('#btnProRefresh')) $('#btnProRefresh').addEventListener('click', function 
 /* ── 专业版激活码生成（管理密钥） ── */
 function mjAdCall(body) {
   var key = ($('#mjAdKey').value || '').trim();
-  if (!key) { $('#mjAdMsg').textContent = '请先填写管理密钥（见 GitHub发布/专业版运营配置.local.md）'; return Promise.reject(new Error('缺少管理密钥')); }
+  if (!key) { $('#mjAdMsg').textContent = '请先填写发码密码（见本地专业版运营配置）'; return Promise.reject(new Error('缺少发码密码')); }
   var q = location.search || '';
   return fetch('/api/admin/pro' + (q ? q + '&' : '?') + '_=' + Date.now(), {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-key': key }, body: JSON.stringify(body)

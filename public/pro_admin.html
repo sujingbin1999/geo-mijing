@@ -23,6 +23,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .okmsg{color:var(--ok);font-size:12.5px;margin-top:8px}
 .made{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .code{padding:7px 12px;border:1px solid var(--ok);background:#ecfdf3;color:#15803d;border-radius:8px;font-family:ui-monospace,monospace;font-size:13px;cursor:pointer}
+.del{margin-left:4px;padding:5px 9px;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:8px;font-size:12px;cursor:pointer}
+.del:hover{border-color:var(--err);color:var(--err)}
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
 th{color:var(--sub);font-weight:600}
@@ -61,7 +63,7 @@ th{color:var(--sub);font-weight:600}
     <div class="card">
       <h2>已发激活码</h2>
       <div class="mini" id="listInfo"></div>
-      <table id="tbl"><thead><tr><th>激活码</th><th>有效期</th><th>状态</th><th>激活时间</th></tr></thead><tbody></tbody></table>
+      <table id="tbl"><thead><tr><th>激活码</th><th>有效期</th><th>状态</th><th>激活时间</th><th>操作</th></tr></thead><tbody></tbody></table>
     </div>
   </div>
 </div>
@@ -94,10 +96,12 @@ function loadList(){
       return '<tr><td><span class="code" data-c="'+esc(c.code)+'">'+esc(c.code)+'</span></td>'+
         '<td>'+(c.days>0?c.days+' 天':'永久')+'</td>'+
         '<td>'+(c.activated?'<span style="color:#16a34a">已激活</span>':'未激活')+'</td>'+
-        '<td>'+(c.usedAt?new Date(c.usedAt).toLocaleString('zh-CN'):'—')+'</td></tr>';
+        '<td>'+(c.usedAt?new Date(c.usedAt).toLocaleString('zh-CN'):'—')+'</td>'+
+        '<td><button class="del" data-del="'+esc(c.code)+'">删除</button></td></tr>';
     }).join('');
-    $('#tbl tbody').innerHTML=rows||'<tr><td colspan="4" class="mini">暂无激活码</td></tr>';
+    $('#tbl tbody').innerHTML=rows||'<tr><td colspan="5" class="mini">暂无激活码</td></tr>';
     bindCopy();
+    bindDel();
   });
 }
 function bindCopy(){
@@ -110,6 +114,18 @@ function bindCopy(){
   });
 }
 function toastOk(t){$('#genOk').textContent=t;setTimeout(function(){if($('#genOk').textContent===t)$('#genOk').textContent=''},2500)}
+function bindDel(){
+  Array.prototype.forEach.call(document.querySelectorAll('.del'),function(btn){
+    btn.onclick=function(){
+      var c=btn.getAttribute('data-del');
+      if(!window.confirm('确认删除激活码 '+c+'？删除后该码立即失效，已激活的学员进度也会一并清除。'))return;
+      call('delete',{code:c}).then(function(){
+        toastOk('已删除 '+c);
+        return loadList();
+      }).catch(function(e){$('#genErr').textContent='删除失败：'+e.message});
+    };
+  });
+}
 $('#btnLogin').onclick=function(){
   $('#loginErr').textContent='';
   if(!key()){$('#loginErr').textContent='请输入发码密码';return}

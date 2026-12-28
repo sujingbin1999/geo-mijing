@@ -5092,6 +5092,16 @@ const server = http.createServer(async (req, res) => {
       });
       return sendJson(res, 200, { ok: true, total: list.length, list });
     }
+    if (d.action === 'delete') {
+      const code = String(d.code || '').trim().toUpperCase();
+      if (!code) return sendJson(res, 400, { ok: false, err: '缺少激活码' });
+      if (!PRO_STORE.codes[code]) return sendJson(res, 404, { ok: false, err: '激活码不存在' });
+      const usedBy = PRO_STORE.codes[code].usedBy;
+      delete PRO_STORE.codes[code];
+      if (usedBy) delete PRO_STORE.users[usedBy];
+      saveProStore();
+      return sendJson(res, 200, { ok: true, code, total: Object.keys(PRO_STORE.codes).length });
+    }
     if (d.action === 'export') {
       const progress = {};
       Object.entries(MEM.progress || {}).forEach(([k, v]) => { if (String(k).startsWith('p_')) progress[k] = v; });

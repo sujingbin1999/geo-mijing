@@ -63,6 +63,15 @@ function startServer() {
   return spawn(process.execPath, [path.join(ROOT, 'server.js'), String(PORT)], { cwd: ROOT, env: { ...process.env, GEO_DATA_DIR: process.env.__GEO_TMP, GEO_ROSTER: ROSTER_PATH, PORT: String(PORT) }, stdio: 'ignore' });
 }
 async function waitUp() { for (let i = 0; i < 40; i++) { await sleep(400); try { const r = await fetch(BASE + '/api/ping'); if (r.status === 200) return true; } catch (e) {} } return false; }
+/* Linux CI 上进程退出与端口释放可能慢于固定 sleep，必须等到端口真正关闭再重启，否则新进程 EADDRINUSE、旧进程仍服务旧内存状态 */
+async function stopServer(s) {
+  if (s && !s.killed) {
+    await new Promise((res) => { s.once('exit', res); try { s.kill('SIGKILL'); } catch (e) {} setTimeout(res, 1200); });
+  }
+  for (let i = 0; i < 40; i++) {
+    try { await fetch(BASE + '/api/ping'); await sleep(200); } catch (e) { return; }
+  }
+}
 
 function makeState(node, answers, gateG1) {
   const gd = { g1: !!gateG1, g2: false, g3: false, g4: false, g5: false };
@@ -121,7 +130,7 @@ async function main() {
 
   /* 重启服务：数据仍在，令牌仍有效（先等 2.2s 让 1.5s 防抖落盘完成，Windows 上 kill 不走优雅退出） */
   await sleep(2200);
-  srv.kill(); await sleep(800);
+  await stopServer(srv);
   srv = startServer();
   if (!(await waitUp())) { console.log('restart failed'); srv.kill(); process.exit(1); }
   const mp5 = await jfetch('/api/myprogress?sid=' + encodeURIComponent(SID) + '&name=' + encodeURIComponent(NAME) + '&lesson=5.2&tk=' + encodeURIComponent(tk));
@@ -138,7 +147,9 @@ async function main() {
     srv.kill();
   } else {
   /* 先把该存档改成「新手村第 2 步、未过关」（直接改临时数据文件：正常上报只会升不会降） */
-  /* P0-2 起进度落在 SQLite kv(store='progress')，不再直接改 progress.json */
+  /* P0-2 起进度落在 SQLite kv(store='progress')，不再直接改 progress.json；
+     先停服务再改库，避免旧进程内存缓存与 WAL 并发写 */
+  await stopServer(srv);
   const { DatabaseSync } = require('node:sqlite');
   const db = new DatabaseSync(path.join(TMP, 'geo.db'));
   const recKey = SID + '|5.2';
@@ -149,7 +160,6 @@ async function main() {
     db.prepare('update kv set v=? where store=? and k=?').run(JSON.stringify(pj), 'progress', recKey);
   }
   db.close();
-  srv.kill(); await sleep(800);
   srv = startServer();
   if (!(await waitUp())) { console.log('restart2 failed'); srv.kill(); process.exit(1); }
   const udd = path.join(os.tmpdir(), 'wb-restore-' + Date.now());

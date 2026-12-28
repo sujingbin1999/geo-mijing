@@ -6528,6 +6528,7 @@ const server = http.createServer(async (req, res) => {
   let rel = p;
   if (rel === '/' || rel === '') rel = '/index.html';
   if (rel === '/admin' || rel === '/admin/') rel = '/admin.html';
+  if (rel === '/pro' || rel === '/pro_admin' || rel === '/pro_admin/') rel = '/pro_admin.html';
   if (rel === '/content' || rel === '/content/') rel = '/content.html';
   if (rel === '/hub' || rel === '/hub/') rel = '/hub.html';
   if (rel === '/adaptive' || rel === '/adaptive/') rel = '/adaptive.html';

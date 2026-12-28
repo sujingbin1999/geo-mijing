@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地球秘境 · 专业版发码后台</title>
+<style>
+:root{--bg:#f4f1ea;--surf:#fffdf8;--ink:#2f3a36;--sub:#6b7a74;--line:#e3ddd0;--acc:#5f7d95;--ok:#16a34a;--err:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:22px;margin:0 0 6px}
+.sub{color:var(--sub);font-size:13px;margin:0 0 18px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;box-shadow:0 2px 8px rgba(47,58,54,.04)}
+h2{font-size:16px;margin:0 0 10px}
+label{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
+input{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+button{font:inherit;padding:9px 16px;border:none;border-radius:8px;background:var(--acc);color:#fff;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>div{flex:1 1 180px}
+.msg{color:var(--err);font-size:12.5px;min-height:18px;margin-top:8px}
+.okmsg{color:var(--ok);font-size:12.5px;margin-top:8px}
+.made{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.code{padding:7px 12px;border:1px solid var(--ok);background:#ecfdf3;color:#15803d;border-radius:8px;font-family:ui-monospace,monospace;font-size:13px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--sub);font-weight:600}
+.mini{color:var(--sub);font-size:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>地球秘境 · 专业版发码后台</h1>
+  <p class="sub">输入发码密码即可生成永久激活码（MJ- 开头），发给买家；买家在登录页输码并设置昵称后即可永久云端保存进度。</p>
+
+  <div class="card" id="loginCard">
+    <h2>输入发码密码</h2>
+    <div class="row">
+      <div style="flex:3 1 260px"><label>发码密码</label><input id="iKey" type="password" placeholder="请输入发码密码" style="width:100%"></div>
+      <div style="flex:0 0 auto"><button id="btnLogin">进入后台</button></div>
+    </div>
+    <div class="msg" id="loginErr"></div>
+    <p class="mini" style="margin:6px 0 0">发码密码只保存在本机浏览器会话中，关闭标签页即失效；请不要在公共电脑上使用。</p>
+  </div>
+
+  <div id="main" class="hidden">
+    <div class="card">
+      <h2>生成专业版激活码</h2>
+      <div class="row">
+        <div style="flex:0 0 160px"><label>有效天数（0 = 永久）</label><input id="gDays" type="number" value="0" min="0" max="3650" style="width:100%"></div>
+        <div style="flex:0 0 140px"><label>生成数量</label><input id="gCount" type="number" value="5" min="1" max="200" style="width:100%"></div>
+        <div style="flex:0 0 auto"><button id="btnGen">生成新激活码</button></div>
+        <div style="flex:0 0 auto"><button id="btnList" type="button">查看全部码</button></div>
+      </div>
+      <div class="msg" id="genErr"></div>
+      <div class="okmsg" id="genOk"></div>
+      <div class="made" id="made"></div>
+    </div>
+    <div class="card">
+      <h2>已发激活码</h2>
+      <div class="mini" id="listInfo"></div>
+      <table id="tbl"><thead><tr><th>激活码</th><th>有效期</th><th>状态</th><th>激活时间</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var _fetch = window.fetch;
+  window.fetch = function (input, init) {
+    var u = typeof input === 'string' ? input : (input && input.url) || '';
+    var m = String(location.search || '').match(/[?&]sharecode=[^&]+/);
+    if (u.charAt(0) === '/' && m && u.indexOf('sharecode=') < 0) {
+      var sc = m[0].replace(/^&/, '?');
+      u += (u.indexOf('?') < 0 ? sc : sc.replace('?', '&'));
+      input = typeof input === 'string' ? u : new Request(u, input);
+    }
+    return _fetch.call(this, input, init);
+  };
+})();
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'"','&#39;':"'"}[c]})}
+function key(){return ($('#iKey').value||'').trim()}
+function call(action,extra){
+  var body=Object.assign({action:action},extra||{});
+  return fetch('/api/admin/pro',{method:'POST',headers:{'Content-Type':'application/json','x-admin-key':key()},body:JSON.stringify(body)})
+    .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.err||j.error||('请求失败 '+r.status));return j})});
+}
+function loadList(){
+  return call('list').then(function(j){
+    $('#listInfo').textContent='共 '+j.total+' 个激活码（点击码可复制）';
+    var rows=(j.list||[]).map(function(c){
+      return '<tr><td><span class="code" data-c="'+esc(c.code)+'">'+esc(c.code)+'</span></td>'+
+        '<td>'+(c.days>0?c.days+' 天':'永久')+'</td>'+
+        '<td>'+(c.activated?'<span style="color:#16a34a">已激活</span>':'未激活')+'</td>'+
+        '<td>'+(c.usedAt?new Date(c.usedAt).toLocaleString('zh-CN'):'—')+'</td></tr>';
+    }).join('');
+    $('#tbl tbody').innerHTML=rows||'<tr><td colspan="4" class="mini">暂无激活码</td></tr>';
+    bindCopy();
+  });
+}
+function bindCopy(){
+  Array.prototype.forEach.call(document.querySelectorAll('.code'),function(el){
+    el.onclick=function(){
+      var t=el.getAttribute('data-c');
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toastOk('已复制 '+t)})}
+      else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toastOk('已复制 '+t)}
+    };
+  });
+}
+function toastOk(t){$('#genOk').textContent=t;setTimeout(function(){if($('#genOk').textContent===t)$('#genOk').textContent=''},2500)}
+$('#btnLogin').onclick=function(){
+  $('#loginErr').textContent='';
+  if(!key()){$('#loginErr').textContent='请输入发码密码';return}
+  $('#btnLogin').disabled=true;
+  call('list').then(function(){
+    try{sessionStorage.setItem('MJ_PRO_ADMIN_KEY',key())}catch(e){}
+    $('#loginCard').classList.add('hidden');
+    $('#main').classList.remove('hidden');
+    loadList();
+  }).catch(function(e){$('#loginErr').textContent='登录失败：'+e.message})
+  .then(function(){$('#btnLogin').disabled=false});
+};
+$('#btnGen').onclick=function(){
+  $('#genErr').textContent='';$('#genOk').textContent='';$('#made').innerHTML='';
+  var days=Number($('#gDays').value),count=Number($('#gCount').value);
+  $('#btnGen').disabled=true;
+  call('generate',{days:days,count:count}).then(function(j){
+    $('#made').innerHTML=(j.made||[]).map(function(c){return '<span class="code" data-c="'+esc(c)+'">'+esc(c)+'</span>'}).join('');
+    bindCopy();
+    toastOk('已生成 '+(j.made||[]).length+' 个'+(days>0?days+' 天':'永久')+'激活码，点击可复制');
+    return loadList();
+  }).catch(function(e){$('#genErr').textContent='生成失败：'+e.message})
+  .then(function(){$('#btnGen').disabled=false});
+};
+$('#btnList').onclick=function(){$('#genErr').textContent='';loadList().catch(function(e){$('#genErr').textContent=e.message})};
+$('#iKey').addEventListener('keydown',function(e){if(e.key==='Enter')$('#btnLogin').click()});
+try{var k=sessionStorage.getItem('MJ_PRO_ADMIN_KEY')||'';if(k){$('#iKey').value=k;$('#btnLogin').click()}}catch(e){}
+</script>
+</body>
+</html>

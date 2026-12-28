@@ -18,7 +18,33 @@ const ROSTER_PATH = (() => { const a = path.join(ROOT, 'data', 'private', 'roste
 const PORT = 3301;
 const BASE = 'http://127.0.0.1:' + PORT;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+/* 跨平台探测 Chrome/Chromium：CHROME_PATH / CHROME / CHROME_BIN → PATH → 系统常见位置；
+   找不到时显式 SKIP 浏览器段，不让 CI 因硬编码 Windows 路径而崩溃 */
+function findChrome() {
+  const cands = [];
+  for (const k of ['CHROME_PATH', 'CHROME', 'CHROME_BIN']) if (process.env[k]) cands.push(process.env[k]);
+  if (process.platform === 'win32') {
+    for (const base of [process.env.ProgramFiles, process.env['ProgramFiles(x86)'], process.env.LOCALAPPDATA]) {
+      if (!base) continue;
+      cands.push(path.join(base, 'Google/Chrome/Application/chrome.exe'));
+      cands.push(path.join(base, 'Chromium/Application/chrome.exe'));
+      cands.push(path.join(base, 'Google/Chrome SxS/Application/chrome.exe'));
+    }
+  } else {
+    cands.push('/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/snap/bin/chromium');
+  }
+  const dirs = String(process.env.PATH || '').split(path.delimiter);
+  for (const d of dirs) {
+    if (!d) continue;
+    for (const n of ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'chrome']) cands.push(path.join(d, n));
+  }
+  for (const c of cands) {
+    if (!c) continue;
+    try { if (fs.existsSync(c)) return c; } catch (e) {}
+  }
+  return null;
+}
+const CHROME = findChrome();
 let pass = 0, fail = 0;
 function T(name, ok, extra) { if (ok) pass++; else fail++; console.log((ok ? '  ✅ ' : '  ❌ ') + name + (extra !== undefined ? ' :: ' + JSON.stringify(extra) : '')); }
 
@@ -107,6 +133,10 @@ async function main() {
   T('课时页经服务器注入后：含 SAVE-FIX-2026、payload.tk 注入、window.LESSON_NO', pg.status === 200 && html.includes('SAVE-FIX-2026') && html.includes('payload.tk = _tk') && html.includes('window.LESSON_NO='));
 
   console.log('\n══ B. 无头 Chrome：全新档案（换电脑场景）打开 5.2 自动恢复 ══');
+  if (!CHROME) {
+    console.log('  ⏭ SKIP：未找到 Chrome/Chromium（可设 CHROME_PATH 指定），跳过浏览器段');
+    srv.kill();
+  } else {
   /* 先把该存档改成「新手村第 2 步、未过关」（直接改临时数据文件：正常上报只会升不会降） */
   /* P0-2 起进度落在 SQLite kv(store='progress')，不再直接改 progress.json */
   const { DatabaseSync } = require('node:sqlite');
@@ -151,6 +181,7 @@ async function main() {
   T('通过第一关后刷新：页面自动停在第二关（不回到新手村）', cur === 'g2', cur);
   try { cproc.kill(); } catch (e) {}
   srv.kill();
+  }
 
   console.log('\n══ C. 静态：21 个课时均含修复标记 ══');
   const ldir = path.join(ROOT, 'lessons');

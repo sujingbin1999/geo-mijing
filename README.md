@@ -6,7 +6,7 @@
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-3c873a)](https://nodejs.org/)
 [![deps](https://img.shields.io/badge/dependencies-0-brightgreen)](#)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![tests](https://img.shields.io/badge/tests-259%20passed-success)](#测试)
+[![tests](https://img.shields.io/badge/tests-260%20passed-success)](#测试)
 
 **零第三方依赖**的 Node.js 教学平台：一个 `node server.js` 即可运行；数据层用 Node 22 内置 `node:sqlite`（WAL + 事务 + 每日备份 + 一键还原），无 SQLite 环境自动降级 JSON 文件；可选云数据库驱动。
 
@@ -207,9 +207,9 @@ npm test          # 全部 10 个验收脚本
 | `verify_exam_fill.js` | 12 | 7 卷填空式大题结构、逐空判分、答案保护、全对/全空 |
 | `verify_figure_guide.js` | 14 | 39 个原理主题覆盖 95 图、无出处元信息、原理与重点下发、简写命中自测 |
 | `verify_pro_mode.js` | 19 | 访客进度零落盘、重启清零、专业版进度持久保留与跨设备输码找回、前端身份切换 5 场景 |
-| **合计** | **259** | 全部使用临时数据目录与临时名单，不触碰 `data/` |
+| **合计** | **260** | 全部使用临时数据目录与临时名单，不触碰 `data/` |
 
-> 合计 38+40+45+14+24+15+22+16+12+14+19 = 259 项；以 `npm test` 实际输出为准。
+> 合计 38+40+45+14+24+15+22+16+12+14+34 = 260 项；以 `npm test` 实际输出为准。
 
 ## 部署
 
@@ -253,7 +253,7 @@ npm test          # 全部 10 个验收脚本
 | 项目 | 定位 |
 |---|---|
 | **地球秘境**（本仓库） | 必修一 21 课时五关闯关 · 学习中心 · 教师看板 · 家长端 · 作品集 · LTI 1.3 |
-| **地球秘境 · 学考中心** | 学考 40 考点自主过关 · 图表专项「看原理 · 抓重点」（独立部署，`XUEKAO_URL` 对接） |
+| **地球秘境 · 学考中心** | 学考 35 考点自主过关 · 图表专项「看原理 · 抓重点」（独立部署，`XUEKAO_URL` 对接） |
 | **地球密码** | 高三地理一轮复习与考前特训（浙江选考真题 · 一轮学案 · 课时精学 · 自适应练习） |
 
 ## 许可

@@ -22,5 +22,12 @@ jobs:
           for f in server.js store.js store_sqlite.js store_cloud.js irt.js evidence.js knowledge.js lti.js; do node --check "$f"; done
       - name: Content audit
         run: node scripts/geo_audit.js
+      - name: Setup Chrome for acceptance tests
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
       - name: Acceptance tests
         run: npm test
+        env:
+          CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
